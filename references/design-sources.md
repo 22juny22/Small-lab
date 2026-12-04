@@ -1,0 +1,55 @@
+# Design sources and attribution
+
+Reviewed on 2026-12-04. This implementation uses the design concepts below, with original Python, HTML, CSS and JavaScript. No code from these five projects was copied. Their MIT LICENSE files were inspected. The inherited DeepRead instructions remain attributed to xiehuan123 in the repository LICENSE.
+
+## Paper Reading Map
+
+- Repository — https://github.com/Mojiajun2022/paper-reading-map
+- Inspected `SKILL.md`, `scripts/build_graph.py`, the graph example in README, `demo.html`, and `LICENSE`.
+- Adopted source-grounded node/edge records, explicit source review and clickable detail concepts. Kept scientific interpretation separate from structural validation.
+- The builder references `assets/template.html`, which was unavailable through repository file retrieval at review time. Inspected the generated standalone `demo.html` instead. No claim is made that the missing template was reviewed.
+- Rejected its 3D presentation and routine figure embedding for this task.
+
+## Paper Dissect
+
+- Repository — https://github.com/ZhengchaoW/paper-dissect
+- Inspected `skills/paper-dissect/SKILL.md`, `references/dsl.md`, `references/product.md`, `scripts/dissect_lib.py`, `scripts/render_html.py`, `scripts/template.html`, README and LICENSE (paths relative to the skill where applicable).
+- Adopted separation between semantic mapping and deterministic rendering, typed evidential relationships, dependency-cycle checks, and expansion from overview to stored evidence.
+- The sentence-partition/coverage machinery is not claimed as implemented here. DeepRead retains its own whole-paper review with an independent Argument/Experiment inventory.
+
+## Paper Reading Skill
+
+- Repository — https://github.com/xiaofengShi/paper-reading-skill
+- Inspected `SKILL.md`, `references/renderer-format.md`, `scripts/render-reading.cjs`, `evals/reading-quality.md`, README and LICENSE.
+- Adopted one offline artifact, an argument path plus experiment inventory, plain-text semantic records, and separation of source fidelity from interface success. Reviewed custom graph/experiment block contracts and offline checks in the renderer format.
+- Did not reuse its Markdown parser, visual labs, dependency packages, charts or teaching sequence.
+
+## Interactive Outline Map
+
+- Repository — https://github.com/petriaukia/interactive-outline-map
+- Inspected `SKILL.md`, `assets/template.html`, `scripts/check.sh`, README and LICENSE.
+- Adopted collapsed detail, explicit source locators, stable IDs, keyboard access, no remote assets, and visual checks beyond mechanical validation.
+- Did not copy the outline layout or embed full source text.
+
+## Explain Paper HTML
+
+- Repository — https://github.com/pengqianhan/open-paper-skills
+- Inspected `skills/explain-paper-html/SKILL.md`, `references/html-verification.md`, `scripts/verify_explanation.py`, repository README and LICENSE.
+- Adopted evidence ledgers, explicit pass/fail/unrun states, desktop/narrow-screen browser matrices, and interaction-plus-pixel verification.
+- No graph schema or common template was linked by this skill's entry point. Its lesson-generation and verification procedure was reviewed; no separate graph schema is attributed to it.
+
+## Information visualization principle
+
+Shneiderman, B. The Eyes Have It: A Task by Data Type Taxonomy for Information Visualizations. Proceedings of the IEEE Symposium on Visual Languages, 1996. DOI https://doi.org/10.1109/VL.1996.545307
+
+Author/institutional source — https://drum.lib.umd.edu/items/155a868e-fb83-4115-9899-9187ea8c0498
+
+Applied overview, zoom/filter and details-on-demand through compact IDs, neighborhood emphasis, filters and persistent detail panels. This is a design choice informed by the paper, not a claim that this particular interface has undergone human-subject evaluation.
+
+## Graph library considered
+
+Cytoscape.js official documentation — https://js.cytoscape.org/
+
+Franz et al. Cytoscape.js: a graph theory library for visualisation and analysis. Bioinformatics 2016, 32, 309–311. DOI https://doi.org/10.1093/bioinformatics/btv557
+
+Reviewed the official layout, graph, event and rendering documentation. Used original inline SVG instead to keep this two-column graph dependency-free and offline. Cytoscape.js is neither bundled nor required; its license is therefore not added as a redistributed dependency.
