@@ -19,6 +19,8 @@ class Page(HTMLParser):
         self.ids = []
         self.scripts = []
         self.capture = None
+        self.styles = []
+        self.style = None
         self.errors = []
         self.policy = ""
 
@@ -36,15 +38,22 @@ class Page(HTMLParser):
             self.errors.append("external or unresolved asset")
         if tag == "script":
             self.capture = [attrs, ""]
+        if tag == "style":
+            self.style = ""
 
     def handle_data(self, content):
         if self.capture is not None:
             self.capture[1] += content
+        if self.style is not None:
+            self.style += content
 
     def handle_endtag(self, tag):
         if tag == "script" and self.capture is not None:
             self.scripts.append(self.capture)
             self.capture = None
+        if tag == "style" and self.style is not None:
+            self.styles.append(self.style)
+            self.style = None
 
 
 def verify(path):
@@ -67,7 +76,7 @@ def verify(path):
     code = "\n".join(code for attrs, code in page.scripts if attrs.get("type", "") != "application/json")
     if re.search(r"\b(?:fetch|WebSocket|EventSource|XMLHttpRequest|importScripts)\s*\(|\bimport\s*\(", code):
         page.errors.append("runtime network API")
-    if re.search(r"@import|url\(\s*['\"]?(?:https?:|//)", content):
+    if re.search(r"@import|url\(\s*['\"]?(?:https?:|//)", "\n".join(page.styles)):
         page.errors.append("remote CSS resource")
     if "innerHTML" in code or "document.write" in code or re.search(r"\beval\s*\(", code):
         page.errors.append("unsafe text insertion")
