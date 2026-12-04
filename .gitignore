@@ -1,0 +1,6 @@
+*.tmp
+*.bak
+office-state.json
+recovered-state.json
+*-task.md
+dist/self-test.txt

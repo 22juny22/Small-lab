@@ -1,0 +1,29 @@
+{
+  "name": "scientific-paper-reader",
+  "version": "1.0.0",
+  "description": "Evidence-first paper reading with an offline interactive Argument-Evidence Map, English analysis and Korean delivery.",
+  "skills": "./skills/",
+  "author": {
+    "name": "22juny22"
+  },
+  "repository": "https://github.com/22juny22/scientific-paper-reader",
+  "license": "MIT",
+  "interface": {
+    "displayName": "Scientific Paper Reader",
+    "shortDescription": "Interactive paper reading",
+    "longDescription": "Read full papers and supporting information with source-grounded claims, structured experimental tables, and critical review. Explore a standalone offline three-column HTML reader with an Argument-Evidence Map and original Figures. Analyze in English and deliver Korean explanations by default.",
+    "developerName": "22juny22",
+    "category": "Productivity",
+    "capabilities": [
+      "Read research papers",
+      "Trace claims to source evidence",
+      "Generate interactive HTML reports"
+    ],
+    "websiteURL": "https://github.com/22juny22/scientific-paper-reader",
+    "defaultPrompt": [
+      "Analyze this paper in deep mode and create an interactive HTML report in Korean."
+    ],
+    "composerIcon": "./assets/plugin-icon.svg",
+    "logo": "./assets/plugin-icon.svg"
+  }
+}

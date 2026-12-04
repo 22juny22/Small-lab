@@ -1,0 +1,542 @@
+{
+  "schema_version": "1.0",
+  "language": "ko",
+  "paper": {
+    "title": "DeepRead 인터랙션 회귀 검증 — Synthetic fixture",
+    "authors": [
+      "UI test fixture"
+    ],
+    "journal": "No scientific publication",
+    "year": "2026",
+    "doi": "",
+    "version": "Synthetic test data"
+  },
+  "summary": "실제 논문이나 실험 결과가 아닌 인터페이스 검증용 데이터입니다.",
+  "core_thesis": "논증과 근거 사이의 관계를 탐색하고 상세 내용을 열람합니다.",
+  "analysis_inventory": {
+    "argument": [
+      "A1",
+      "A2",
+      "A3",
+      "A4"
+    ],
+    "experiment": [
+      "E1",
+      "E2"
+    ],
+    "calculation": [
+      "C1"
+    ],
+    "simulation": [
+      "S1"
+    ]
+  },
+  "nodes": [
+    {
+      "id": "E1",
+      "type": "experiment",
+      "title": "First fixture acquisition",
+      "summary": "Interface test acquisition.",
+      "detail": {
+        "objective": "Exercise the experiment detail panel.",
+        "method": "Synthetic interface test.",
+        "sample_and_conditions": "Fixture sample, 20 units; no scientific measurement.",
+        "independent_variables": "Fixture setting.",
+        "measured_observables": "Fixture reading.",
+        "derived_quantities": "Fixture difference."
+      },
+      "evidence_classification": "source_facts",
+      "limitations": "Synthetic fixture; no scientific conclusion.",
+      "source_locations": [
+        {
+          "source_id": "main",
+          "document": "main",
+          "locator": "Section 2",
+          "status": "verified",
+          "note": "Synthetic UI fixture only."
+        }
+      ]
+    },
+    {
+      "id": "E2",
+      "type": "experiment",
+      "title": "Second fixture acquisition",
+      "summary": "Second test acquisition.",
+      "detail": {
+        "objective": "Exercise many-to-many connections.",
+        "method": "Synthetic interface test.",
+        "sample_and_conditions": "Fixture sample.",
+        "independent_variables": "Second fixture setting.",
+        "measured_observables": "Fixture reading.",
+        "derived_quantities": "No derived quantity."
+      },
+      "evidence_classification": "source_facts",
+      "limitations": "Synthetic fixture; no scientific conclusion.",
+      "source_locations": [
+        {
+          "source_id": "main",
+          "document": "main",
+          "locator": "Section 2",
+          "status": "verified",
+          "note": "Synthetic UI fixture only."
+        }
+      ]
+    },
+    {
+      "id": "C1",
+      "type": "calculation",
+      "title": "Fixture calculation",
+      "summary": "Test computed outputs.",
+      "detail": {
+        "objective": "Check calculation classification.",
+        "method": "Fixture arithmetic.",
+        "sample_and_conditions": "No physical sample.",
+        "independent_variables": "Fixture input.",
+        "measured_observables": "Computed fixture output, not a measurement.",
+        "derived_quantities": "Fixture value."
+      },
+      "evidence_classification": "source_facts",
+      "limitations": "Synthetic fixture; no scientific conclusion.",
+      "source_locations": [
+        {
+          "source_id": "main",
+          "document": "main",
+          "locator": "Section 2",
+          "status": "verified",
+          "note": "Synthetic UI fixture only."
+        }
+      ]
+    },
+    {
+      "id": "S1",
+      "type": "simulation",
+      "title": "Fixture simulation",
+      "summary": "Test simulation navigation.",
+      "detail": {
+        "objective": "Check simulation classification.",
+        "method": "Fixture model.",
+        "sample_and_conditions": "Fixture system.",
+        "independent_variables": "Fixture parameter.",
+        "measured_observables": "Simulated output.",
+        "derived_quantities": "Fixture statistic."
+      },
+      "evidence_classification": "source_facts",
+      "limitations": "Synthetic fixture; no scientific conclusion.",
+      "source_locations": [
+        {
+          "source_id": "main",
+          "document": "main",
+          "locator": "Section 2",
+          "status": "verified",
+          "note": "Synthetic UI fixture only."
+        }
+      ]
+    },
+    {
+      "id": "A1",
+      "type": "argument",
+      "title": "초기 주장",
+      "summary": "UI 회귀 검증용 주장입니다.",
+      "detail": {
+        "core_claim": "첫 번째 입력은 두 주장에 연결된다.",
+        "explanation": "이 내용은 인터페이스 검증용이며 실제 논문의 과학적 결론을 제시하지 않습니다.",
+        "supporting_evidence": [
+          "Synthetic fixture source."
+        ],
+        "claim_kind": "result"
+      },
+      "evidence_classification": "author_intent",
+      "limitations": "Synthetic fixture; no scientific conclusion.",
+      "source_locations": [
+        {
+          "source_id": "main",
+          "document": "main",
+          "locator": "Section 2",
+          "status": "verified",
+          "note": "Synthetic UI fixture only."
+        }
+      ]
+    },
+    {
+      "id": "A2",
+      "type": "argument",
+      "title": "검증 결과",
+      "summary": "UI 회귀 검증용 주장입니다.",
+      "detail": {
+        "core_claim": "두 입력은 동일 주장에 연결될 수 있다.",
+        "explanation": "이 내용은 인터페이스 검증용이며 실제 논문의 과학적 결론을 제시하지 않습니다.",
+        "supporting_evidence": [
+          "Synthetic fixture source."
+        ],
+        "claim_kind": "result"
+      },
+      "evidence_classification": "author_intent",
+      "limitations": "Synthetic fixture; no scientific conclusion.",
+      "source_locations": [
+        {
+          "source_id": "main",
+          "document": "main",
+          "locator": "Section 2",
+          "status": "verified",
+          "note": "Synthetic UI fixture only."
+        }
+      ]
+    },
+    {
+      "id": "A3",
+      "type": "argument",
+      "title": "해석의 범위",
+      "summary": "UI 회귀 검증용 주장입니다.",
+      "detail": {
+        "core_claim": "계산 결과는 모델에 의존한다.",
+        "explanation": "이 내용은 인터페이스 검증용이며 실제 논문의 과학적 결론을 제시하지 않습니다.",
+        "supporting_evidence": [
+          "Synthetic fixture source."
+        ],
+        "claim_kind": "result"
+      },
+      "evidence_classification": "author_intent",
+      "limitations": "Synthetic fixture; no scientific conclusion.",
+      "source_locations": [
+        {
+          "source_id": "main",
+          "document": "main",
+          "locator": "Section 2",
+          "status": "verified",
+          "note": "Synthetic UI fixture only."
+        }
+      ]
+    },
+    {
+      "id": "A4",
+      "type": "argument",
+      "title": "검증이 필요한 전망",
+      "summary": "UI 회귀 검증용 주장입니다.",
+      "detail": {
+        "core_claim": "향후 전망에는 직접 실험 근거가 없을 수 있다.",
+        "explanation": "이 내용은 인터페이스 검증용이며 실제 논문의 과학적 결론을 제시하지 않습니다.",
+        "supporting_evidence": [
+          "Synthetic fixture source."
+        ],
+        "claim_kind": "outlook"
+      },
+      "evidence_classification": "author_intent",
+      "limitations": "Synthetic fixture; no scientific conclusion.",
+      "source_locations": [
+        {
+          "source_id": "main",
+          "document": "main",
+          "locator": "Section 2",
+          "status": "verified",
+          "note": "Synthetic UI fixture only."
+        }
+      ]
+    }
+  ],
+  "edges": [
+    {
+      "id": "R1",
+      "source": "E1",
+      "target": "A1",
+      "relation_type": "direct_support",
+      "explanation": "Synthetic fixture relationship used to test hover and navigation.",
+      "evidence_classification": "source_facts",
+      "evidence_locations": [
+        {
+          "source_id": "main",
+          "document": "main",
+          "locator": "Figure 1",
+          "status": "verified",
+          "note": "Synthetic UI fixture only."
+        }
+      ],
+      "limitations": "Test relation only."
+    },
+    {
+      "id": "R2",
+      "source": "E1",
+      "target": "A2",
+      "relation_type": "indirect_support",
+      "explanation": "Synthetic fixture relationship used to test hover and navigation.",
+      "evidence_classification": "reasonable_inference",
+      "evidence_locations": [
+        {
+          "source_id": "main",
+          "document": "main",
+          "locator": "Figure 2",
+          "status": "verified",
+          "note": "Synthetic UI fixture only."
+        }
+      ],
+      "limitations": "Test relation only."
+    },
+    {
+      "id": "R3",
+      "source": "E2",
+      "target": "A2",
+      "relation_type": "direct_support",
+      "explanation": "Synthetic fixture relationship used to test hover and navigation.",
+      "evidence_classification": "source_facts",
+      "evidence_locations": [
+        {
+          "source_id": "main",
+          "document": "main",
+          "locator": "Figure 3",
+          "status": "verified",
+          "note": "Synthetic UI fixture only."
+        }
+      ],
+      "limitations": "Test relation only."
+    },
+    {
+      "id": "R4",
+      "source": "C1",
+      "target": "A3",
+      "relation_type": "model_inference",
+      "explanation": "Synthetic fixture relationship used to test hover and navigation.",
+      "evidence_classification": "reasonable_inference",
+      "evidence_locations": [
+        {
+          "source_id": "main",
+          "document": "main",
+          "locator": "Figure 4",
+          "status": "verified",
+          "note": "Synthetic UI fixture only."
+        }
+      ],
+      "limitations": "Test relation only."
+    },
+    {
+      "id": "R5",
+      "source": "S1",
+      "target": "A3",
+      "relation_type": "model_inference",
+      "explanation": "Synthetic fixture relationship used to test hover and navigation.",
+      "evidence_classification": "reasonable_inference",
+      "evidence_locations": [
+        {
+          "source_id": "main",
+          "document": "main",
+          "locator": "Figure 5",
+          "status": "verified",
+          "note": "Synthetic UI fixture only."
+        }
+      ],
+      "limitations": "Test relation only."
+    },
+    {
+      "id": "R6",
+      "source": "E2",
+      "target": "A3",
+      "relation_type": "refutes",
+      "explanation": "Synthetic fixture relationship used to test hover and navigation.",
+      "evidence_classification": "reasonable_inference",
+      "evidence_locations": [
+        {
+          "source_id": "main",
+          "document": "main",
+          "locator": "Figure 6",
+          "status": "verified",
+          "note": "Synthetic UI fixture only."
+        }
+      ],
+      "limitations": "Test relation only."
+    },
+    {
+      "id": "R7",
+      "source": "E1",
+      "target": "A3",
+      "relation_type": "limits",
+      "explanation": "Synthetic fixture relationship used to test hover and navigation.",
+      "evidence_classification": "reasonable_inference",
+      "evidence_locations": [
+        {
+          "source_id": "main",
+          "document": "main",
+          "locator": "Figure 7",
+          "status": "verified",
+          "note": "Synthetic UI fixture only."
+        }
+      ],
+      "limitations": "Test relation only."
+    },
+    {
+      "id": "R8",
+      "source": "A1",
+      "target": "A2",
+      "relation_type": "dependency",
+      "explanation": "Synthetic fixture relationship used to test hover and navigation.",
+      "evidence_classification": "reasonable_inference",
+      "evidence_locations": [
+        {
+          "source_id": "main",
+          "document": "main",
+          "locator": "Figure 8",
+          "status": "verified",
+          "note": "Synthetic UI fixture only."
+        }
+      ],
+      "limitations": "Test relation only."
+    }
+  ],
+  "argument_flow_groups": [
+    {
+      "label": "관측",
+      "node_ids": [
+        "A1",
+        "A2"
+      ]
+    },
+    {
+      "label": "해석 및 전망",
+      "node_ids": [
+        "A3",
+        "A4"
+      ]
+    }
+  ],
+  "core_concepts": [
+    {
+      "term": "Evidence relation",
+      "explanation": "An interface fixture relation.",
+      "source_locations": [
+        {
+          "source_id": "main",
+          "document": "main",
+          "locator": "Section 2",
+          "status": "verified",
+          "note": "Synthetic UI fixture only."
+        }
+      ]
+    }
+  ],
+  "critical_thinking": [
+    {
+      "id": "CT1",
+      "title": "모델 가정의 적용 범위",
+      "issue_type": "assumption_to_review",
+      "summary": "가정은 별도 검증이 필요합니다.",
+      "detailed_explanation": "검토 사항 상세 내용이 HTML에 미리 저장되어 있습니다.",
+      "related_nodes": [
+        "A3",
+        "C1",
+        "S1"
+      ],
+      "source_locations": [
+        {
+          "source_id": "main",
+          "document": "main",
+          "locator": "Discussion",
+          "status": "verified",
+          "note": "Synthetic UI fixture only."
+        }
+      ],
+      "alternative_interpretations": "Fixture alternative interpretation.",
+      "why_it_matters": "Fixture explanation of relevance.",
+      "verification_method": "Fixture verification method."
+    }
+  ],
+  "source_verification": {
+    "status": "verified",
+    "sources": [
+      {
+        "id": "main",
+        "kind": "main",
+        "name": "Synthetic fixture authored for UI tests",
+        "status": "verified",
+        "coverage": "Synthetic fixture only, no paper reviewed.",
+        "sha256": ""
+      }
+    ],
+    "checks": [
+      {
+        "target": "E1",
+        "status": "verified",
+        "note": "Fixture record only; not scientific verification."
+      },
+      {
+        "target": "E2",
+        "status": "verified",
+        "note": "Fixture record only; not scientific verification."
+      },
+      {
+        "target": "C1",
+        "status": "verified",
+        "note": "Fixture record only; not scientific verification."
+      },
+      {
+        "target": "S1",
+        "status": "verified",
+        "note": "Fixture record only; not scientific verification."
+      },
+      {
+        "target": "A1",
+        "status": "verified",
+        "note": "Fixture record only; not scientific verification."
+      },
+      {
+        "target": "A2",
+        "status": "verified",
+        "note": "Fixture record only; not scientific verification."
+      },
+      {
+        "target": "A3",
+        "status": "verified",
+        "note": "Fixture record only; not scientific verification."
+      },
+      {
+        "target": "A4",
+        "status": "verified",
+        "note": "Fixture record only; not scientific verification."
+      },
+      {
+        "target": "R1",
+        "status": "verified",
+        "note": "Fixture record only; not scientific verification."
+      },
+      {
+        "target": "R2",
+        "status": "verified",
+        "note": "Fixture record only; not scientific verification."
+      },
+      {
+        "target": "R3",
+        "status": "verified",
+        "note": "Fixture record only; not scientific verification."
+      },
+      {
+        "target": "R4",
+        "status": "verified",
+        "note": "Fixture record only; not scientific verification."
+      },
+      {
+        "target": "R5",
+        "status": "verified",
+        "note": "Fixture record only; not scientific verification."
+      },
+      {
+        "target": "R6",
+        "status": "verified",
+        "note": "Fixture record only; not scientific verification."
+      },
+      {
+        "target": "R7",
+        "status": "verified",
+        "note": "Fixture record only; not scientific verification."
+      },
+      {
+        "target": "R8",
+        "status": "verified",
+        "note": "Fixture record only; not scientific verification."
+      },
+      {
+        "target": "CT1",
+        "status": "verified",
+        "note": "Fixture record only; not scientific verification."
+      }
+    ],
+    "limitations": [
+      "This fixture validates software behavior, not source fidelity of a real paper."
+    ]
+  }
+}

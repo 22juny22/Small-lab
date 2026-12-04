@@ -1,0 +1,1300 @@
+<!doctype html>
+<html lang="ko">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta http-equiv="Content-Security-Policy"
+    content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; connect-src 'none'; font-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+  <title>__PAPER_TITLE__</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --ink: #202936;
+      --muted: #5d6875;
+      --line: #dbe1e6;
+      --paper: #fff;
+      --bg: #f5f6f7;
+      --a: #315d88;
+      --e: #24746b;
+      --c: #805c29;
+      --s: #6d5c8a
+    }
+
+    * {
+      box-sizing: border-box
+    }
+
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font: 15px/1.65 system-ui, -apple-system, "Segoe UI", sans-serif
+    }
+
+    main {
+      max-width: 1440px;
+      padding: 32px clamp(16px, 3vw, 48px) 60px;
+      margin: auto
+    }
+
+    h1 {
+      font-size: clamp(23px, 2.5vw, 34px);
+      line-height: 1.3;
+      max-width: 1100px;
+      margin: 0 0 14px;
+      font-weight: 650
+    }
+
+    h2 {
+      font-size: 18px;
+      margin: 0 0 12px
+    }
+
+    h3 {
+      font-size: 17px;
+      margin: 0 0 10px
+    }
+
+    p {
+      margin: 0 0 14px;
+      white-space: pre-wrap;
+      overflow-wrap: anywhere
+    }
+
+    .metadata {
+      color: var(--muted);
+      font-size: 13px
+    }
+
+    .metadata a {
+      color: var(--a)
+    }
+
+    .intro {
+      display: grid;
+      grid-template-columns: 1.7fr 1fr;
+      gap: 32px;
+      padding: 26px 0
+    }
+
+    .intro article:last-child {
+      border-left: 2px solid var(--line);
+      padding-left: 24px
+    }
+
+    .map-section {
+      background: var(--paper);
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      overflow: hidden
+    }
+
+    .map-head {
+      padding: 18px 20px 10px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap
+    }
+
+    .map-head h2 {
+      margin: 0
+    }
+
+    .tools {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+      align-items: center
+    }
+
+    button,
+    select {
+      font: inherit;
+      font-size: 13px;
+      color: var(--ink);
+      background: white;
+      border: 1px solid #b9c4ce;
+      border-radius: 4px;
+      min-height: 36px;
+      padding: 5px 10px;
+      cursor: pointer
+    }
+
+    button:hover {
+      background: #edf2f6
+    }
+
+    button:focus-visible,
+    select:focus-visible,
+    summary:focus-visible {
+      outline: 3px solid #426da3;
+      outline-offset: 3px
+    }
+
+    label {
+      font-size: 12px;
+      color: var(--muted)
+    }
+
+    .legend {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px 20px;
+      font-size: 12px;
+      padding: 0 20px 14px;
+      color: var(--muted)
+    }
+
+    .key {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px
+    }
+
+    .swatch {
+      width: 13px;
+      height: 10px;
+      border: 2px solid var(--a);
+      background: #edf4fa
+    }
+
+    .swatch.e {
+      border-color: var(--e);
+      background: #edf7f3
+    }
+
+    .swatch.c {
+      border-color: var(--c);
+      background: #fcf5e9
+    }
+
+    .swatch.s {
+      border-color: var(--s);
+      background: #f4f0fa
+    }
+
+    .line-key {
+      width: 22px;
+      border-top: 2px solid #657888
+    }
+
+    .line-key.indirect {
+      border-top-style: dashed
+    }
+
+    .line-key.inference {
+      border-top-style: dotted
+    }
+
+    .line-key.refutes {
+      border-top-color: #9d4747;
+      border-top-style: dashed
+    }
+
+    .line-key.limits {
+      border-top-style: dotted;
+      border-top-color: #876a2d
+    }
+
+    .line-key.dependency {
+      border-top-width: 3px;
+      border-top-style: double
+    }
+
+    .workspace {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 350px;
+      border-top: 1px solid var(--line)
+    }
+
+    .viewport {
+      position: relative;
+      min-width: 0;
+      height: 570px;
+      overflow: hidden;
+      background: #fcfcfd
+    }
+
+    .viewport svg {
+      width: 100%;
+      height: 100%;
+      touch-action: none;
+      display: block
+    }
+
+    .viewport svg:focus-visible {
+      outline: 3px solid #426da3;
+      outline-offset: -3px
+    }
+
+    .graph-node {
+      cursor: pointer
+    }
+
+    .graph-node rect {
+      fill: #edf4fa;
+      stroke: var(--a);
+      stroke-width: 2;
+      vector-effect: non-scaling-stroke
+    }
+
+    .graph-node.experiment rect {
+      fill: #edf7f3;
+      stroke: var(--e)
+    }
+
+    .graph-node.calculation rect {
+      fill: #fcf5e9;
+      stroke: var(--c)
+    }
+
+    .graph-node.simulation rect {
+      fill: #f4f0fa;
+      stroke: var(--s)
+    }
+
+    .graph-node text {
+      font-size: 17px;
+      font-weight: 650;
+      text-anchor: middle;
+      fill: var(--ink);
+      pointer-events: none
+    }
+
+    .graph-node:focus rect,
+    .graph-node.selected rect {
+      stroke-width: 4
+    }
+
+    .graph-node:focus {
+      outline: none
+    }
+
+    .edge {
+      cursor: pointer
+    }
+
+    .edge-line {
+      fill: none;
+      stroke: #657888;
+      stroke-width: 1.7;
+      vector-effect: non-scaling-stroke;
+      pointer-events: none
+    }
+
+    .edge-hit {
+      fill: none;
+      stroke: transparent;
+      stroke-width: 18;
+      vector-effect: non-scaling-stroke;
+      pointer-events: stroke
+    }
+
+    .edge:focus {
+      outline: none
+    }
+
+    .edge:focus .edge-line,
+    .edge.selected .edge-line {
+      stroke-width: 3.4
+    }
+
+    .edge.indirect_support .edge-line {
+      stroke-dasharray: 8 4
+    }
+
+    .edge.model_inference .edge-line {
+      stroke-dasharray: 2 4
+    }
+
+    .edge.refutes .edge-line {
+      stroke: #9d4747;
+      stroke-dasharray: 9 3 2 3
+    }
+
+    .edge.limits .edge-line {
+      stroke: #876a2d;
+      stroke-dasharray: 3 5
+    }
+
+    .edge.dependency .edge-line {
+      stroke: #465366;
+      stroke-dasharray: 12 3
+    }
+
+    .dimmed {
+      opacity: .14
+    }
+
+    .hidden {
+      display: none !important
+    }
+
+    .lane-label,
+    .stage-label {
+      font-size: 13px;
+      fill: var(--muted)
+    }
+
+    .stage-label {
+      font-style: italic;
+      font-size: 12px
+    }
+
+    .graph-status {
+      position: absolute;
+      bottom: 8px;
+      left: 12px;
+      color: var(--muted);
+      font-size: 11px;
+      pointer-events: none
+    }
+
+    .panel {
+      border-left: 1px solid var(--line);
+      height: 570px;
+      overflow: auto;
+      padding: 22px;
+      scrollbar-gutter: stable;
+      overflow-wrap: anywhere
+    }
+
+    .panel-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 18px
+    }
+
+    .panel-header h3 {
+      margin: 0
+    }
+
+    .panel-close {
+      font-size: 16px
+    }
+
+    .panel dl {
+      margin: 0
+    }
+
+    .panel dt {
+      color: var(--muted);
+      font-size: 12px;
+      font-weight: 600;
+      margin: 18px 0 5px
+    }
+
+    .panel dd {
+      margin: 0;
+      white-space: pre-wrap;
+      font-size: 14px
+    }
+
+    .panel li {
+      margin-bottom: 8px
+    }
+
+    .refs {
+      font-size: 12px;
+      color: var(--muted);
+      padding-left: 16px
+    }
+
+    .jump {
+      min-height: 30px;
+      font-size: 12px;
+      padding: 3px 8px;
+      margin: 3px 6px 3px 0;
+      color: var(--a)
+    }
+
+    .connection {
+      padding: 12px 0;
+      border-bottom: 1px solid var(--line)
+    }
+
+    .connection p {
+      font-size: 13px
+    }
+
+    .tooltip {
+      position: fixed;
+      z-index: 30;
+      max-width: min(360px, calc(100vw - 24px));
+      padding: 12px 15px;
+      background: #24323e;
+      color: white;
+      border-radius: 6px;
+      font-size: 13px;
+      line-height: 1.55;
+      white-space: pre-wrap;
+      box-shadow: 0 6px 20px #0002;
+      pointer-events: none;
+      overflow-wrap: anywhere
+    }
+
+    .below {
+      padding-top: 24px;
+      max-width: 1100px
+    }
+
+    .below>details {
+      border-bottom: 1px solid var(--line);
+      padding: 14px 0
+    }
+
+    .below summary {
+      cursor: pointer;
+      font-weight: 600
+    }
+
+    .below details p {
+      padding-top: 12px
+    }
+
+    .ct-list {
+      padding: 0;
+      list-style: none
+    }
+
+    .ct-list>li {
+      border-bottom: 1px solid var(--line);
+      padding: 12px 0
+    }
+
+    .ct-list summary {
+      font-size: 14px;
+      font-weight: 500
+    }
+
+    .ct-body {
+      padding: 14px 0 4px 18px
+    }
+
+    .ct-body h3 {
+      font-size: 13px;
+      color: var(--muted);
+      margin-top: 16px
+    }
+
+    .ct-body p {
+      font-size: 14px
+    }
+
+    .verification {
+      font-size: 12px;
+      color: var(--muted)
+    }
+
+    .verification strong {
+      color: #8c4b25
+    }
+
+    .verification ul {
+      padding-left: 18px
+    }
+
+    .empty-hint {
+      color: var(--muted);
+      font-size: 14px
+    }
+
+    .backdrop {
+      display: none
+    }
+
+    .no-results {
+      padding: 20px;
+      position: absolute;
+      top: 30px;
+      left: 15px
+    }
+
+    .connection p:last-child {
+      margin-bottom: 0
+    }
+
+    @media(max-width:1050px) {
+      .workspace {
+        grid-template-columns: minmax(0, 1fr) 310px
+      }
+
+      .panel {
+        padding: 18px
+      }
+
+      .viewport,
+      .panel {
+        height: 520px
+      }
+    }
+
+    @media(max-width:780px) {
+      main {
+        padding-top: 22px
+      }
+
+      .intro {
+        grid-template-columns: 1fr;
+        gap: 10px
+      }
+
+      .intro article:last-child {
+        border-left: 0;
+        padding: 0
+      }
+
+      .workspace {
+        display: block
+      }
+
+      .viewport {
+        height: 480px
+      }
+
+      .panel {
+        display: none;
+        position: fixed;
+        z-index: 21;
+        right: 0;
+        top: 0;
+        bottom: 0;
+        height: 100dvh;
+        width: min(400px, 94vw);
+        background: white;
+        box-shadow: -8px 0 30px #0002
+      }
+
+      .panel.open {
+        display: block
+      }
+
+      .panel.open~.backdrop {
+        display: block;
+        position: fixed;
+        z-index: 20;
+        inset: 0;
+        background: #17233466
+      }
+
+      .map-head {
+        padding: 16px
+      }
+
+      .legend {
+        padding: 0 16px 12px
+      }
+
+      .tools select {
+        max-width: 170px
+      }
+
+      .panel-header {
+        position: sticky;
+        top: -18px;
+        background: white;
+        padding: 10px 0;
+        z-index: 1
+      }
+    }
+
+    @media print {
+
+      .tools,
+      .tooltip,
+      .panel,
+      .graph-status {
+        display: none !important
+      }
+
+      .workspace {
+        display: block
+      }
+
+      .viewport {
+        height: 600px
+      }
+
+      body {
+        background: white
+      }
+
+      main {
+        padding: 0
+      }
+    }
+
+__READING_CSS__
+  </style>
+</head>
+
+<body>
+  <main>
+    <header>
+      <h1 id="paper-title"></h1>
+      <p class="metadata" id="paper-meta"></p>
+    </header>
+    <section class="intro">
+      <article>
+        <h2>Summary</h2>
+        <p id="summary"></p>
+      </article>
+      <article>
+        <h2>Core Thesis</h2>
+        <p id="thesis"></p>
+      </article>
+    </section>
+    <section class="map-section" aria-labelledby="map-title">
+      <div class="map-head">
+        <h2 id="map-title">Argument–Evidence Map</h2>
+        <div class="tools" id="tools">
+          <button id="zoom-out" aria-label="Zoom out">−</button><button id="zoom-in"
+            aria-label="Zoom in">+</button><button id="reset">Reset view</button>
+          <label><span id="group-label">Group</span> <select id="group-filter"></select></label>
+          <label><span id="edge-label">Logical relation</span> <select id="edge-filter"></select></label>
+        </div>
+      </div>
+      <div class="legend" id="legend"></div>
+      <div class="workspace">
+        <div class="viewport" id="viewport"><svg id="graph" role="group" tabindex="0"
+            aria-label="Argument and evidence graph">
+            <defs>
+              <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7"
+                markerHeight="7" orient="auto-start-reverse">
+                <path d="M 0 0 L 10 5 L 0 10 z" fill="#657888" />
+              </marker>
+              <marker id="arrow-red" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7"
+                markerHeight="7" orient="auto-start-reverse">
+                <path d="M 0 0 L 10 5 L 0 10 z" fill="#9d4747" />
+              </marker>
+            </defs>
+            <g id="scene"></g>
+          </svg><span class="graph-status" id="graph-hint"></span>
+          <p class="no-results hidden" id="no-results"></p>
+        </div>
+        <aside class="panel" id="panel" tabindex="-1" aria-label="Details">
+          <p class="empty-hint" id="panel-hint"></p>
+        </aside>
+        <div class="backdrop" id="backdrop"></div>
+      </div>
+    </section>
+    <section class="below">
+      <details id="concepts">
+        <summary>Core Concepts</summary>
+        <div id="concept-body"></div>
+      </details>
+      <section aria-labelledby="ct-heading" style="padding-top:24px">
+        <h2 id="ct-heading">Critical Thinking</h2>
+        <ol id="critical-thinking" class="ct-list"></ol>
+      </section>
+      <details class="verification">
+        <summary id="verification-title"></summary>
+        <div id="verification-body"></div>
+      </details>
+    </section>
+    <noscript>This reader requires JavaScript. All analysis data is embedded in this file. No
+      network connection is required.</noscript>
+  </main>
+  <div class="tooltip hidden" id="tooltip" role="tooltip"></div>
+  <script id="graph-data" type="application/json">
+    __GRAPH_JSON__
+
+  </script>
+  <script>
+    'use strict';
+    (() => {
+      const data = JSON.parse(document.getElementById('graph-data').textContent);
+      const ko = data.language === 'ko';
+      document.documentElement.lang = data.language;
+      const labels = {
+        argument: ['Argument', 'Argument'],
+        experiment: ['Experiment', 'Experiment'],
+        calculation: ['Calculation', 'Calculation'],
+        simulation: ['Simulation', 'Simulation'],
+        direct_support: ['Direct support', '직접 근거'],
+        indirect_support: ['Indirect support', '간접 근거'],
+        model_inference: ['Model inference', '모델 기반 추론'],
+        refutes: ['Counter-evidence', '반박 근거'],
+        limits: ['Limitation', '한계'],
+        dependency: ['Logical dependency', '논리적 의존'],
+        author_intent: ['Author intent', '저자 주장'],
+        source_facts: ['Source facts and data', '원문 사실·데이터'],
+        reasonable_inference: ['Analyst inference', '분석자 추론'],
+        unverifiable: ['Unverifiable', '확인 불가'],
+        verified: ['Reviewed against source', '원문 대조 완료'],
+        unverified: ['Review incomplete', '검토 미완료'],
+        unavailable: ['Source unavailable', '원문 접근 불가'],
+        core_claim: ['Core claim', '핵심 주장'],
+        explanation: ['Explanation', '설명'],
+        supporting_evidence: ['Supporting evidence', '뒷받침하는 근거'],
+        objective: ['Objective', '목적'],
+        method: ['Method', '기법'],
+        sample_and_conditions: ['Sample and conditions', '시료 및 조건'],
+        independent_variables: ['Independent variables', '조절한 변수'],
+        measured_observables: ['Measured observables / computed outputs', '측정 물리량 / 계산 출력'],
+        derived_quantities: ['Derived quantities', '유도한 물리량'],
+        claim_kind: ['Claim kind', '주장 유형'],
+        result: ['Reported result', '보고된 결과'],
+        theoretical: ['Theoretical claim', '이론적 주장'],
+        hypothesis: ['Hypothesis', '가설'],
+        outlook: ['Future outlook', '향후 전망'],
+        confirmed_error: ['Confirmed error', '확인된 오류'],
+        assumption_to_review: ['Assumption to review', '검토할 가정'],
+        limitation: ['Limitation', '한계'],
+        open_question: ['Open question', '미해결 질문']
+      };
+      const tr = key => labels[key] ? labels[key][ko ? 1 : 0] : key;
+      const text = (en, kr) => ko ? kr : en;
+      const byId = id => document.getElementById(id);
+      const el = (tag, content, className) => {
+        const item = document.createElement(tag);
+        if (content !== undefined) item.textContent = content;
+        if (className) item.className = className;
+        return item;
+      };
+      const svgEl = (tag, attrs) => {
+        const item = document.createElementNS('http://www.w3.org/2000/svg', tag);
+        for (const [key, value] of Object.entries(attrs)) item.setAttribute(key, String(value));
+        return item;
+      };
+      const nodes = new Map(data.nodes.map(n => [n.id, n]));
+      const edges = new Map(data.edges.map(e => [e.id, e]));
+      const panel = byId('panel'),
+        tooltip = byId('tooltip'),
+        graph = byId('graph'),
+        scene = byId('scene');
+      let selected = null,
+        lastFocus = null;
+      const nodeElements = new Map(),
+        edgeElements = new Map();
+      const figureRegistry = new Map(data.figure_registry.map(figure => [figure.id, figure]));
+      const referenceRegistry = new Map(data.inline_references.map(ref => [ref.id, ref]));
+      let figurePinned = false, activeFigureReference = null, figurePanelMode = false;
+      setupReadingLayout();
+      const args = data.nodes.filter(n => n.type === 'argument');
+      const evidence = data.nodes.filter(n => n.type !== 'argument');
+      const argumentOrder = new Map(args.map((n, i) => [n.id, i]));
+      evidence.sort((a, b) => a.source_order.sequence - b.source_order.sequence);
+      const height = Math.max(410, Math.max(args.length, evidence.length) * 86 + 180 + data.argument_flow_groups.length * 44);
+      const positions = new Map();
+      args.forEach((n, i) => positions.set(n.id, {
+        x: 540,
+        y: 105 + i * 86 + data.argument_flow_groups.filter(group => argumentOrder.get(group.node_ids[0]) <= i).length * 44
+      }));
+      evidence.forEach((n, i) => positions.set(n.id, {
+        x: 145,
+        y: 105 + i * 86
+      }));
+      const width = Math.max(830, 750 + data.edges.filter(e => e.relation_type === 'dependency')
+        .length * 14);
+      let view = {
+        x: 0,
+        y: 0,
+        w: width,
+        h: height
+      };
+      const setView = () => graph.setAttribute('viewBox',
+        `${view.x} ${view.y} ${view.w} ${view.h}`);
+      const reset = () => {
+        view = {
+          x: 0,
+          y: 0,
+          w: width,
+          h: height
+        };
+        setView();
+      };
+      const zoom = factor => {
+        const w = Math.min(width * 2, Math.max(170, view.w * factor)),
+          h = view.h * w / view.w;
+        view.x += (view.w - w) / 2;
+        view.y += (view.h - h) / 2;
+        view.w = w;
+        view.h = h;
+        setView();
+      };
+      reset();
+      byId('paper-title').textContent = data.paper.title;
+      const meta = byId('paper-meta');
+      meta.append(el('span', [data.paper.authors.join(', '), data.paper.journal, data.paper.year,
+        data.paper.version
+      ].filter(Boolean).join(' · ')));
+      if (data.paper.doi) {
+        meta.append(document.createTextNode(' · DOI '));
+        if (/^10\.\d{4,9}\/[\x21-\x7e]+$/.test(data.paper.doi)) {
+          const link = el('a', data.paper.doi);
+          link.href = 'https://doi.org/' + encodeURI(data.paper.doi);
+          link.rel = 'noopener noreferrer';
+          meta.append(link);
+        } else meta.append(el('span', data.paper.doi));
+      }
+      byId('summary').textContent = data.summary;
+      byId('thesis').textContent = data.core_thesis;
+      byId('reset').textContent = text('Reset view', '화면 초기화');
+      byId('group-label').textContent = text('Group', '연구 단계');
+      byId('edge-label').textContent = text('Relation', '관계');
+      byId('graph-hint').textContent = text('Drag to pan · + / − zoom · 0 reset · Enter details',
+        '드래그 이동 · + / − 확대·축소 · 0 초기화 · Enter 상세');
+      byId('panel-hint').textContent = text(
+        'Select a node or arrow to inspect its source-grounded details.',
+        '노드나 화살표를 선택하면 근거와 상세 분석을 볼 수 있습니다.');
+      byId('no-results').textContent = text('No relations match this filter.',
+        '선택한 조건에 해당하는 관계가 없습니다.');
+
+      function sourceList(locations) { return structuredSources(locations); }
+
+      function links(ids) {
+        const wrap = el('div');
+        for (const id of [...new Set(ids)]) {
+          const button = el('button', id, 'jump');
+          button.addEventListener('click', () => openNode(id));
+          wrap.append(button);
+        }
+        return wrap;
+      }
+
+      function field(parent, label, value) {
+        const block = el('div');
+        block.append(el('dt', label));
+        const dd = el('dd');
+        if (Array.isArray(value)) {
+          const list = el('ul');
+          value.forEach(v => list.append(el('li', v)));
+          dd.append(list);
+        } else dd.textContent = value;
+        block.append(dd);
+        parent.append(block);
+      }
+
+      function highlight(id) {
+        const litNodes = new Set(),
+          litEdges = new Set();
+        if (nodes.has(id)) {
+          litNodes.add(id);
+          data.edges.forEach(e => {
+            if (e.source === id || e.target === id) {
+              litNodes.add(e.source);
+              litNodes.add(e.target);
+              litEdges.add(e.id);
+            }
+          });
+        } else if (edges.has(id)) {
+          const edge = edges.get(id);
+          litNodes.add(edge.source);
+          litNodes.add(edge.target);
+          litEdges.add(id);
+        }
+        nodeElements.forEach((item, key) => item.classList.toggle('dimmed', !!id && !litNodes.has(
+          key)));
+        edgeElements.forEach((item, key) => item.classList.toggle('dimmed', !!id && !litEdges.has(
+          key)));
+      }
+
+      function hideTooltip() {
+        tooltip.classList.add('hidden');
+        highlight(selected);
+      }
+
+      function showTooltip(id, event) {
+        let content;
+        if (nodes.has(id)) {
+          const n = nodes.get(id);
+          content = n.type === 'argument' ? `${n.id} · ${n.detail.core_claim}` :
+            `${n.id} · ${n.title}\n${n.detail.objective}\n${n.detail.method}`;
+        } else {
+          const e = edges.get(id);
+          content =
+            `${e.source} → ${e.target}\n${edgeDimensionSummary(e)} · ${e.explanation}\n${e.evidence_locations.map(l=>l.document.toUpperCase()+' · '+l.locator).join('; ')}\n${e.limitations}`;
+        }
+        tooltip.textContent = content;
+        tooltip.classList.remove('hidden');
+        const rect = event.currentTarget.getBoundingClientRect();
+        const x = event.clientX || rect.x + rect.width / 2,
+          y = event.clientY || rect.bottom;
+        const tw = tooltip.offsetWidth,
+          th = tooltip.offsetHeight;
+        tooltip.style.left = Math.max(8, Math.min(innerWidth - tw - 8, x + 14)) + 'px';
+        tooltip.style.top = Math.max(8, Math.min(innerHeight - th - 8, y + 16)) + 'px';
+        highlight(id);
+      }
+
+      function select(id, title) {
+        if (!panel.contains(document.activeElement)) lastFocus = document.activeElement;
+        selected = id;
+        hideTooltip();
+        nodeElements.forEach((item, key) => item.classList.toggle('selected', key === id));
+        edgeElements.forEach((item, key) => item.classList.toggle('selected', key === id));
+        panel.replaceChildren();
+        const header = el('div', undefined, 'panel-header');
+        header.append(el('h3', title));
+        const close = el('button', '×', 'panel-close');
+        close.setAttribute('aria-label', text('Close details', '상세 닫기'));
+        close.addEventListener('click', closePanel);
+        header.append(close);
+        panel.append(header);
+        panel.classList.add('open');
+        panel.setAttribute('role', 'complementary');
+        byId('reading-overview').hidden = true;
+        byId('center-panel').scrollTop = 0;
+        panel.scrollTop = 0;
+        panel.focus();
+        highlight(id);
+      }
+
+      function closePanel() {
+        panel.classList.remove('open');
+        byId('reading-overview').hidden = false;
+        panel.removeAttribute('aria-modal');
+        panel.setAttribute('role', 'complementary');
+        selected = null;
+        nodeElements.forEach(item => item.classList.remove('selected'));
+        edgeElements.forEach(item => item.classList.remove('selected'));
+        highlight(null);
+        const hint = el('p', text(
+          'Select a node or arrow to inspect its source-grounded details.',
+          '노드나 화살표를 선택하면 근거와 상세 분석을 볼 수 있습니다.'), 'empty-hint');
+        panel.replaceChildren(hint);
+        lastFocus?.focus();
+      }
+
+      function connection(edge) {
+        const block = el('div', undefined, 'connection');
+        const button = el('button', `${edge.source} → ${edge.target} · ${dimensionLabel(edge.logical_relation)} · ${dimensionLabel(edge.directness)}`,
+          'jump');
+        button.addEventListener('click', () => openEdge(edge.id));
+        block.append(button, el('p', edge.explanation), figureReferences(edge.figure_reference_ids));
+        return block;
+      }
+
+      function openNode(id) { renderNode(id); }
+      function openEdge(id) { renderEdge(id); }
+
+      function bindGraphItem(item, id, open) {
+        item.addEventListener('pointerenter', e => showTooltip(id, e));
+        item.addEventListener('pointerleave', hideTooltip);
+        item.addEventListener('focus', e => showTooltip(id, e));
+        item.addEventListener('blur', hideTooltip);
+        item.addEventListener('click', () => open(id));
+        item.addEventListener('keydown', e => {
+          if (e.key === 'Enter' || e.key === ' ') {
+            e.preventDefault();
+            open(id);
+          }
+          if (['ArrowUp', 'ArrowDown', 'ArrowLeft', 'ArrowRight'].includes(e.key)) {
+            e.preventDefault();
+            e.stopPropagation();
+            const items = [...nodeElements.values(), ...edgeElements.values()].filter(n => !n
+              .classList.contains('hidden'));
+            const index = items.indexOf(item),
+              step = ['ArrowUp', 'ArrowLeft'].includes(e.key) ? -1 : 1;
+            items[(index + step + items.length) % items.length]?.focus();
+          }
+        });
+      }
+      const leftLabel = svgEl('text', {
+        x: 145,
+        y: 28,
+        'text-anchor': 'middle',
+        class: 'lane-label'
+      });
+      leftLabel.textContent = text('Experiments / computations', '실험 / 계산');
+      scene.append(leftLabel);
+      const rightLabel = svgEl('text', {
+        x: 540,
+        y: 28,
+        'text-anchor': 'middle',
+        class: 'lane-label'
+      });
+      rightLabel.textContent = 'Arguments';
+      scene.append(rightLabel);
+      let dependencyIndex = 0;
+      data.edges.forEach((edge, index) => {
+        const a = positions.get(edge.source),
+          b = positions.get(edge.target);
+        let d;
+        if (edge.relation_type === 'dependency') {
+          const lane = 700 + (dependencyIndex++) * 14;
+          d = `M ${a.x+40} ${a.y} C ${lane} ${a.y}, ${lane} ${b.y}, ${b.x+40} ${b.y}`;
+        } else {
+          d = `M ${a.x+40} ${a.y} C 330 ${a.y}, 350 ${b.y}, ${b.x-40} ${b.y}`;
+        }
+        const group = svgEl('g', {
+          class: `edge ${edge.logical_relation} ${edge.directness}`,
+          tabindex: 0,
+          role: 'button',
+          'aria-label': `${edge.id} ${edge.source} to ${edge.target} ${dimensionLabel(edge.logical_relation)} · ${dimensionLabel(edge.directness)}`,
+          'data-edge-id': edge.id
+        });
+        group.append(svgEl('path', {
+          d,
+          class: 'edge-line',
+          'marker-end': `url(#${edge.relation_type==='refutes'?'arrow-red':'arrow'})`
+        }), svgEl('path', {
+          d,
+          class: 'edge-hit'
+        }));
+        group.append(svgEl('rect', {
+          x: a.x + 39,
+          y: a.y - 1,
+          width: 2,
+          height: 2,
+          fill: 'none',
+          'pointer-events': 'none',
+          'aria-hidden': 'true'
+        }));
+        scene.append(group);
+        edgeElements.set(edge.id, group);
+        bindGraphItem(group, edge.id, openEdge);
+      });
+      data.nodes.forEach(node => {
+        const p = positions.get(node.id);
+        const group = svgEl('g', {
+          class: `graph-node ${node.type}`,
+          transform: `translate(${p.x-40},${p.y-22})`,
+          tabindex: 0,
+          role: 'button',
+          'aria-label': `${node.id} ${node.title}`,
+          'data-node-id': node.id
+        });
+        group.append(svgEl('rect', {
+          x: 0,
+          y: 0,
+          width: 80,
+          height: 44,
+          rx: 4
+        }));
+        const label = svgEl('text', {
+          x: 40,
+          y: 28
+        });
+        label.textContent = node.id;
+        group.append(label);
+        scene.append(group);
+        nodeElements.set(node.id, group);
+        bindGraphItem(group, node.id, openNode);
+      });
+      const groupElements = [];
+      data.argument_flow_groups.forEach(group => {
+        const groupElement = svgEl('g', {class: 'arg-group', 'aria-hidden': 'true'});
+        const members = group.node_ids.map(id => positions.get(id));
+        const top = Math.min(...members.map(p => p.y)) - 55;
+        const bottom = Math.max(...members.map(p => p.y)) + 34;
+        groupElement.append(svgEl('rect', {x: 470, y: top, width: 150, height: bottom-top, rx: 5}));
+        const label = svgEl('text', {x: 480, y: top+20});
+        label.textContent = group.label.length > 20 ? group.label.slice(0,19)+'…' : group.label;
+        const title = svgEl('title', {});title.textContent = group.label;label.append(title);
+        groupElement.append(label);scene.insertBefore(groupElement, scene.firstChild);
+        groupElements.push(groupElement);
+      });
+      for (const type of ['argument', 'experiment', 'calculation', 'simulation']) {
+        if (!data.nodes.some(n => n.type === type)) continue;
+        const key = el('span', undefined, 'key');
+        key.append(el('i', undefined, 'swatch ' + type[0]), document.createTextNode(tr(type)));
+        byId('legend').append(key);
+      }
+      for (const relation of [...new Set(data.edges.map(e => e.logical_relation))]) {
+        const key = el('span', undefined, 'key');
+        key.append(el('i', undefined, 'line-key ' + (relation === 'depends_on' ? 'dependency' : relation)),
+          document.createTextNode(dimensionLabel(relation))); byId('legend').append(key);
+      }
+      for (const value of ['direct','indirect']) {
+        const key=el('span',undefined,'key');key.append(el('i',undefined,'line-key '+value),document.createTextNode(dimensionLabel(value)));byId('legend').append(key);
+      }
+      const groupFilter = byId('group-filter'), edgeFilter = byId('edge-filter');
+      function option(select, value, label) { const o=el('option',label);o.value=value;select.append(o); }
+      option(groupFilter,'all',text('All nodes','모든 노드'));
+      data.argument_flow_groups.forEach((g,i)=>option(groupFilter,String(i),g.label));
+      option(edgeFilter,'all','All logical relations');
+      for(const relation of [...new Set(data.edges.map(e=>e.logical_relation))]) option(edgeFilter,relation,dimensionLabel(relation));
+      const dimensionFilters = [['evidence_origin','Evidence origin'],['evidence_type','Evidence type'],
+        ['directness','Directness'],['evidence_sufficiency','Sufficiency']].map(([field,label])=>{
+          const wrap=el('label',label+' '), control=el('select');control.id=field+'-filter';
+          control.setAttribute('aria-label',label);option(control,'all','All');
+          [...new Set(data.edges.map(e=>e[field]))].forEach(value=>option(control,value,dimensionLabel(value)));
+          wrap.append(control);byId('tools').append(wrap);return {field,control};
+        });
+
+      function filter() {
+        const group = groupFilter.value,
+          relation = edgeFilter.value;
+        const argumentsVisible = new Set(group === 'all' ? args.map(n => n.id) : data
+          .argument_flow_groups[Number(group)].node_ids);
+        const allowed = data.edges.filter(e => (relation === 'all' || e.logical_relation ===
+          relation) && dimensionFilters.every(({field,control})=>control.value==='all'||e[field]===control.value) && (argumentsVisible.has(e.target) || e.relation_type === 'dependency' &&
+          argumentsVisible.has(e.source)));
+        const visible = new Set([...argumentsVisible, ...allowed.flatMap(e => [e.source, e
+          .target
+        ])]);
+        if (group === 'all' && relation === 'all' && dimensionFilters.every(({control})=>control.value==='all')) data.nodes.forEach(n => visible.add(n.id));
+        edgeElements.forEach((item, id) => {
+          const show = allowed.some(e => e.id === id);
+          item.classList.toggle('hidden', !show);
+          item.setAttribute('tabindex', show ? '0' : '-1');
+        });
+        nodeElements.forEach((item, id) => {
+          const show = visible.has(id);
+          item.classList.toggle('hidden', !show);
+          item.setAttribute('tabindex', show ? '0' : '-1');
+        });
+        byId('no-results').classList.toggle('hidden', allowed.length > 0 || data.edges.length ===
+          0);
+        groupElements.forEach((item, index) => item.classList.toggle('hidden',
+          group !== 'all' && index !== Number(group)));
+        if (group !== 'all' || relation !== 'all') {
+          const points = [...visible].map(id => positions.get(id));
+          const top = Math.min(...points.map(point => point.y)) - 60;
+          const bottom = Math.max(...points.map(point => point.y)) + 60;
+          view = {
+            x: 55,
+            y: top,
+            w: width - 80,
+            h: Math.max(220, bottom - top)
+          };
+          leftLabel.setAttribute('y', top + 20);
+          rightLabel.setAttribute('y', top + 20);
+          setView();
+        } else {
+          leftLabel.setAttribute('y', 28);
+          rightLabel.setAttribute('y', 28);
+          reset();
+        }
+        hideTooltip();
+      }
+      groupFilter.addEventListener('change', filter);
+      edgeFilter.addEventListener('change', filter);
+      dimensionFilters.forEach(({control})=>control.addEventListener('change',filter));
+      byId('zoom-in').addEventListener('click', () => zoom(.8));
+      byId('zoom-out').addEventListener('click', () => zoom(1.25));
+      const resetControls = () => {
+        groupFilter.value = 'all';
+        edgeFilter.value = 'all';
+        dimensionFilters.forEach(({control})=>control.value='all');
+        filter();
+        reset();
+      };
+      byId('reset').addEventListener('click', resetControls);
+      graph.addEventListener('keydown', e => {
+        if (e.key === '+' || e.key === '=') {
+          e.preventDefault();
+          zoom(.8);
+        }
+        if (e.key === '-') {
+          e.preventDefault();
+          zoom(1.25);
+        }
+        if (e.key === '0') {
+          e.preventDefault();
+          resetControls();
+        }
+        if (e.target === graph && e.key.startsWith('Arrow')) {
+          e.preventDefault();
+          view.x += e.key === 'ArrowLeft' ? -40 : e.key === 'ArrowRight' ? 40 : 0;
+          view.y += e.key === 'ArrowUp' ? -40 : e.key === 'ArrowDown' ? 40 : 0;
+          setView();
+        }
+      });
+      let drag = null;
+      graph.addEventListener('pointerdown', e => {
+        if (e.target.closest('.graph-node,.edge')) return;
+        drag = {
+          id: e.pointerId,
+          x: e.clientX,
+          y: e.clientY,
+          view: {
+            ...view
+          }
+        };
+        graph.setPointerCapture(e.pointerId);
+      });
+      graph.addEventListener('pointermove', e => {
+        if (!drag || drag.id !== e.pointerId) return;
+        const bounds = graph.getBoundingClientRect();
+        const scale = Math.max(view.w / bounds.width, view.h / bounds.height);
+        view.x = drag.view.x - (e.clientX - drag.x) * scale;
+        view.y = drag.view.y - (e.clientY - drag.y) * scale;
+        setView();
+        hideTooltip();
+      });
+      const stopDrag = () => {
+        drag = null;
+      };
+      graph.addEventListener('pointerup', stopDrag);
+      graph.addEventListener('pointercancel', stopDrag);
+      byId('backdrop').addEventListener('click', closePanel);
+      document.addEventListener('keydown', e => {
+        if (e.key === 'Escape') {
+          if (byId('figure-modal')?.open) return;
+          hideTooltip();
+          closePanel();
+        }
+        if (false && e.key === 'Tab') {
+          const items = [...panel.querySelectorAll('button,a,[tabindex="0"]')];
+          if (e.shiftKey && (document.activeElement === items[0] || document.activeElement ===
+              panel)) {
+            e.preventDefault();
+            items.at(-1)?.focus();
+          } else if (!e.shiftKey && document.activeElement === items.at(-1)) {
+            e.preventDefault();
+            items[0]?.focus();
+          }
+        }
+      });
+      if (!data.core_concepts.length) byId('concepts').hidden = true;
+      data.core_concepts.forEach(c => {
+        byId('concept-body').append(el('h3', c.term), el('p', c.explanation), sourceList(c
+          .source_locations));
+      });
+      for (const issue of data.critical_thinking) {
+        const li = el('li');
+        const details = el('details');
+        details.id = issue.id;
+        const summary = el('summary',
+          `${issue.id}. ${issue.title} · ${tr(issue.issue_type)} · ${issue.source_locations.map(l=>l.document.toUpperCase()+' '+l.locator).join('; ')}`
+        );
+        const body = el('div', undefined, 'ct-body');
+        body.append(el('p', `${tr(issue.issue_type)} · ${issue.summary}`));
+        const fields = [
+          ['detailed_explanation', 'Detailed explanation', '상세 설명'],
+          ['alternative_interpretations', 'Alternative interpretations', '대안 해석'],
+          ['why_it_matters', 'Why it matters', '검토가 중요한 이유'],
+          ['verification_method', 'Possible verification method', '가능한 검증 방법']
+        ];
+        for (const [key, en, kr] of fields) body.append(el('h3', text(en, kr)), el('p', issue[
+          key]));
+        body.append(links(issue.related_nodes), sourceList(issue.source_locations));
+        summary.addEventListener('click', event => {event.preventDefault();renderCriticalThinking(issue);});
+        details.append(summary, body);
+        li.append(details);
+        byId('critical-thinking').append(li);
+      }
+      if (!data.critical_thinking.length) byId('critical-thinking').append(el('li', text(
+        'No source-grounded issues identified in this review.',
+        '이번 검토에서 원문에 근거한 검토 사항이 확인되지 않았습니다.')));
+      const verification = data.source_verification;
+      byId('verification-title').textContent = text('Source verification', '원문 검증') + ' · ' + tr(
+        verification.status);
+      const vb = byId('verification-body');
+      verification.sources.forEach(s => vb.append(el('p',
+        `${s.id} · ${s.kind.toUpperCase()} · ${s.name}\n${tr(s.status)} · ${s.coverage}${s.sha256?'\nSHA-256 '+s.sha256:''}`
+      )));
+      verification.checks.forEach(c => vb.append(el('p',
+        `${c.target} · ${tr(c.status)} · ${c.note}`)));
+      verification.limitations.forEach(l => vb.append(el('p', l)));
+      if (verification.status !== 'verified') {
+        const warning = el('strong', text(
+          'Source review is incomplete. Inspect the verification record.',
+          '원문 검토가 미완료입니다. 검증 기록을 확인하세요.'));
+        byId('paper-meta').append(document.createElement('br'), warning);
+      }
+__READING_JS__
+    })();
+
+  </script>
+</body>
+
+</html>
