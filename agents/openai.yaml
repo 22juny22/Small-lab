@@ -1,4 +1,4 @@
 interface:
   display_name: "DeepRead — Evidence-first Reading"
   short_description: "Trace claims to evidence across articles, books, PDFs, and document sets."
-  default_prompt: "Use $dsh-deepread to normalize my request into English, analyze the sources in English, trace every important claim to evidence, and provide the final answer in Korean."
+  default_prompt: "Use $dsh-deepread to normalize my request into English, analyze the sources in English, trace every important claim to evidence, and build a source-verified standalone interactive Argument–Evidence HTML in deep mode, and provide only a short Korean summary, core thesis, and HTML link in chat."
