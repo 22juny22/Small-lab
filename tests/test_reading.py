@@ -138,7 +138,11 @@ class ReadingTests(unittest.TestCase):
             Path(folder,'source.pdf').write_bytes(raw)
             figure=copy.deepcopy(self.data['figure_registry'][0]);figure.pop('image')
             figure['bbox']={'x':5,'y':5,'width':190,'height':290}
-            result=extract({'source_files':{'main':'source.pdf'},'dpi':144,'figures':[figure]},folder)[0]
+            blocked=extract({'source_files':{'main':'source.pdf'},'figures':[figure]},folder)[0]
+            self.assertEqual(blocked['extraction_status'],'unavailable')
+            self.assertIn('Full-page replacement rejected',blocked['note'])
+            self.assertEqual(blocked['image']['data_uri'],'')
+            result=extract({'source_files':{'main':'source.pdf'},'dpi':144,'figures':[figure],'full_page_figure_ids':[figure['id']]},folder)[0]
             self.assertEqual(result['extraction_status'],'unverified')
             self.assertEqual((result['image']['width'],result['image']['height']),(400,600))
 

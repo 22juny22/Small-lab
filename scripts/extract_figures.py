@@ -77,6 +77,8 @@ def extract(manifest, base_dir):
             b = figure["bbox"]
             if min(b["x"], b["y"]) < 0 or min(b["width"], b["height"]) <= 0 or b["x"] + b["width"] > page_width or b["y"] + b["height"] > page_height:
                 raise ValueError("Crop bounds exceed the original PDF page")
+            if b['width'] * b['height'] / (page_width * page_height) >= .90 and figure['id'] not in manifest.get('full_page_figure_ids', []):
+                raise ValueError('Full-page replacement rejected. Extract the Figure region only; no article body text. Dedicated Figure pages require explicit visual review and full_page_figure_ids.')
             # Expand inspected regions conservatively; page edges are the only automatic clamp.
             original = dict(b)
             x = max(0, b['x'] - padding); y = max(0, b['y'] - padding)
