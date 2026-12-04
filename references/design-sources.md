@@ -53,3 +53,8 @@ Cytoscape.js official documentation — https://js.cytoscape.org/
 Franz et al. Cytoscape.js: a graph theory library for visualisation and analysis. Bioinformatics 2016, 32, 309–311. DOI https://doi.org/10.1093/bioinformatics/btv557
 
 Reviewed the official layout, graph, event and rendering documentation. Used original inline SVG instead to keep this two-column graph dependency-free and offline. Cytoscape.js is neither bundled nor required; its license is therefore not added as a redistributed dependency.
+
+
+## Reading interface v2
+
+The three-column reader, source-order metadata, structured tables, original-PDF rasterization, safe data-URI registry, panel padding, whole-image viewport fitting, and backwards-compatible migration are original additions. Poppler is an optional local extraction prerequisite, not bundled executable code. Paper-dependent coordinates, text, images and reports are deliberately excluded from this public repository. The full-Figure fallback is required when source boundaries are uncertain.

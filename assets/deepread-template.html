@@ -629,6 +629,7 @@
       }
     }
 
+__READING_CSS__
   </style>
 </head>
 
@@ -771,26 +772,23 @@
         lastFocus = null;
       const nodeElements = new Map(),
         edgeElements = new Map();
+      const figureRegistry = new Map(data.figure_registry.map(figure => [figure.id, figure]));
+      const referenceRegistry = new Map(data.inline_references.map(ref => [ref.id, ref]));
+      let figurePinned = false, activeFigureReference = null, figurePanelMode = false;
+      setupReadingLayout();
       const args = data.nodes.filter(n => n.type === 'argument');
       const evidence = data.nodes.filter(n => n.type !== 'argument');
       const argumentOrder = new Map(args.map((n, i) => [n.id, i]));
-      const barycenter = n => {
-        const targets = data.edges.filter(e => e.source === n.id).map(e => argumentOrder.get(e
-          .target)).filter(i => i !== undefined);
-        return targets.length ? targets.reduce((a, b) => a + b, 0) / targets.length : args
-          .length;
-      };
-      evidence.sort((a, b) => barycenter(a) - barycenter(b) || data.nodes.indexOf(a) - data.nodes
-        .indexOf(b));
-      const height = Math.max(410, Math.max(args.length, evidence.length) * 80 + 130);
+      evidence.sort((a, b) => a.source_order.sequence - b.source_order.sequence);
+      const height = Math.max(410, Math.max(args.length, evidence.length) * 86 + 180 + data.argument_flow_groups.length * 44);
       const positions = new Map();
       args.forEach((n, i) => positions.set(n.id, {
         x: 540,
-        y: 85 + i * 80
+        y: 105 + i * 86 + data.argument_flow_groups.filter(group => argumentOrder.get(group.node_ids[0]) <= i).length * 44
       }));
       evidence.forEach((n, i) => positions.set(n.id, {
         x: 145,
-        y: 85 + i * 80
+        y: 105 + i * 86
       }));
       const width = Math.max(830, 750 + data.edges.filter(e => e.relation_type === 'dependency')
         .length * 14);
@@ -848,16 +846,7 @@
       byId('no-results').textContent = text('No relations match this filter.',
         '선택한 조건에 해당하는 관계가 없습니다.');
 
-      function sourceList(locations) {
-        const list = el('ul', undefined, 'refs');
-        for (const loc of locations) {
-          const note = loc.note ? ` — ${loc.note}` : '';
-          list.append(el('li',
-            `${loc.document.toUpperCase()} · ${loc.source_id} · ${loc.locator} · ${tr(loc.status)}${note}`
-          ));
-        }
-        return list;
-      }
+      function sourceList(locations) { return structuredSources(locations); }
 
       function links(ids) {
         const wrap = el('div');
@@ -949,8 +938,9 @@
         header.append(close);
         panel.append(header);
         panel.classList.add('open');
-        panel.setAttribute('role', innerWidth <= 780 ? 'dialog' : 'complementary');
-        if (innerWidth <= 780) panel.setAttribute('aria-modal', 'true');
+        panel.setAttribute('role', 'complementary');
+        byId('reading-overview').hidden = true;
+        byId('center-panel').scrollTop = 0;
         panel.scrollTop = 0;
         panel.focus();
         highlight(id);
@@ -958,6 +948,7 @@
 
       function closePanel() {
         panel.classList.remove('open');
+        byId('reading-overview').hidden = false;
         panel.removeAttribute('aria-modal');
         panel.setAttribute('role', 'complementary');
         selected = null;
@@ -976,38 +967,12 @@
         const button = el('button', `${edge.source} → ${edge.target} · ${tr(edge.relation_type)}`,
           'jump');
         button.addEventListener('click', () => openEdge(edge.id));
-        block.append(button, el('p', edge.explanation), sourceList(edge.evidence_locations));
+        block.append(button, el('p', edge.explanation), figureReferences(edge.figure_reference_ids));
         return block;
       }
 
-      function openNode(id) {
-        const node = nodes.get(id);
-        if (!node) return;
-        select(id, `${id} · ${node.title}`);
-        const dl = el('dl');
-        for (const [key, value] of Object.entries(node.detail)) field(dl, tr(key), key ===
-          'claim_kind' ? tr(value) : value);
-        field(dl, text('Evidence classification', '근거 분류'), tr(node.evidence_classification));
-        field(dl, text('Limitations and qualifications', '한계와 적용 조건'), node.limitations);
-        panel.append(dl, sourceList(node.source_locations));
-        const connected = data.edges.filter(e => e.source === id || e.target === id);
-        panel.append(el('h3', text('Connected evidence and arguments', '연결된 근거와 주장')), links(
-          connected.map(e => e.source === id ? e.target : e.source)));
-        if (!connected.length) panel.append(el('p', text(
-          'No supporting relation was established.', '확인된 근거 관계가 없습니다.')));
-        connected.forEach(e => panel.append(connection(e)));
-      }
-
-      function openEdge(id) {
-        const edge = edges.get(id);
-        select(id, `${edge.source} → ${edge.target}`);
-        const dl = el('dl');
-        field(dl, text('Relation', '관계'), tr(edge.relation_type));
-        field(dl, tr('explanation'), edge.explanation);
-        field(dl, text('Evidence classification', '근거 분류'), tr(edge.evidence_classification));
-        field(dl, text('Limits of the connection', '연결 근거의 한계'), edge.limitations);
-        panel.append(dl, sourceList(edge.evidence_locations), links([edge.source, edge.target]));
-      }
+      function openNode(id) { renderNode(id); }
+      function openEdge(id) { renderEdge(id); }
 
       function bindGraphItem(item, id, open) {
         item.addEventListener('pointerenter', e => showTooltip(id, e));
@@ -1115,29 +1080,15 @@
       });
       const groupElements = [];
       data.argument_flow_groups.forEach(group => {
-        const groupElement = svgEl('g', {
-          'aria-hidden': 'true'
-        });
+        const groupElement = svgEl('g', {class: 'arg-group', 'aria-hidden': 'true'});
         const members = group.node_ids.map(id => positions.get(id));
-        const top = Math.min(...members.map(p => p.y)) - 25,
-          bottom = Math.max(...members.map(p => p.y)) + 25;
-        groupElement.append(svgEl('path', {
-          d: `M 595 ${top} h 8 v ${bottom-top} h -8`,
-          fill: 'none',
-          stroke: '#aeb9c3'
-        }));
-        const label = svgEl('text', {
-          x: 615,
-          y: top + 12,
-          class: 'stage-label'
-        });
-        label.textContent = group.label.length > 25 ? group.label.slice(0, 24) + '…' : group
-          .label;
-        const title = svgEl('title', {});
-        title.textContent = group.label;
-        label.append(title);
-        groupElement.append(label);
-        scene.append(groupElement);
+        const top = Math.min(...members.map(p => p.y)) - 55;
+        const bottom = Math.max(...members.map(p => p.y)) + 34;
+        groupElement.append(svgEl('rect', {x: 470, y: top, width: 150, height: bottom-top, rx: 5}));
+        const label = svgEl('text', {x: 480, y: top+20});
+        label.textContent = group.label.length > 20 ? group.label.slice(0,19)+'…' : group.label;
+        const title = svgEl('title', {});title.textContent = group.label;label.append(title);
+        groupElement.append(label);scene.insertBefore(groupElement, scene.firstChild);
         groupElements.push(groupElement);
       });
       for (const type of ['argument', 'experiment', 'calculation', 'simulation']) {
@@ -1277,10 +1228,11 @@
       byId('backdrop').addEventListener('click', closePanel);
       document.addEventListener('keydown', e => {
         if (e.key === 'Escape') {
+          if (byId('figure-modal')?.open) return;
           hideTooltip();
           closePanel();
         }
-        if (e.key === 'Tab' && panel.classList.contains('open') && innerWidth <= 780) {
+        if (false && e.key === 'Tab') {
           const items = [...panel.querySelectorAll('button,a,[tabindex="0"]')];
           if (e.shiftKey && (document.activeElement === items[0] || document.activeElement ===
               panel)) {
@@ -1315,6 +1267,7 @@
         for (const [key, en, kr] of fields) body.append(el('h3', text(en, kr)), el('p', issue[
           key]));
         body.append(links(issue.related_nodes), sourceList(issue.source_locations));
+        summary.addEventListener('click', event => {event.preventDefault();renderCriticalThinking(issue);});
         details.append(summary, body);
         li.append(details);
         byId('critical-thinking').append(li);
@@ -1338,6 +1291,7 @@
           '원문 검토가 미완료입니다. 검증 기록을 확인하세요.'));
         byId('paper-meta').append(document.createElement('br'), warning);
       }
+__READING_JS__
     })();
 
   </script>

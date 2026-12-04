@@ -16,7 +16,7 @@ Use `assets/graph.schema.json` for the exact machine-readable contract. The synt
 
 | Field | Content |
 | --- | --- |
-| schema_version / language | `1.0` / `ko` by default, or `en` on request |
+| schema_version / language | `2.0` / `ko` by default, or `en` on request |
 | paper | Title, author array, journal, year, DOI (empty if unavailable), version |
 | summary / core_thesis | Concise opening findings and central claim |
 | analysis_inventory | Ordered ID arrays keyed by argument, experiment, calculation, simulation |
@@ -60,13 +60,13 @@ Store source PDFs, full text and private paper analyses outside this public skil
 
 ## Interface
 
-Evidence nodes sit on the left and Arguments on the right in analysis order. Evidence ordering uses target barycenters to reduce crossings. IDs remain stable. Dependencies route through right-hand lanes. For dense graphs, inspect the result and use real groups and edge filtering. Never remove evidence to simplify the view.
+Evidence nodes sit on the left and Arguments on the right in analysis order. Evidence ordering follows explicit source_order.sequence metadata. Never reorder by barycenter or supporting-Argument position. Keep existing IDs and flag uncertain cross-document ordering. Dependencies route through right-hand lanes. For dense graphs, inspect the result and use real groups and edge filtering. Never remove evidence to simplify the view.
 
 Nodes show compact IDs only. Hover shows the claim or objective/method. Arrow hover shows relation, rationale, locators and limits. Connected neighborhoods are emphasized. Click/tap or Enter/Space opens persistent desktop details or a narrow-screen overlay drawer. Connected IDs navigate the same records. Opening details must preserve graph view and node positions.
 
 Core Concepts starts collapsed. CT starts as short numbered titles with type and source location. Expanding reveals all precomputed details. Tab and arrow keys navigate graph items; Escape closes details. Zoom buttons, drag panning, keyboard panning, reset, group filtering and relationship filtering remain available. Color, line patterns and legends distinguish relationships.
 
-The map is the only default visualization exception. Do not reconstruct source plots, Figures, Schemes or Tables. Explain source visual results using numbers/panels and locators in details. Other visualizations require explicit requests.
+Extract original Figures, Schemes and Tables from local user-provided PDFs by default. Preserve source pixels through local page rasterization. Never redraw or synthesize paper data. Original source images and the argument map are authorized default interfaces. Other generated visualizations require explicit requests.
 
 ## Acceptance gates
 
@@ -90,3 +90,29 @@ The implementation regression matrix is recorded in `tests/VALIDATION.md`. A new
 ## Design provenance
 
 See `references/design-sources.md` for inspected files, licenses and adopted concepts. The new renderer and template are original code. Preserve the existing DeepRead LICENSE. Additional code reuse requires its own applicable copyright/license notices.
+
+## Three-column reading contract (v2)
+
+Keep desktop map / analysis / original-Figure viewer near 25 / 45 / 30 percent. Reserve the viewer column even when empty. Each column scrolls independently. Selection changes content without resizing columns or moving graph nodes. Provide pointer and keyboard dividers, responsive drawers, zoom/pan/reset, and original Figure registry navigation. Use subtle background containers for actual Argument groups.
+
+Separate Author's Work, Author's Interpretation, and Analytical Assessment. Separate author-stated limitations from analyst qualifications. Preserve full reasoning, measurements, calculations, and CT analysis. Put a deduplicated source-location table at the bottom of each detail panel. Keep inline Figure buttons beside the relevant sentences and table rows.
+
+Store conditions, independent variables, observables, derived values, and calculation/simulation inputs and outputs as presentation.tables. Each table has id, title, role, section, columns (label/align), and rows (values, quantity_kind, reference_ids, source_locations). Use one quantity per row, separate numeric values and units, and label measured, fitted, computed, assumed, or model_estimate explicitly. Never parse semicolon-separated prose in the renderer. Preserve missing information as not_reported. Do not transfer analyst criticism into Author's Work.
+
+Use presentation rich blocks for attribution: heading plus segments containing plain text or a reference_id. Use reference_spans only for existing detail strings, with Unicode-code-point start/end offsets and field paths such as supporting_evidence.0. All Figure references resolve through inline_references and figure_registry. Do not resolve scientific references by runtime string matching.
+
+## Original Figure extraction and crop acceptance
+
+Read both PDFs locally and inventory Figures, Tables, Schemes, and panels. Record source_id, main/SI document, one-based PDF page, separately printed page, full caption, and PDF-point bounding box. Do not assume a journal template, fixed columns, alignment, or caption placement. Rasterize complete original page regions with Poppler so vector axes, text, and raster images remain together. Embedded image-object extraction alone can omit labels and composite panels.
+
+Run scripts/extract_figures.py MANIFEST.json OUTPUT.json. The manifest contains source_files mapping source IDs to local PDF paths, optional dpi (100-600), optional padding_points (default 6 PDF points, clamped to page edges), and figures metadata. Padding expands the stored Figure bounds and remaps panel coordinates consistently. The output is a registry, not a scientifically verified analysis. Merge it into the semantic graph only after review. Extraction success leaves extraction_status unverified.
+
+Before marking any crop verified, inspect the actual rendered image against the source page. Check panel letters, every axis title and unit, outermost ticks, legend, scale bars, annotations, and shared axes/labels. A correct file signature or plausible bounding box is insufficient. Never crop to the plotting rectangle alone. Include surrounding labels plus a small safety margin. Panel boxes are normalized against the full Figure asset. The renderer adds padding and fits the entire image or panel stack to the viewer; verify the viewport itself does not hide the bottom of tall panels. Test long vertical panels explicitly.
+
+When boundaries are uncertain, retain a full Figure or full original-page fallback, visibly mark it unverified, and disable unverified panel cropping. Do not guess a tight crop or label it verified. For multi-page Figures retain the complete source context in separately registered page assets. Always offer Full Figure, Fit, zoom/pan, and an enlarged view. Hover previews unless pinned; clicking pins; Unpin restores preview behavior. No viewer action may change the analysis-column width.
+
+Keep figure_registry assets as embedded PNG/JPEG data URIs with actual width/height, caption, page/bounds, extraction_status, note and verified panel bounds. Inline references name a figure_id and zero or more panel_ids. A range such as Figure 4d-f selects those panels from the same original asset. Do not fabricate panel boundaries. Preserve all source images privately and never publish user-derived assets or real-paper fixtures.
+
+## Backward compatibility
+
+assets/graph-v1.schema.json preserves the original contract. scripts/migrate.py OLD.json NEW.json creates a lossless v2 copy, retaining stable IDs, original details, ordering and source records. It leaves attribution, source order and Figure extraction explicitly unresolved instead of guessing. The renderer accepts v1 and normalizes a copy internally. Never overwrite the input graph. Review migrated records before claiming source-order or attribution verification. Other reading modes retain their original output contracts.

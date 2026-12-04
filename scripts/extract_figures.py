@@ -1,0 +1,98 @@
+"""Render verified original PDF regions with local Poppler, preserving vector/text layers."""
+
+import argparse
+import base64
+import copy
+import hashlib
+import json
+from pathlib import Path
+import re
+import shutil
+import struct
+import subprocess
+import tempfile
+
+
+def poppler_tool(name):
+    tool = shutil.which(name)
+    if tool:
+        return tool
+    renderer = shutil.which("pdftoppm")
+    if renderer:
+        sibling = Path(renderer).with_name(name + (".exe" if Path(renderer).suffix == ".exe" else ""))
+        if sibling.is_file():
+            return str(sibling)
+    raise RuntimeError(f"Local Poppler {name} is required. No PDF is sent to an external service.")
+
+
+def extract(manifest, base_dir):
+    """The analyst supplies inspected page/bounds/captions; extraction never guesses them."""
+    output = []
+    renderer = poppler_tool("pdftoppm")
+    info_tool = poppler_tool("pdfinfo")
+    dpi = manifest.get("dpi", 200)
+    if not isinstance(dpi, int) or not 100 <= dpi <= 600:
+        raise ValueError("DPI must be an integer between 100 and 600")
+    padding = manifest.get("padding_points", 6)
+    if not isinstance(padding, (int, float)) or not 0 <= padding <= 36:
+        raise ValueError("Crop padding must be 0-36 PDF points")
+    for item in manifest["figures"]:
+        figure = copy.deepcopy(item)
+        pdf = (Path(base_dir) / manifest["source_files"][figure["source_id"]]).resolve()
+        figure["image"] = {"data_uri": "", "width": 0, "height": 0}
+        figure["extraction_status"] = "unavailable"
+        try:
+            page = figure["pdf_page"]
+            info = subprocess.run([info_tool, "-f", str(page), "-l", str(page), str(pdf)],
+                                  capture_output=True, check=True).stdout.decode("utf-8", errors="replace")
+            match = re.search(r"(?:Page\s+\d+\s+size|Page size):\s*([\d.]+)\s+x\s+([\d.]+)", info)
+            if not match:
+                raise ValueError("Could not verify PDF page dimensions")
+            page_width, page_height = map(float, match.groups())
+            b = figure["bbox"]
+            if min(b["x"], b["y"]) < 0 or min(b["width"], b["height"]) <= 0 or b["x"] + b["width"] > page_width or b["y"] + b["height"] > page_height:
+                raise ValueError("Crop bounds exceed the original PDF page")
+            # Expand inspected regions conservatively; page edges are the only automatic clamp.
+            original = dict(b)
+            x = max(0, b['x'] - padding); y = max(0, b['y'] - padding)
+            right = min(page_width, b['x'] + b['width'] + padding)
+            bottom = min(page_height, b['y'] + b['height'] + padding)
+            b = figure['bbox'] = {'x':x, 'y':y, 'width':right-x, 'height':bottom-y}
+            for panel in figure.get('panels', []):
+                pb = panel['bbox']
+                panel['bbox'] = {'x':(original['x'] + pb['x'] * original['width'] - x) / b['width'],
+                    'y':(original['y'] + pb['y'] * original['height'] - y) / b['height'],
+                    'width':pb['width'] * original['width'] / b['width'],
+                    'height':pb['height'] * original['height'] / b['height']}
+            scale = dpi / 72
+            bounds = [round(b[key] * scale) for key in ["x", "y", "width", "height"]]
+            with tempfile.TemporaryDirectory() as folder:
+                prefix = Path(folder) / "original"
+                command = [renderer, "-f", str(page), "-l", str(page), "-r", str(dpi),
+                           "-x", str(bounds[0]), "-y", str(bounds[1]), "-W", str(bounds[2]),
+                           "-H", str(bounds[3]), "-png", "-singlefile", str(pdf), str(prefix)]
+                subprocess.run(command, capture_output=True, check=True)
+                raw = prefix.with_suffix(".png").read_bytes()
+            width, height = struct.unpack(">II", raw[16:24])
+            figure["image"] = {"data_uri": "data:image/png;base64," + base64.b64encode(raw).decode("ascii"),
+                               "width": width, "height": height}
+            figure["extraction_status"] = "unverified"
+            figure["note"] = (figure.get("note", "") + f" Rendered original PDF region at {dpi} DPI. "
+                              f"Expanded by up to {padding} PDF points for label safety. "
+                              "Verify crop, axes, legend, scale bars and caption visually before marking verified. "
+                              "PDF SHA-256 " + hashlib.sha256(pdf.read_bytes()).hexdigest()).strip()
+        except (OSError, ValueError, subprocess.CalledProcessError) as error:
+            figure["note"] = "Extraction failed: " + str(error)
+        output.append(figure)
+    return output
+
+
+if __name__ == "__main__":
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("manifest", type=Path)
+    parser.add_argument("output", type=Path)
+    args = parser.parse_args()
+    result = extract(json.loads(args.manifest.read_text(encoding="utf-8-sig")), args.manifest.parent)
+    args.output.write_text(json.dumps(result, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    failed = sum(item["extraction_status"] == "unavailable" for item in result)
+    print(f"Rendered {len(result) - failed} original regions; {failed} unavailable. Visual verification pending.")

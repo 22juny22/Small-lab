@@ -30,11 +30,12 @@ class Page(HTMLParser):
             self.ids.append(attrs["id"])
         if tag == "meta" and attrs.get("http-equiv", "").lower() == "content-security-policy":
             self.policy = attrs.get("content", "")
-        if tag in {"iframe", "object", "embed", "base", "form", "link", "img", "image", "use"}:
+        if tag in {"iframe", "object", "embed", "base", "form", "link", "image", "use"}:
             self.errors.append(f"unexpected resource/container tag: {tag}")
         if any(key.lower().startswith("on") for key in attrs):
             self.errors.append("inline event attribute")
-        if "src" in attrs:
+        if "src" in attrs and not (tag == "img" and re.fullmatch(
+                r"data:image/(?:png|jpeg);base64,[A-Za-z0-9+/=]+", attrs["src"])):
             self.errors.append("external or unresolved asset")
         if tag == "script":
             self.capture = [attrs, ""]

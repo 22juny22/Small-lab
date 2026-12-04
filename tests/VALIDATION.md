@@ -60,3 +60,34 @@ The quick, map, feynman and book output definitions remain as before. Shared Eng
 The new template has a fixed two-column SVG layout with target-barycenter ordering and separate dependency lanes. This reduces common crossings but does not mathematically minimize crossings for arbitrary graphs. Dense full overviews intentionally show all nodes; stage filtering refits the selected neighborhood to a readable size. Inspect each new paper's actual layout before delivery.
 
 External design sources and license reviews are recorded in `references/design-sources.md`. The implementation copies no code from those five projects. A temporary official js-beautify v1.15.4 formatter was used for readability; it is not shipped or required by the skill/runtime.
+
+
+## Version 2.0 reading-interface validation (2026-12-04)
+
+This section supersedes v1 layout, barycenter ordering, and default Figure restrictions above. The old matrix is retained as historical evidence, not a claim that every old browser check was repeated on v2.
+
+Automated result: **51 tests passed** with Python 3.10 and local Poppler. Includes the 27 original semantic/security tests, v1 migration, v2 assets/panel/source validation, structured references and tables, local original-PDF rasterization with safety padding, image failure handling, stable numbering, lossless payloads, duplicate-table rejection, and plugin ZIP manifest/layout checks. Standard, hostile, theory-only, missing-SI and dense fixtures rendered. Static checks and Node.js syntax validation passed for the private real-paper HTML. These are structural checks, not scientific validation.
+
+| Browser or source check | Result | Observed evidence |
+| --- | --- | --- |
+| Fixed 3-column desktop layout | Pass | Desktop screenshot showed independent map, analysis and reserved Figure viewer; center width 732.59 px at 1680 px viewport before and after Figure selection |
+| Structured tables and attribution | Pass | E6 conditions had separate value/unit columns; Author's Work and Analytical Assessment separated; sources were the final detail section |
+| Source-based E ordering | Pass | E1-E7 vertical coordinates increased; intervening C/S nodes retained, no target-barycenter reorder |
+| Group backgrounds | Pass | Three subtle Argument group containers rendered behind the graph |
+| Figure click/pin/unpin | Pass | Synthetic original-image fixture updated viewer; click pinned, unpin restored preview behavior |
+| Multiple-panel view | Pass | Synthetic two-panel view and enlargement used embedded original asset |
+| Figure registry | Pass | Original Figure/Table selector displayed in reserved viewer |
+| Figure 4c clipping regression | Pass | Reproduced missing lower content in fixed-height viewport; corrected inspected bounds, added padding and whole-content fitting; desktop screenshot showed Time (ps), all lower ticks, and no neighboring panel |
+| Figure zoom, Fit and enlarged view | Pass | Zoom changed transform; Fit restored whole panel; enlarged screenshot retained complete axes and labels |
+| Narrow-screen Figure 4c | Pass | 390 x 844 screenshot showed entire panel and Time (ps); no document horizontal overflow |
+| Keyboard column resizing | Pass | ArrowRight on separator changed column widths while maintaining 3-column layout |
+| CT detail navigation | Pass | CT1 opened its stored explanation, alternatives, importance, verification method and final source table |
+| JavaScript console | Pass | Browser logs empty after tested real-paper interactions |
+| Runtime offline dependencies | Static pass | Inline CSS/JS/JSON/images, no runtime API/CDN dependency; static verifier passed |
+| Physical offline, direct file protocol, touchscreen | Unrun | Browser offline control unavailable; file protocol blocked by browser policy; no physical touch device used |
+| All real-paper Figures individually cropped | Partial | Main Figures 1-4 inspected as extracted images; selected SI pages inspected. Other SI entries use explicitly unverified whole-page fallback rather than guessed crops |
+| Independent scientific re-review | Partial | Main/SI source identities matched existing analysis hashes; 20 nodes, 30 relations and 8 CT items retained. Full independent scientific re-analysis and cross-document ordering verification are not claimed |
+
+The private regression used the supplied main paper and SI for DOI 10.1021/acsnano.6c18235. It embeds 29 original Figure/Table assets. PDFs, images, graph JSON, private importer and real-paper HTML were kept outside the public repository and plugin archive. Only synthetic fixtures are public. New papers still require visual crop review and source-fidelity validation.
+
+The crop correction addresses both source-region bounds and viewer clipping. Automatic margin expansion is not proof that a difficult multi-column or irregular Figure was correctly identified. Use full Figure/page context with unresolved status whenever a boundary cannot be inspected reliably.

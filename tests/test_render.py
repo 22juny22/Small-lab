@@ -10,6 +10,7 @@ import unittest
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "scripts"))
 from render import build, validate
+from migrate import migrate
 from verify_html import Page, verify
 
 
@@ -127,7 +128,7 @@ class RendererTests(unittest.TestCase):
             page.feed(path.read_text(encoding="utf-8"))
             payload = next(code for attrs, code in page.scripts if attrs.get("id") == "graph-data")
             self.assertNotIn("<", payload)
-            self.assertEqual(json.loads(payload), self.data)
+            self.assertEqual(json.loads(payload), migrate(self.data))
             verify(path)
 
     def test_reject_before_overwriting_output(self):
