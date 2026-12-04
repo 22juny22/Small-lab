@@ -10,7 +10,7 @@ python tests/make_browser_fixtures.py <temporary-output-directory>
 python scripts/verify_html.py <temporary-output-directory>/standard.html
 ```
 
-Result: **26 tests passed**. All five fixture variants rendered and passed the static packager and Node.js syntax check. Covered many-to-many relationships, typed details, inventory omissions, invalid/duplicate IDs, unknown endpoints, self-links, dependency cycles, missing conditions/evidence/review records, main/SI mismatches, unreviewed direct evidence, computational evidence classification, overlapping/nonconsecutive groups, unknown fields, theory-only papers, explicit incomplete review, atomic failure behavior, deterministic rendering and hostile-string JSON round trips.
+Result: **27 tests passed**. All five fixture variants rendered and passed the static packager and Node.js syntax check. Covered many-to-many relationships, typed details, inventory omissions, invalid/duplicate IDs, unknown endpoints, self-links, dependency cycles, missing conditions/evidence/review records, main/SI mismatches, unreviewed direct evidence, computational evidence classification, overlapping/nonconsecutive groups, unknown fields, theory-only papers, explicit incomplete review, atomic failure behavior, deterministic rendering and hostile-string JSON round trips.
 
 Fixtures: standard (8 nodes/8 edges/one CT item), hostile text, theory-only (4 Arguments/no evidence edges), unavailable SI, and dense (36 nodes/24 evidence edges/four groups). These are software fixtures and establish no scientific conclusion.
 
@@ -47,7 +47,7 @@ The browser policy blocked direct `file:` URLs. Browser interaction tests theref
 | Physical touchscreen hardware | Unrun | Narrow-screen click and keyboard behavior tested; no hardware touch device used |
 | Real-paper scientific fidelity | Unrun | No paper analysis was requested in this implementation task; requires fresh main/SI review on each use |
 
-Final browser checks repeated the corrected dense-group labels/reset and the 390 px drawer after the last behavior changes. Static checks and all 26 tests were rerun after formatting. No automatic machine check is claimed to establish the truth of a scientific interpretation.
+Final browser checks repeated the corrected dense-group labels/reset and the 390 px drawer after the last behavior changes. Static checks and all 27 tests were rerun after formatting. No automatic machine check is claimed to establish the truth of a scientific interpretation.
 
 ## Preserved modes and provenance
 
