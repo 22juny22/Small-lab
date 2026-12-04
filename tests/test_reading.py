@@ -11,7 +11,7 @@ sys.path.insert(0, str(ROOT / 'scripts'))
 from render import build, validate
 from migrate import migrate
 from extract_figures import extract
-from v2_fixture import fixture
+from reading_fixture import fixture
 
 
 class ReadingTests(unittest.TestCase):
@@ -23,7 +23,7 @@ class ReadingTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             validate(self.data)
 
-    def test_v2_contract(self):
+    def test_reader_contract(self):
         validate(self.data)
 
     def test_no_remote_figure(self):
@@ -141,6 +141,54 @@ class ReadingTests(unittest.TestCase):
             result=extract({'source_files':{'main':'source.pdf'},'dpi':144,'figures':[figure]},folder)[0]
             self.assertEqual(result['extraction_status'],'unverified')
             self.assertEqual((result['image']['width'],result['image']['height']),(400,600))
+
+    def test_independent_origin_directness_and_sufficiency(self):
+        edge=self.data['edges'][0]
+        edge.update(evidence_origin='literature',evidence_type='prediction',directness='direct',
+          evidence_sufficiency='insufficient',sufficiency_reason='Synthetic claim scope is not established by this evidence.')
+        validate(self.data)
+
+    def test_unknown_origin(self):
+        self.reject(lambda d:d['edges'][0].update(evidence_origin='model'))
+
+    def test_logical_relation_is_independent_but_consistent(self):
+        self.reject(lambda d:d['edges'][0].update(logical_relation='refutes'))
+
+    def test_sufficiency_requires_rationale(self):
+        self.reject(lambda d:d['edges'][0].update(evidence_sufficiency='partial',sufficiency_reason=''))
+
+    def test_modern_computational_claim_can_have_direct_evidence(self):
+        node=next(n for n in self.data['nodes'] if n['type']=='calculation')
+        edge=next(e for e in self.data['edges'] if e['source']==node['id'])
+        edge.update(relation_type='direct_support',evidence_origin='calculation',directness='direct',
+          evidence_type='prediction',evidence_classification='source_facts')
+        validate(self.data)
+
+    def test_prune_only_unused_assets_not_analysis(self):
+        from optimize_assets import referenced_assets
+        data=copy.deepcopy(self.data)
+        unused=copy.deepcopy(data['figure_registry'][0]);unused['id']='unused'
+        data['figure_registry'].append(unused)
+        data['inline_references'].append({'id':'unused-ref','label':'Unused','figure_id':'unused','panel_ids':[]})
+        result=referenced_assets(data)
+        self.assertEqual(len(result['figure_registry']),1)
+        self.assertEqual(result['nodes'],data['nodes'])
+        self.assertEqual(result['edges'],data['edges'])
+        self.assertEqual(len(referenced_assets(data,True)['figure_registry']),2)
+        self.assertEqual(len(data['figure_registry']),2)
+
+    def test_legacy_draft_normalizes_to_v1_without_sufficiency_guess(self):
+        data=copy.deepcopy(self.data);data['schema_version']='2.0'
+        for edge in data['edges']:
+            for key in ['evidence_sufficiency','sufficiency_reason']:edge.pop(key,None)
+        result=migrate(data)
+        self.assertEqual(result['schema_version'],'1.0')
+        self.assertTrue(all(e['evidence_sufficiency'] in ['not_assessed','not_applicable'] for e in result['edges']))
+
+    def test_plugin_version_is_v1(self):
+        import json
+        manifest=json.loads((ROOT/'assets/plugin-manifest.json').read_text(encoding='utf-8'))
+        self.assertEqual(manifest['version'],'1.0.0')
 
 
 if __name__ == '__main__':

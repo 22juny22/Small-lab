@@ -14,6 +14,7 @@ import binascii
 import math
 
 from migrate import migrate
+from optimize_assets import referenced_assets
 
 ROOT = Path(__file__).resolve().parents[1]
 
@@ -55,7 +56,8 @@ def check_schema(value, rule, path, definitions):
 
 def validate(data):
     version = data.get("schema_version")
-    schema_name = "graph-v1.schema.json" if version == "1.0" else "graph.schema.json"
+    modern = "figure_registry" in data
+    schema_name = "graph.schema.json" if modern else "graph-v1.schema.json"
     schema = json.loads((ROOT / "assets" / schema_name).read_text(encoding="utf-8"))
     check_schema(data, schema, "graph", schema["$defs"])
     nodes = {node["id"]: node for node in data["nodes"]}
@@ -75,12 +77,12 @@ def validate(data):
         fields = ["core_claim", "explanation", "supporting_evidence", "claim_kind"] if prefix == "A" else [
             "objective", "method", "sample_and_conditions", "independent_variables",
             "measured_observables", "derived_quantities"]
-        required_fields = fields if version == "1.0" or node.get("presentation", {}).get("legacy_unclassified") else (
+        required_fields = fields if not modern or node.get("presentation", {}).get("legacy_unclassified") else (
             fields if prefix == "A" else ["objective", "method"])
         for key in required_fields:
             if key not in node["detail"]:
                 raise ValueError(f"{node['id']}: missing detail.{key}")
-        if not set(node["detail"]) <= set(fields) or (version == "1.0" and set(node["detail"]) != set(fields)):
+        if not set(node["detail"]) <= set(fields) or (not modern and set(node["detail"]) != set(fields)):
             raise ValueError(f"{node['id']}: detail fields do not match its node type")
         if prefix == "A" and node["detail"]["claim_kind"] not in ["result", "theoretical", "hypothesis", "outlook"]:
             raise ValueError(f"{node['id']}: invalid claim kind")
@@ -102,13 +104,25 @@ def validate(data):
         if signature in signatures:
             raise ValueError(f"{edge['id']}: duplicate relation")
         signatures.add(signature)
+        if modern and 'logical_relation' in edge:
+            expected = {'dependency':'depends_on','refutes':'refutes','limits':'limits'}.get(edge['relation_type'],'supports')
+            if edge['logical_relation'] != expected:
+                raise ValueError('Logical relation conflicts with compatibility relation')
+            dependency = expected == 'depends_on'
+            for key in ['evidence_origin','directness','evidence_type','evidence_sufficiency']:
+                if key in edge and dependency != (edge[key] == 'not_applicable'):
+                    raise ValueError('Only dependencies use not-applicable evidence dimensions')
+            if edge.get('directness') == 'direct' and any(loc['status'] != 'verified' for loc in edge['evidence_locations']):
+                raise ValueError('Direct evidence requires inspected source locations')
+            if edge.get('evidence_sufficiency') in ['sufficient','partial','insufficient'] and not edge.get('sufficiency_reason','').strip():
+                raise ValueError('Sufficiency judgment requires an analyst rationale')
         if nodes[target]["type"] != "argument":
             raise ValueError(f"{edge['id']}: target must be an Argument")
         if (edge["relation_type"] == "dependency") != (nodes[source]["type"] == "argument"):
             raise ValueError(f"{edge['id']}: Argument links must be logical dependencies")
         if edge["relation_type"] == "direct_support" and edge["evidence_classification"] != "source_facts":
             raise ValueError(f"{edge['id']}: direct evidence must be classified as source facts")
-        if edge["relation_type"] == "direct_support" and nodes[source]["type"] != "experiment":
+        if not modern and edge["relation_type"] == "direct_support" and nodes[source]["type"] != "experiment":
             raise ValueError(f"{edge['id']}: computations require model_inference or indirect_support")
         if edge["relation_type"] == "direct_support" and any(
                 location["status"] != "verified" for location in edge["evidence_locations"]):
@@ -180,7 +194,7 @@ def validate(data):
         collect(data)
         if any(status != "verified" for status in statuses):
             raise ValueError("verified overall status conflicts with unresolved source checks")
-    if version == "2.0":
+    if modern:
         validate_reading_data(data, sources)
     return data
 
@@ -274,9 +288,9 @@ def validate_reading_data(data, sources):
     reference_ids(data)
 
 
-def build(data, output):
+def build(data, output, keep_all_figures=False):
     validate(data)
-    data = migrate(data)
+    data = referenced_assets(migrate(data), keep_all_figures)
     validate(data)
     template = (ROOT / "assets/deepread-template.html").read_text(encoding="utf-8")
     template = template.replace("__READING_CSS__", (ROOT / "assets/reading-ui.css").read_text(encoding="utf-8"))
@@ -304,6 +318,7 @@ def main():
     parser.add_argument("graph", type=Path)
     parser.add_argument("-o", "--output", type=Path)
     parser.add_argument("--validate", action="store_true")
+    parser.add_argument("--all-figures", action="store_true", help="Retain unreferenced Figure assets")
     args = parser.parse_args()
     try:
         data = json.loads(args.graph.read_text(encoding="utf-8-sig"))
@@ -313,7 +328,7 @@ def main():
                 parser.error("--output is required unless --validate is used")
             if args.output.resolve() == args.graph.resolve():
                 parser.error("output must differ from graph input")
-            digest = build(data, args.output)
+            digest = build(data, args.output, args.all_figures)
             print(f"Rendered {args.output} (SHA-256 {digest})")
         print("Structural validation passed. Source fidelity still requires the recorded source review.")
     except (ValueError, OSError, KeyError, TypeError) as error:

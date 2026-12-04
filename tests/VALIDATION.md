@@ -62,11 +62,11 @@ The new template has a fixed two-column SVG layout with target-barycenter orderi
 External design sources and license reviews are recorded in `references/design-sources.md`. The implementation copies no code from those five projects. A temporary official js-beautify v1.15.4 formatter was used for readability; it is not shipped or required by the skill/runtime.
 
 
-## Version 2.0 reading-interface validation (2026-12-04)
+## Version 1.0 reading-interface validation (2026-12-04)
 
-This section supersedes v1 layout, barycenter ordering, and default Figure restrictions above. The old matrix is retained as historical evidence, not a claim that every old browser check was repeated on v2.
+This section supersedes v1 layout, barycenter ordering, and default Figure restrictions above. The old matrix is retained as historical evidence, not a claim that every old browser check was repeated on v1.
 
-Automated result: **51 tests passed** with Python 3.10 and local Poppler. Includes the 27 original semantic/security tests, v1 migration, v2 assets/panel/source validation, structured references and tables, local original-PDF rasterization with safety padding, image failure handling, stable numbering, lossless payloads, duplicate-table rejection, and plugin ZIP manifest/layout checks. Standard, hostile, theory-only, missing-SI and dense fixtures rendered. Static checks and Node.js syntax validation passed for the private real-paper HTML. These are structural checks, not scientific validation.
+Automated result: **51 tests passed** with Python 3.10 and local Poppler. Includes the 27 original semantic/security tests, legacy migration, v1 assets/panel/source validation, structured references and tables, local original-PDF rasterization with safety padding, image failure handling, stable numbering, lossless payloads, duplicate-table rejection, and plugin ZIP manifest/layout checks. Standard, hostile, theory-only, missing-SI and dense fixtures rendered. Static checks and Node.js syntax validation passed for the private real-paper HTML. These are structural checks, not scientific validation.
 
 | Browser or source check | Result | Observed evidence |
 | --- | --- | --- |
@@ -91,3 +91,18 @@ Automated result: **51 tests passed** with Python 3.10 and local Poppler. Includ
 The private regression used the supplied main paper and SI for DOI 10.1021/acsnano.6c18235. It embeds 29 original Figure/Table assets. PDFs, images, graph JSON, private importer and real-paper HTML were kept outside the public repository and plugin archive. Only synthetic fixtures are public. New papers still require visual crop review and source-fidelity validation.
 
 The crop correction addresses both source-region bounds and viewer clipping. Automatic margin expansion is not proof that a difficult multi-column or irregular Figure was correctly identified. Use full Figure/page context with unresolved status whenever a boundary cannot be inspected reliably.
+
+
+## Current v1: wheel zoom, compact images and independent evidence dimensions
+
+Plugin/package version is 1.0.0 and newly generated graph/report version is v1. Earlier private draft schema inputs remain readable but normalize to v1. Old version labels above describe historical test runs only.
+
+Automated result: **59 tests passed**. Added coverage for independent evidence origin/directness/sufficiency, invalid categories, logical-relation consistency, required sufficiency rationale, directly supported computational claims in the modern contract, source-only asset pruning without analysis loss, no sufficiency guessing during import, and v1 plugin version. Existing local JPEG extraction and original-page crop checks passed. Static standalone packaging and JavaScript syntax verification passed. Synthetic variants regenerated successfully.
+
+Actual Chrome tests exercised pointer-centered wheel zoom in both the Figure viewer and enlarged dialog. The viewer transform changed from scale 0.963719 to 1.73819 on wheel-up while page and viewer scroll remained zero. Reverse wheel and Fit worked. Enlarged-dialog wheel changed scale 0.384698 to 0.628891. JPEG Figure 4c was inspected visually: Time (ps), tick labels and the complete panel remained visible. Independent Calculation + Partial filters selected the intended R21 connection. Edge details displayed separate Origin, Evidence type, Logical relation, Directness and Sufficiency, plus stored Warrant, Assumptions, Alternative explanations and analyst attribution. Main Figure 4c and SI Figures S19/S20 were separate source-table rows.
+
+At 390 px width, additional map filters initially exceeded the old fixed mobile map height. The map now sizes to its controls plus a 300 px graph; checked map bottom 860.25 px and analysis start 870.25 px, without overlap or horizontal document overflow. Browser console logs were empty. Temporary viewport override was reset.
+
+Private source-preserving compact regression: prior HTML 20,562,850 bytes; current compact HTML approximately 5.13 MB (exact bytes may vary slightly with final template text). Source PDFs total 16,422,022 bytes. Asset inventory went from 29 to 23: all structured and manually reconciled text-only CT Figure references were retained. An intermediate 16-asset result was rejected because CT referenced additional SI Figures in prose. All 20 nodes, 30 edges and 8 CT items remain. Twenty-three original assets use locally rendered JPEG quality 82, 144 DPI, max long edge 1600 px, deduplicated in one registry. Base64 overhead is included in the reported standalone HTML size. No paper-derived content was placed in the public repository or plugin ZIP.
+
+The requested 15 ps example is qualified on its particular connection: Experiment / Model-dependent estimate / Supports / Indirect / Partial. Related calculation and limiting connections preserve their own origins. Other private edge categories were reviewed against the retained evidence and qualifications; these are analyst annotations, not experimental reproduction or independent validation. Earlier scientific source-order and crop-review limitations remain explicit. Physical network-disconnected execution, direct file-protocol execution, and hardware touch remain unrun as previously recorded.

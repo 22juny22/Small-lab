@@ -258,9 +258,21 @@ function renderEdge(id) {
   const edge = edges.get(id);
   select(id, `${edge.source} → ${edge.target}`);
   const assessment = el('section', undefined, 'assessment');
-  assessment.append(el('h3', 'Evidence Assessment'), el('p', tr(edge.relation_type)),
+  assessment.append(el('h3', 'Evidence Assessment'), evidenceDimensions(edge),
     el('p', edge.explanation), el('p', tr(edge.evidence_classification)),
     el('p', edge.limitations), figureReferences(edge.figure_reference_ids), links([edge.source, edge.target]));
+  assessment.append(el('h4', 'Warrant'), el('p', edge.warrant));
+  for (const [heading, values] of [
+      ['Assumptions', edge.assumptions],
+      ['Alternative explanations', edge.alternative_explanations]
+    ]) {
+    assessment.append(el('h4', heading));
+    const list = el('ul');
+    (values.length ? values : [text('Not independently assessed.', '독립적으로 평가하지 않았습니다.')]).forEach(value => list.append(el('li', value)));
+    assessment.append(list);
+  }
+  assessment.append(el('h4', 'Sufficiency rationale'), el('p', edge.sufficiency_reason),
+    el('p', text('Analyst assessment', '분석자의 평가') + ' · ' + edge.assessment_status + ' · ' + edge.assessment_note, 'provenance-note'));
   panel.append(assessment, structuredSources(edge.evidence_locations));
 }
 
@@ -340,6 +352,21 @@ function figureCanvas(figure, panelIds, panelMode) {
   const update = () => {
     transformed.style.transform = `translate(${offsetX}px,${offsetY}px) scale(${scale})`;
   };
+  stage.addEventListener('wheel', event => {
+    event.preventDefault();
+    const bounds = stage.getBoundingClientRect();
+    const x = event.clientX - bounds.left,
+      y = event.clientY - bounds.top;
+    const delta = event.deltaY * (event.deltaMode === 1 ? 16 : event.deltaMode === 2 ? stage.clientHeight : 1);
+    const next = Math.max(.05, Math.min(12, scale * Math.exp(-Math.max(-300, Math.min(300, delta)) * .002)));
+    offsetX = x - (x - offsetX) * next / scale;
+    offsetY = y - (y - offsetY) * next / scale;
+    scale = next;
+    update();
+  }, {
+    passive: false
+  });
+  stage.setAttribute('aria-label', 'Original image: wheel to zoom, drag to pan');
   stage.addEventListener('pointerdown', event => {
     drag = {
       x: event.clientX,
@@ -365,7 +392,7 @@ function figureCanvas(figure, panelIds, panelMode) {
   return {
     element: stage,
     zoom: factor => {
-      scale = Math.max(.5, Math.min(8, scale * factor));
+      scale = Math.max(.05, Math.min(12, scale * factor));
       update();
     },
     reset: fit
@@ -479,4 +506,51 @@ function paddedPanelBounds(bounds, image) {
     width: Math.min(1, bounds.x + bounds.width + px) - x,
     height: Math.min(1, bounds.y + bounds.height + py) - y
   };
+}
+
+function evidenceDimensions(edge) {
+  const table = el('table', undefined, 'evidence-dimensions');
+  const body = el('tbody');
+  for (const [label, value] of [
+      ['Evidence origin', edge.evidence_origin],
+      ['Evidence type', edge.evidence_type],
+      ['Logical relation', edge.logical_relation],
+      ['Directness', edge.directness],
+      ['Evidence sufficiency', edge.evidence_sufficiency]
+    ]) {
+    const row = el('tr');
+    row.append(el('th', label), el('td', dimensionLabel(value)));
+    body.append(row);
+  }
+  table.append(body);
+  return table;
+}
+
+function dimensionLabel(value) {
+  return ({
+    experiment: 'Experiment',
+    calculation: 'Calculation',
+    simulation: 'Simulation',
+    literature: 'Literature',
+    observation: 'Observation',
+    measurement: 'Measurement',
+    fitting: 'Fitting',
+    prediction: 'Prediction',
+    model_estimate: 'Model-dependent estimate',
+    direct: 'Direct',
+    indirect: 'Indirect',
+    supports: 'Supports',
+    limits: 'Limits',
+    refutes: 'Refutes',
+    depends_on: 'Depends on',
+    sufficient: 'Sufficient',
+    partial: 'Partial',
+    insufficient: 'Insufficient',
+    not_assessed: 'Not assessed',
+    not_applicable: 'Not applicable'
+  })[value] || value;
+}
+
+function edgeDimensionSummary(edge) {
+  return `${dimensionLabel(edge.evidence_origin)} / ${dimensionLabel(edge.evidence_type)} / ${dimensionLabel(edge.logical_relation)} / ${dimensionLabel(edge.directness)} / ${dimensionLabel(edge.evidence_sufficiency)}`;
 }

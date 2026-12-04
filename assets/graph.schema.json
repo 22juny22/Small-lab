@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "title": "DeepRead Argument-Evidence Graph v2",
+  "title": "DeepRead Argument-Evidence Graph v1",
   "type": "object",
   "required": [
     "schema_version",
@@ -22,6 +22,7 @@
     "schema_version": {
       "type": "string",
       "enum": [
+        "1.0",
         "2.0"
       ]
     },
@@ -647,6 +648,94 @@
             "minLength": 1
           },
           "figure_reference_ids": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          "evidence_origin": {
+            "type": "string",
+            "enum": [
+              "experiment",
+              "calculation",
+              "simulation",
+              "literature",
+              "not_applicable"
+            ]
+          },
+          "evidence_type": {
+            "type": "string",
+            "enum": [
+              "observation",
+              "measurement",
+              "fitting",
+              "prediction",
+              "model_estimate",
+              "not_assessed",
+              "not_applicable"
+            ]
+          },
+          "directness": {
+            "type": "string",
+            "enum": [
+              "direct",
+              "indirect",
+              "not_applicable"
+            ]
+          },
+          "logical_relation": {
+            "type": "string",
+            "enum": [
+              "supports",
+              "refutes",
+              "limits",
+              "depends_on"
+            ]
+          },
+          "evidence_sufficiency": {
+            "type": "string",
+            "enum": [
+              "sufficient",
+              "partial",
+              "insufficient",
+              "not_assessed",
+              "not_applicable"
+            ]
+          },
+          "assessment_attribution": {
+            "type": "string",
+            "enum": [
+              "analyst"
+            ]
+          },
+          "assessment_status": {
+            "type": "string",
+            "enum": [
+              "reviewed",
+              "unreviewed"
+            ]
+          },
+          "warrant": {
+            "type": "string",
+            "minLength": 1
+          },
+          "sufficiency_reason": {
+            "type": "string",
+            "minLength": 1
+          },
+          "assessment_note": {
+            "type": "string",
+            "minLength": 1
+          },
+          "assumptions": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          "alternative_explanations": {
             "type": "array",
             "items": {
               "type": "string",

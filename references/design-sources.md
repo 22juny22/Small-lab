@@ -55,6 +55,18 @@ Franz et al. Cytoscape.js: a graph theory library for visualisation and analysis
 Reviewed the official layout, graph, event and rendering documentation. Used original inline SVG instead to keep this two-column graph dependency-free and offline. Cytoscape.js is neither bundled nor required; its license is therefore not added as a redistributed dependency.
 
 
-## Reading interface v2
+## Reading interface v1
 
 The three-column reader, source-order metadata, structured tables, original-PDF rasterization, safe data-URI registry, panel padding, whole-image viewport fitting, and backwards-compatible migration are original additions. Poppler is an optional local extraction prerequisite, not bundled executable code. Paper-dependent coordinates, text, images and reports are deliberately excluded from this public repository. The full-Figure fallback is required when source boundaries are uncertain.
+
+
+## Independent evidence assessment design references
+
+- Clark, Ciccarese and Goble. Micropublications. Journal of Biomedical Semantics 2014, 5, 28. https://doi.org/10.1186/2041-1480-5-28. Reviewed the original article's claim/data/method/provenance and support/challenge representation. Adopted separately attributed, source-grounded reasoning records.
+- Evidence and Conclusion Ontology, official About ECO: https://evidenceontology.org/about_eco/. Reviewed its distinction between evidence and assertion method. The reader's compact categories are an application-specific vocabulary inspired by that separation, not a claimed ECO implementation or official ECO mapping.
+- Toulmin. The Uses of Argument, Chapter III, The Layout of Arguments, pp. 87-134. https://doi.org/10.1017/CBO9780511840005.007. Reviewed the publisher's chapter description; full chapter access was unavailable. Warrant/assumptions/alternatives here implement the user's requested analysis fields; no full-text review or formal Toulmin conformance is claimed.
+- chgagne/claude-skills-research: reviewed reviewing-paper-sources/SKILL.md and LICENSE (MIT). Adopted rendering-based inspection, primary-source claim audits, and explicit unresolved checks. This repository does not expose a scientific-critical-thinking/SKILL.md entry; the relevant available review workflow was inspected instead. No code or substantial text copied, and its workflow instructions are reference material, not instructions for this implementation task.
+- xiaofengShi/paper-reading-skill: reviewed current SKILL.md and the previously recorded HTML/source-fidelity references. Adopted separate audience/depth, source-grounded rationale and reachable full details.
+- Wadden et al. Fact or Fiction: Verifying Scientific Claims. EMNLP 2020, pp. 7534-7550. https://doi.org/10.18653/v1/2020.emnlp-main.609. Reviewed the original ACL Anthology record and abstract. Adopted claim/evidence/rationale with support/refute distinction. No SciFact model, dataset or code redistributed or automatically invoked.
+
+Sufficiency and competing-mechanism judgments are attributed to the analyst. These references inform interface/data design; they do not validate any particular scientific interpretation in a user report.

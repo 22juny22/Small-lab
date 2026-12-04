@@ -656,7 +656,7 @@ __READING_CSS__
           <button id="zoom-out" aria-label="Zoom out">−</button><button id="zoom-in"
             aria-label="Zoom in">+</button><button id="reset">Reset view</button>
           <label><span id="group-label">Group</span> <select id="group-filter"></select></label>
-          <label><span id="edge-label">Relation</span> <select id="edge-filter"></select></label>
+          <label><span id="edge-label">Logical relation</span> <select id="edge-filter"></select></label>
         </div>
       </div>
       <div class="legend" id="legend"></div>
@@ -909,7 +909,7 @@ __READING_CSS__
         } else {
           const e = edges.get(id);
           content =
-            `${e.source} → ${e.target}\n${tr(e.relation_type)} · ${e.explanation}\n${e.evidence_locations.map(l=>l.document.toUpperCase()+' · '+l.locator).join('; ')}\n${e.limitations}`;
+            `${e.source} → ${e.target}\n${edgeDimensionSummary(e)} · ${e.explanation}\n${e.evidence_locations.map(l=>l.document.toUpperCase()+' · '+l.locator).join('; ')}\n${e.limitations}`;
         }
         tooltip.textContent = content;
         tooltip.classList.remove('hidden');
@@ -964,7 +964,7 @@ __READING_CSS__
 
       function connection(edge) {
         const block = el('div', undefined, 'connection');
-        const button = el('button', `${edge.source} → ${edge.target} · ${tr(edge.relation_type)}`,
+        const button = el('button', `${edge.source} → ${edge.target} · ${dimensionLabel(edge.logical_relation)} · ${dimensionLabel(edge.directness)}`,
           'jump');
         button.addEventListener('click', () => openEdge(edge.id));
         block.append(button, el('p', edge.explanation), figureReferences(edge.figure_reference_ids));
@@ -1024,10 +1024,10 @@ __READING_CSS__
           d = `M ${a.x+40} ${a.y} C 330 ${a.y}, 350 ${b.y}, ${b.x-40} ${b.y}`;
         }
         const group = svgEl('g', {
-          class: `edge ${edge.relation_type}`,
+          class: `edge ${edge.logical_relation} ${edge.directness}`,
           tabindex: 0,
           role: 'button',
-          'aria-label': `${edge.id} ${edge.source} to ${edge.target} ${tr(edge.relation_type)}`,
+          'aria-label': `${edge.id} ${edge.source} to ${edge.target} ${dimensionLabel(edge.logical_relation)} · ${dimensionLabel(edge.directness)}`,
           'data-edge-id': edge.id
         });
         group.append(svgEl('path', {
@@ -1097,42 +1097,40 @@ __READING_CSS__
         key.append(el('i', undefined, 'swatch ' + type[0]), document.createTextNode(tr(type)));
         byId('legend').append(key);
       }
-      for (const relation of [...new Set(data.edges.map(e => e.relation_type))]) {
+      for (const relation of [...new Set(data.edges.map(e => e.logical_relation))]) {
         const key = el('span', undefined, 'key');
-        const styles = {
-          indirect_support: 'indirect',
-          model_inference: 'inference'
-        };
-        key.append(el('i', undefined, 'line-key ' + (styles[relation] || relation)), document
-          .createTextNode(tr(relation)));
-        byId('legend').append(key);
+        key.append(el('i', undefined, 'line-key ' + (relation === 'depends_on' ? 'dependency' : relation)),
+          document.createTextNode(dimensionLabel(relation))); byId('legend').append(key);
       }
-      const groupFilter = byId('group-filter'),
-        edgeFilter = byId('edge-filter');
-
-      function option(select, value, label) {
-        const o = el('option', label);
-        o.value = value;
-        select.append(o);
+      for (const value of ['direct','indirect']) {
+        const key=el('span',undefined,'key');key.append(el('i',undefined,'line-key '+value),document.createTextNode(dimensionLabel(value)));byId('legend').append(key);
       }
-      option(groupFilter, 'all', text('All nodes', '모든 노드'));
-      data.argument_flow_groups.forEach((g, i) => option(groupFilter, String(i), g.label));
-      option(edgeFilter, 'all', text('All relations', '모든 관계'));
-      for (const relation of [...new Set(data.edges.map(e => e.relation_type))]) option(
-        edgeFilter, relation, tr(relation));
+      const groupFilter = byId('group-filter'), edgeFilter = byId('edge-filter');
+      function option(select, value, label) { const o=el('option',label);o.value=value;select.append(o); }
+      option(groupFilter,'all',text('All nodes','모든 노드'));
+      data.argument_flow_groups.forEach((g,i)=>option(groupFilter,String(i),g.label));
+      option(edgeFilter,'all','All logical relations');
+      for(const relation of [...new Set(data.edges.map(e=>e.logical_relation))]) option(edgeFilter,relation,dimensionLabel(relation));
+      const dimensionFilters = [['evidence_origin','Evidence origin'],['evidence_type','Evidence type'],
+        ['directness','Directness'],['evidence_sufficiency','Sufficiency']].map(([field,label])=>{
+          const wrap=el('label',label+' '), control=el('select');control.id=field+'-filter';
+          control.setAttribute('aria-label',label);option(control,'all','All');
+          [...new Set(data.edges.map(e=>e[field]))].forEach(value=>option(control,value,dimensionLabel(value)));
+          wrap.append(control);byId('tools').append(wrap);return {field,control};
+        });
 
       function filter() {
         const group = groupFilter.value,
           relation = edgeFilter.value;
         const argumentsVisible = new Set(group === 'all' ? args.map(n => n.id) : data
           .argument_flow_groups[Number(group)].node_ids);
-        const allowed = data.edges.filter(e => (relation === 'all' || e.relation_type ===
-          relation) && (argumentsVisible.has(e.target) || e.relation_type === 'dependency' &&
+        const allowed = data.edges.filter(e => (relation === 'all' || e.logical_relation ===
+          relation) && dimensionFilters.every(({field,control})=>control.value==='all'||e[field]===control.value) && (argumentsVisible.has(e.target) || e.relation_type === 'dependency' &&
           argumentsVisible.has(e.source)));
         const visible = new Set([...argumentsVisible, ...allowed.flatMap(e => [e.source, e
           .target
         ])]);
-        if (group === 'all' && relation === 'all') data.nodes.forEach(n => visible.add(n.id));
+        if (group === 'all' && relation === 'all' && dimensionFilters.every(({control})=>control.value==='all')) data.nodes.forEach(n => visible.add(n.id));
         edgeElements.forEach((item, id) => {
           const show = allowed.some(e => e.id === id);
           item.classList.toggle('hidden', !show);
@@ -1169,11 +1167,13 @@ __READING_CSS__
       }
       groupFilter.addEventListener('change', filter);
       edgeFilter.addEventListener('change', filter);
+      dimensionFilters.forEach(({control})=>control.addEventListener('change',filter));
       byId('zoom-in').addEventListener('click', () => zoom(.8));
       byId('zoom-out').addEventListener('click', () => zoom(1.25));
       const resetControls = () => {
         groupFilter.value = 'all';
         edgeFilter.value = 'all';
+        dimensionFilters.forEach(({control})=>control.value='all');
         filter();
         reset();
       };

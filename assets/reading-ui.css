@@ -496,3 +496,33 @@ td.center {
   width: 100%;
   margin: 8px 0;
 }
+
+.edge.indirect .edge-line {
+  stroke-dasharray: 8 4;
+}
+
+.edge.direct .edge-line {
+  stroke-dasharray: none;
+}
+
+.edge.depends_on .edge-line {
+  stroke-width: 3;
+}
+
+.line-key.indirect {
+  border-top-style: dashed;
+}
+
+.line-key.direct {
+  border-top-style: solid;
+}
+
+.evidence-dimensions th {
+  width: 44%;
+  font-weight: 500;
+}
+
+@media (max-width:700px) {
+  .map-section { height:auto; min-height:0; }
+  .map-section .workspace { height:300px; min-height:300px; flex:0 0 300px; }
+}

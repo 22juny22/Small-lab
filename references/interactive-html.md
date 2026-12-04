@@ -16,7 +16,7 @@ Use `assets/graph.schema.json` for the exact machine-readable contract. The synt
 
 | Field | Content |
 | --- | --- |
-| schema_version / language | `2.0` / `ko` by default, or `en` on request |
+| schema_version / language | `1.0` / `ko` by default, or `en` on request |
 | paper | Title, author array, journal, year, DOI (empty if unavailable), version |
 | summary / core_thesis | Concise opening findings and central claim |
 | analysis_inventory | Ordered ID arrays keyed by argument, experiment, calculation, simulation |
@@ -35,7 +35,7 @@ Experiment/Calculation/Simulation detail requires `objective`, `method`, `sample
 
 Every locator has `source_id`, `document` (`main`, `si`, `external`), precise `locator`, `status`, and `note`. Identify section/page and Figure/panel, Table, Equation or SI item as applicable. Preserve titled sections when the paper has no numbering.
 
-Relations are `direct_support`, `indirect_support`, `model_inference`, `refutes`, `limits`, `dependency`. Direct support denotes experimental evidence classified as source facts. Computational evidence uses model inference/indirect support. Argument-to-Argument links must be genuine logical dependencies, with rationale and locators, and must be acyclic. Narrative order alone is insufficient. Keep analyst-inferred relations labeled `reasonable_inference`.
+Relations are `direct_support`, `indirect_support`, `model_inference`, `refutes`, `limits`, `dependency`. These are legacy compatibility labels. Current evidence origin, type, directness and sufficiency are independent and must be reviewed for the specific target claim. Argument-to-Argument links must be genuine logical dependencies, with rationale and locators, and must be acyclic. Narrative order alone is insufficient. Keep analyst-inferred relations labeled `reasonable_inference`.
 
 Use non-overlapping consecutive Argument ranges for optional stage groups. Labels appear outside boxes. Grouping is a navigation choice, not evidence. Do not force Principle/Method/Mechanism or other stages onto papers that do not use them.
 
@@ -91,7 +91,7 @@ The implementation regression matrix is recorded in `tests/VALIDATION.md`. A new
 
 See `references/design-sources.md` for inspected files, licenses and adopted concepts. The new renderer and template are original code. Preserve the existing DeepRead LICENSE. Additional code reuse requires its own applicable copyright/license notices.
 
-## Three-column reading contract (v2)
+## Three-column reading contract (v1)
 
 Keep desktop map / analysis / original-Figure viewer near 25 / 45 / 30 percent. Reserve the viewer column even when empty. Each column scrolls independently. Selection changes content without resizing columns or moving graph nodes. Provide pointer and keyboard dividers, responsive drawers, zoom/pan/reset, and original Figure registry navigation. Use subtle background containers for actual Argument groups.
 
@@ -115,4 +115,38 @@ Keep figure_registry assets as embedded PNG/JPEG data URIs with actual width/hei
 
 ## Backward compatibility
 
-assets/graph-v1.schema.json preserves the original contract. scripts/migrate.py OLD.json NEW.json creates a lossless v2 copy, retaining stable IDs, original details, ordering and source records. It leaves attribution, source order and Figure extraction explicitly unresolved instead of guessing. The renderer accepts v1 and normalizes a copy internally. Never overwrite the input graph. Review migrated records before claiming source-order or attribution verification. Other reading modes retain their original output contracts.
+assets/graph-v1.schema.json preserves the original contract. scripts/migrate.py OLD.json NEW.json creates a lossless reader copy, retaining stable IDs, original details, ordering and source records. It leaves attribution, source order and Figure extraction explicitly unresolved instead of guessing. The renderer accepts v1 and normalizes a copy internally. Never overwrite the input graph. Review migrated records before claiming source-order or attribution verification. Other reading modes retain their original output contracts.
+
+
+## Independent evidence dimensions
+
+Classify each evidence-to-claim connection independently, at the scope of the specific claim supported. Do not combine origin, logical direction, inferential directness, or sufficiency into one Model/Direct/Indirect label.
+
+| Field | Values / content |
+| --- | --- |
+| evidence_origin | experiment, calculation, simulation, literature |
+| evidence_type | observation, measurement, fitting, prediction, model_estimate |
+| logical_relation | supports, refutes, limits, depends_on |
+| directness | direct, indirect |
+| evidence_sufficiency | sufficient, partial, insufficient |
+| warrant | Why this evidence licenses the particular claim, including any model-dependent conversion |
+| assumptions | Explicit or reconstructed premises required for the warrant |
+| alternative_explanations | Competing mechanisms consistent with the same observation |
+
+Store sufficiency_reason, assessment_attribution=analyst, assessment_status and assessment_note beside these fields. Sufficiency, reconstructed assumptions, alternatives and the relationship assessment are analytical annotations, not assertions that the paper itself makes. Sufficient means adequate for the stated, qualified claim under the stated conditions, not universal proof. Partial means some support with unresolved assumptions or alternatives. Insufficient means this connection does not adequately establish the specified claim. Explain each judgment and preserve exact source locations. Distinguish author-stated warrants from analyst reconstruction in the warrant text.
+
+Use not_assessed for evidence type/sufficiency in unresolved imported records, and keep assessment_status=unreviewed. Never silently convert an old model_inference label into insufficient, or old direct_support into sufficient. Pure Argument dependencies use not_applicable for evidence-only dimensions, rather than inventing an experiment origin. Legacy relation_type is an import/routing compatibility field; the interface, filtering and interpretation use the independent dimensions. Computational or literature evidence can be direct for an appropriately scoped computational or literature claim. Evaluate directness against the exact target, not merely the source-node class.
+
+Generate all edge assessment content before HTML creation. Display origin/type/logical relation/directness/sufficiency in the edge panel, with Warrant, Assumptions, Alternative explanations, rationale and analyst attribution. Tooltips show the independent categories. Keep the map compact and filter by each dimension; line patterns distinguish directness while logical direction remains separately labeled. Revisit sources for follow-up analysis, retaining edge IDs.
+
+External literature verification follows a claim-evidence-rationale record inspired by SciFact. Retrieve original primary sources and record supports/refutes/unresolved with exact locators. SciFact is a design reference, not an installed verification service and not a substitute for full-text review. Do not upload user documents to a model or external verification API.
+
+## Compact images and wheel zoom
+
+Default original-region extraction uses local Poppler JPEG quality 82, 144 DPI and maximum long edge 1600 pixels. Inspect fine labels and line-art after compression. Use PNG or a higher-resolution override when JPEG harms relevant detail. Never change aspect ratio, axes or values to reduce file size. The extractor leaves new crops unverified until visually reviewed.
+
+Before final rendering run scripts/optimize_assets.py GRAPH.json LOCAL_SOURCES.json COMPACT.json. LOCAL_SOURCES maps source IDs to local PDF paths. This keeps assets referenced by nodes, edges, CT, source locators, rich blocks, tables or explicit spans, then rerenders them from local originals. --quality, --max-dimension and --keep-all are explicit overrides. Render COMPACT.json using scripts/render.py. The renderer also drops unreferenced image assets by default; --all-figures keeps them. Preserve the complete local source PDFs. Do not remove scientific analysis, CT detail or references merely to reduce bytes. Registry definitions alone do not count as active references.
+
+Record byte size and asset count before and after optimization, including base64 overhead. Inspect the actual standalone file, not only its ZIP size. Do not declare a fixed size target universally safe for every paper. If output exceeds combined source PDFs, investigate page fallbacks, duplicate assets and resolution before delivery.
+
+Wheel or trackpad scroll over an image zooms around the pointer and prevents page scrolling only inside that image viewport. Drag pans; Fit resets; toolbar zoom remains available. Apply the same interaction to the original-Figure viewer and enlarged dialog. Ordinary scrolling outside the image remains unchanged. Verify axis labels after both compression and fitting.
