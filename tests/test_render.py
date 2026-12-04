@@ -139,6 +139,13 @@ class RendererTests(unittest.TestCase):
                 build(self.data, path)
             self.assertEqual(path.read_text(encoding="utf-8"), "existing")
 
+    def test_source_code_strings_are_not_treated_as_resources(self):
+        self.data["nodes"][0]["detail"]["method"] = "Literal @import and url(https://example.invalid/) in a source."
+        with tempfile.TemporaryDirectory() as folder:
+            path = Path(folder) / "reader.html"
+            build(self.data, path)
+            verify(path)
+
 
 if __name__ == "__main__":
     unittest.main()
