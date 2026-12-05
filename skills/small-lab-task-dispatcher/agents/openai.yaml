@@ -1,0 +1,4 @@
+interface:
+  display_name: "Small Lab Task Dispatcher"
+  short_description: "자유로운 업무 지시를 요구사항과 팀별 배정 프롬프트로 정리"
+  default_prompt: "Use $small-lab-task-dispatcher to turn my raw research instructions into a traceable team assignment preview with complete team prompts, without running any staff or assigned work."

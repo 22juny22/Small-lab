@@ -13,6 +13,10 @@ Identify the requested outcome, available inputs, working folder, expected artif
 
 Use the seat roles and capacities in [references/teams.md](references/teams.md). Assign the coordinator to track dependencies and unresolved decisions. A named role is a responsibility, not evidence of a running AI session. Use actual delegation only when allowed by the host and useful to the task.
 
+## Task Dispatcher
+
+For messy multi-task requests and team prompt previews, use [../small-lab-task-dispatcher/SKILL.md](../small-lab-task-dispatcher/SKILL.md). Preserve its Preview Mode: extract requirements, decompose and route only to the configured teams, and show complete prompts without executing staff or domain work. Use `config/team-registry.json` as the editable project registry. Keep Scientific Reading as the literature team's specialist capability.
+
 ## Scientific Reading
 
 Route paper reading, evidence maps, Feynman explanations, book reading and interactive HTML reports to [scientific-reading/SKILL.md](scientific-reading/SKILL.md). Read that complete skill and the selected mode's references. Its scripts, assets and references are bundled in that child directory. Keep the existing main-text/SI verification, original Figure cropping, stable argument/evidence identifiers, and Korean output contract. Never substitute a full article page for a Figure crop.

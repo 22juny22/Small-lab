@@ -4,3 +4,5 @@ office-state.json
 recovered-state.json
 *-task.md
 dist/self-test.txt
+.small-lab-runs/
+dispatch-runs/
