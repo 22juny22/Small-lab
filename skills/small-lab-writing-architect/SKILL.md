@@ -5,6 +5,8 @@ description: Design scientific manuscript structure and ArgumentMap for 논문 �
 
 # small-lab-writing-architect
 
+Version 2. Read [question-first architecture and runtime contract](references/architecture-v2.md) in full before designing. Apply its question/significance, alternative-route comparison, evidence check, sentence necessity audit and final structured map. Deep mode is the default for new Introductions and substantive sections; compact mode is for local edits. Runtime completed_text must serialize the v2 JSON plan; chat may render it as readable Korean. Do not turn scientific significance into a generic claim of importance. The preferred direct chat command is `@small-writing-architect`.
+
 Read [role contract](references/contract.md), [common writing guide](references/style-guide.md), [workspace](references/workspace.md), and [source analysis](references/source-analysis.md).
 
 1. Read user originals, document type and actual available source materials. Preserve requirement/task IDs, terminology and evidence links.
