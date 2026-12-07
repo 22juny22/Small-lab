@@ -1,0 +1,4 @@
+interface:
+  display_name: "Scientific PPT Builder"
+  short_description: "개인 연구미팅 스타일의 편집 가능한 PPT 제작"
+  default_prompt: "Use $scientific-ppt-builder to assemble an editable scientific PPT from approved content. Default new decks to 4:3. Follow the latest personal reference, alignment, font and figure rules. Do not create presentation scripts unless explicitly requested."

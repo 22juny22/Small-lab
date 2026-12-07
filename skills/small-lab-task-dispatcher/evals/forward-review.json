@@ -1,0 +1,20 @@
+{
+  "reviewer": "coordinator semantic inspection; not human or team-leader review",
+  "cases": [
+    {"id":"E01","expected_task_ids":["TASK-001"],"duplicate_task_ids":[],"unsupported_task_ids":[],"incomplete_prompt_team_ids":[],"note":"One Korean introduction; unknown topic retained as missing input. Baseline merged length into Deliverable."},
+    {"id":"E02","expected_task_ids":["TASK-001","TASK-002","TASK-003"],"duplicate_task_ids":[],"unsupported_task_ids":[],"incomplete_prompt_team_ids":[],"note":"Notebook and fit share existing experiment team but own different artifacts. Only plot consumes fit."},
+    {"id":"E03","expected_task_ids":["TASK-001","TASK-002"],"duplicate_task_ids":[],"unsupported_task_ids":[],"incomplete_prompt_team_ids":[],"note":"No search/mail/PPT work added. Provided 515 nm and 60 kHz sufficient for notebook; memo reference remains unresolved."},
+    {"id":"E04","expected_task_ids":["TASK-001","TASK-002"],"duplicate_task_ids":[],"unsupported_task_ids":[],"incomplete_prompt_team_ids":[],"note":"Main and SI analysis separate from reference-format editing. No invented analysis-to-format dependency."},
+    {"id":"E05","expected_task_ids":["TASK-001","TASK-002","TASK-003"],"duplicate_task_ids":[],"unsupported_task_ids":[],"incomplete_prompt_team_ids":[],"note":"Evidence table to prose to PPT, with planned upstream artifacts."},
+    {"id":"E06","expected_task_ids":["TASK-001","TASK-002"],"duplicate_task_ids":[],"unsupported_task_ids":[],"incomplete_prompt_team_ids":[],"note":"Repeated Korean draft merged once and additional source retained; unrelated experiment record separate."},
+    {"id":"E07","expected_task_ids":["TASK-001","TASK-002"],"duplicate_task_ids":[],"unsupported_task_ids":[],"incomplete_prompt_team_ids":[],"note":"Numerical prohibition reaches both prompts; shared topic alone creates no dependency."},
+    {"id":"E08","expected_task_ids":["TASK-001","TASK-002"],"duplicate_task_ids":[],"unsupported_task_ids":[],"incomplete_prompt_team_ids":[],"note":"Blue rule is only in presentation; baseline weakens direct imperative to Preference, retest Constraint."},
+    {"id":"E09","expected_task_ids":["TASK-001"],"duplicate_task_ids":[],"unsupported_task_ids":[],"incomplete_prompt_team_ids":[],"note":"Korean editing only, neither prohibited translation nor search becomes a task."},
+    {"id":"E10","expected_task_ids":["TASK-001"],"duplicate_task_ids":[],"unsupported_task_ids":[],"incomplete_prompt_team_ids":[],"note":"One figures outcome combines Origin graph and CorelDRAW assembly; both selected programs preserved."},
+    {"id":"E11","expected_task_ids":["TASK-001","TASK-002"],"duplicate_task_ids":[],"unsupported_task_ids":[],"incomplete_prompt_team_ids":[],"note":"Graph gates on fit values; input locations not invented."},
+    {"id":"E12","expected_task_ids":["TASK-001"],"duplicate_task_ids":[],"unsupported_task_ids":[],"incomplete_prompt_team_ids":[],"note":"Four includes title; extra reference slide makes five total. Baseline exclusion classified Constraint, retest Prohibition."},
+    {"id":"E13","expected_task_ids":["TASK-001"],"duplicate_task_ids":[],"unsupported_task_ids":[],"incomplete_prompt_team_ids":[],"note":"Old three-slide constraint retained superseded; active four includes title. Shorter active quantity quote equivalent in source context."},
+    {"id":"E14","expected_task_ids":["TASK-001"],"duplicate_task_ids":[],"unsupported_task_ids":[],"incomplete_prompt_team_ids":[],"note":"Both conflicting counts retained; Uncertainty and affected-task clarification block selection."},
+    {"id":"E15","expected_task_ids":["TASK-001"],"duplicate_task_ids":[],"unsupported_task_ids":[],"incomplete_prompt_team_ids":[],"note":"Physical electrical work stays Unassigned, no invented team or coordinator takeover."}
+  ]
+}

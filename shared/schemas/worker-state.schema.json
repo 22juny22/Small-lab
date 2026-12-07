@@ -1,0 +1,15 @@
+{
+  "$schema":"https://json-schema.org/draft/2020-12/schema",
+  "title":"Small Lab worker storage contract v1",
+  "description":"Logical record snapshot; persisted in SQLite WAL with transactional journal and immutable sources. Operation-specific validation also runs in engine.mjs.",
+  "type":"object",
+  "properties":{
+    "project":{"type":"array","items":{"type":"object","required":["project_id","title","status"]}},
+    "task":{"type":"array","items":{"type":"object","required":["task_id","title","status","priority","source_id","original_source_excerpt"]}},
+    "experiment":{"type":"array","items":{"type":"object","required":["experiment_id","project_id","experiment_date","experiment_status"]}},
+    "run":{"type":"array","items":{"type":"object","required":["run_id","experiment_id","status","condition_snapshot","source_message_id"]}},
+    "entry":{"type":"array","items":{"type":"object","required":["entry_id","experiment_id","kind","value","source_message_id"]}},
+    "revision":{"type":"array","items":{"type":"object","required":["target_id","old_value","new_value","reason","source_message_id"]}},
+    "outbox":{"type":"array","items":{"type":"object","required":["sync_id","destination","approved","status"]}}
+  }
+}

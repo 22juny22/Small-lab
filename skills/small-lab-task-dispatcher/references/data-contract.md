@@ -2,6 +2,8 @@
 
 Use UTF-8 JSON. All required arrays must exist, including empty arrays. Do not put `generated_team_prompt` in the input; the build command derives canonical prompts from the validated data. The output retains every required user field. Keep IDs stable across revisions; do not renumber existing IDs after a deletion.
 
+Use `schemas/dispatch-plan.schema.json` for canonical model input and `schemas/dispatch-result.schema.json` for the rendered output with complete team prompts, derived statuses, dependency waves and integrity hashes. The two schemas describe different lifecycle stages.
+
 ## Plan
 
 | Field | Contract |

@@ -1,0 +1,4 @@
+interface:
+  display_name: "Small Lab Research Recorder"
+  short_description: "Preserve experiment records, runs and correction history"
+  default_prompt: "Use $small-lab-research-recorder to record my experiment notes."

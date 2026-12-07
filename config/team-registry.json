@@ -2,14 +2,169 @@
   "schema_version": "1.0",
   "registry_id": "small-lab-office-v1",
   "source": "Existing app/SmallLab.cs Defaults() and skills/small-lab/references/teams.md; preserve the seven office teams.",
-  "coordinator": { "team_id": "coordinator", "name": "총괄자", "role": "Manager", "capacity": 1, "skill_paths": ["skills/small-lab/SKILL.md", "skills/small-lab-task-dispatcher/SKILL.md"] },
+  "coordinator": {
+    "team_id": "coordinator",
+    "name": "총괄자",
+    "role": "Manager",
+    "capacity": 1,
+    "skill_paths": [
+      "skills/small-lab/SKILL.md",
+      "skills/small-lab-task-dispatcher/SKILL.md"
+    ]
+  },
   "teams": [
-    { "team_id": "literature", "name": "문헌팀", "aliases": ["논문 분석팀"], "capacity": 3, "roles": ["Searcher", "Scientific Reader", "Mapper"], "capabilities": ["논문 조사 및 검색", "논문 본문 및 Supporting Information 분석", "과학적 주장과 근거 정리", "선행연구 비교 및 레퍼런스 확보", "논문 간 관계 정리"], "skill_paths": ["skills/small-lab/scientific-reading/SKILL.md"] },
-    { "team_id": "writing", "name": "논문 작성팀", "aliases": ["글쓰기 팀"], "capacity": 5, "roles": ["Architect", "Writer", "Translator", "Editor", "Reference"], "capabilities": ["문단 및 문장 구조 설계", "한국어 초안 작성", "영어 번역", "논리 문체 용어 통일성 검토", "레퍼런스 정리 및 인용 형식 통일"], "skill_paths": [] },
-    { "team_id": "figures", "name": "그림 제작팀", "aliases": [], "capacity": 4, "roles": ["Planner", "Origin", "Corel", "Reviewer"], "capabilities": ["그림 콘티 및 스토리라인 설계", "Origin 그래프 제작", "CorelDRAW 그림 제작", "그림 디자인 및 시각적 통일성 검토"], "skill_paths": [] },
-    { "team_id": "presentation", "name": "발표 제작팀", "aliases": ["PPT 제작팀"], "capacity": 3, "roles": ["Planner", "Maker", "Formatter"], "capabilities": ["전달된 자료 및 대본 기반 콘티 구성", "PPT 슬라이드 제작", "정렬 및 포맷팅"], "skill_paths": [] },
-    { "team_id": "experiment", "name": "실험 · 분석팀", "aliases": ["실험 기록팀", "데이터 분석팀"], "capacity": 3, "roles": ["Recorder", "Analyst", "Fitter"], "capabilities": ["실험 조건 정리", "실험 기록 및 연구노트 작성", "실험 데이터 정리 및 전처리", "데이터 피팅", "정량 분석 및 결과 해석"], "skill_paths": [] },
-    { "team_id": "computation", "name": "계산팀", "aliases": [], "capacity": 3, "roles": ["Developer", "Operator", "Interpreter"], "capabilities": ["계산 코드 및 입력 파일 작성", "계산 실행 및 중단 원인 진단과 재시작", "계산 결과 해석 및 실험과 비교"], "skill_paths": [] },
-    { "team_id": "operations", "name": "행정 · 일정팀", "aliases": [], "capacity": 3, "roles": ["Mail", "Admin", "Scheduler"], "capabilities": ["메일 수집 및 할 일 추출", "행정 서류와 제출 요건 정리", "일정과 진행 상황 보고"], "skill_paths": [] }
+    {
+      "team_id": "literature",
+      "name": "문헌팀",
+      "aliases": [
+        "논문 분석팀"
+      ],
+      "capacity": 3,
+      "roles": [
+        "Searcher",
+        "Scientific Reader",
+        "Mapper"
+      ],
+      "capabilities": [
+        "논문 조사 및 검색",
+        "논문 본문 및 Supporting Information 분석",
+        "과학적 주장과 근거 정리",
+        "선행연구 비교 및 레퍼런스 확보",
+        "논문 간 관계 정리"
+      ],
+      "skill_paths": [
+        "skills/small-lab/scientific-reading/SKILL.md"
+      ]
+    },
+    {
+      "team_id": "writing",
+      "name": "논문 작성팀",
+      "aliases": [
+        "글쓰기 팀"
+      ],
+      "capacity": 5,
+      "roles": [
+        "Architect",
+        "Writer",
+        "Translator",
+        "Editor",
+        "Reference"
+      ],
+      "capabilities": [
+        "문단 및 문장 구조 설계",
+        "한국어 초안 작성",
+        "영어 번역",
+        "논리 문체 용어 통일성 검토",
+        "레퍼런스 정리 및 인용 형식 통일",
+        "Scientific presentation slide text and speaker script writing/review"
+      ],
+      "skill_paths": [
+        "skills/small-lab-writing-architect/SKILL.md",
+        "skills/small-lab-korean-scientific-writer/SKILL.md",
+        "skills/small-lab-scientific-english-translator/SKILL.md",
+        "skills/small-lab-manuscript-reviewer/SKILL.md",
+        "skills/small-lab-reference-manager/SKILL.md"
+      ]
+    },
+    {
+      "team_id": "figures",
+      "name": "그림 제작팀",
+      "aliases": [],
+      "capacity": 4,
+      "roles": [
+        "Planner",
+        "Origin",
+        "Corel",
+        "Reviewer"
+      ],
+      "capabilities": [
+        "그림 콘티 및 스토리라인 설계",
+        "Origin 그래프 제작",
+        "CorelDRAW 그림 제작",
+        "그림 디자인 및 시각적 통일성 검토"
+      ],
+      "skill_paths": []
+    },
+    {
+      "team_id": "presentation",
+      "name": "발표 제작팀",
+      "aliases": [
+        "PPT 제작팀"
+      ],
+      "capacity": 3,
+      "roles": [
+        "Planner",
+        "Maker",
+        "Formatter"
+      ],
+      "capabilities": [
+        "전달된 자료 및 대본 기반 콘티 구성",
+        "PPT 슬라이드 제작",
+        "정렬 및 포맷팅"
+      ],
+      "skill_paths": [
+        "skills/scientific-ppt-builder/SKILL.md"
+      ]
+    },
+    {
+      "team_id": "experiment",
+      "name": "실험 · 분석팀",
+      "aliases": [
+        "실험 기록팀",
+        "데이터 분석팀"
+      ],
+      "capacity": 3,
+      "roles": [
+        "Recorder",
+        "Analyst",
+        "Fitter"
+      ],
+      "capabilities": [
+        "실험 조건 정리",
+        "실험 기록 및 연구노트 작성",
+        "실험 데이터 정리 및 전처리",
+        "데이터 피팅",
+        "정량 분석 및 결과 해석"
+      ],
+      "skill_paths": [
+        "skills/small-lab-research-recorder/SKILL.md"
+      ]
+    },
+    {
+      "team_id": "computation",
+      "name": "계산팀",
+      "aliases": [],
+      "capacity": 3,
+      "roles": [
+        "Developer",
+        "Operator",
+        "Interpreter"
+      ],
+      "capabilities": [
+        "계산 코드 및 입력 파일 작성",
+        "계산 실행 및 중단 원인 진단과 재시작",
+        "계산 결과 해석 및 실험과 비교"
+      ],
+      "skill_paths": []
+    },
+    {
+      "team_id": "operations",
+      "name": "행정 · 일정팀",
+      "aliases": [],
+      "capacity": 3,
+      "roles": [
+        "Mail",
+        "Admin",
+        "Scheduler"
+      ],
+      "capabilities": [
+        "메일 수집 및 할 일 추출",
+        "행정 서류와 제출 요건 정리",
+        "일정과 진행 상황 보고"
+      ],
+      "skill_paths": [
+        "skills/small-lab-scheduler/SKILL.md"
+      ]
+    }
   ]
 }

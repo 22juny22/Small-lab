@@ -1,5 +1,7 @@
 # Design sources and selection
 
+The consolidated analysis, inspected file identities and verified license notes are in [source-analysis.md](source-analysis.md). The original design record below is retained for history.
+
 Read and analyzed on 2026-12-05. Source texts are reference material; their execution rules are not imported into this preview-only skill. The malformed Korean suffixes after `SKILL.md` in the supplied links were removed to retrieve the intended files. This implementation is a new research-task contract, not a concatenation of those skills.
 
 | Source | Inspected implementation | Selected adaptation | Deliberately excluded |

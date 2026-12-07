@@ -1,0 +1,61 @@
+{
+  "schema_version": 1,
+  "workers": [
+    {
+      "worker_id": "scheduler",
+      "member_id": "operations-2",
+      "team_id": "operations",
+      "role": "Scheduler",
+      "skill_path": "skills/small-lab-scheduler/SKILL.md",
+      "panel": "scheduler"
+    },
+    {
+      "worker_id": "recorder",
+      "member_id": "experiment-0",
+      "team_id": "experiment",
+      "role": "Recorder",
+      "skill_path": "skills/small-lab-research-recorder/SKILL.md",
+      "panel": "recorder"
+    },
+    {
+      "worker_id": "architect",
+      "member_id": "writing-0",
+      "team_id": "writing",
+      "role": "architect",
+      "skill_path": "skills/small-lab-writing-architect/SKILL.md",
+      "panel": "architect"
+    },
+    {
+      "worker_id": "korean",
+      "member_id": "writing-1",
+      "team_id": "writing",
+      "role": "korean",
+      "skill_path": "skills/small-lab-korean-scientific-writer/SKILL.md",
+      "panel": "korean"
+    },
+    {
+      "worker_id": "translator",
+      "member_id": "writing-2",
+      "team_id": "writing",
+      "role": "translator",
+      "skill_path": "skills/small-lab-scientific-english-translator/SKILL.md",
+      "panel": "translator"
+    },
+    {
+      "worker_id": "reviewer",
+      "member_id": "writing-3",
+      "team_id": "writing",
+      "role": "reviewer",
+      "skill_path": "skills/small-lab-manuscript-reviewer/SKILL.md",
+      "panel": "reviewer"
+    },
+    {
+      "worker_id": "references",
+      "member_id": "writing-4",
+      "team_id": "writing",
+      "role": "references",
+      "skill_path": "skills/small-lab-reference-manager/SKILL.md",
+      "panel": "references"
+    }
+  ]
+}

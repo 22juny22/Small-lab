@@ -1,0 +1,17 @@
+---
+name: small-lab-reference-manager
+description: Verify and organize scientific references for 레퍼런스 정리, DOI 검증, 인용 형식, claim evidence, BibTeX/RIS/CSL JSON.
+---
+
+# small-lab-reference-manager
+
+Read [role contract](references/contract.md), [common writing guide](references/style-guide.md), [workspace](references/workspace.md), and [source analysis](references/source-analysis.md).
+
+1. Read user originals, document type and actual available source materials. Preserve requirement/task IDs, terminology and evidence links.
+2. Separate discovery, metadata verification and source-text claim support. Crossref DOI lookup is implemented; OpenAlex/Semantic Scholar are future adapters, not currently implemented. Verify real authors/title/journal/year/volume/issue/pages/article/DOI/URL and inspect corrections/retractions coverage honestly. Not found is not fabricated. Deduplicate normalized DOI, distinguish preprint/final, use stable IDs and final citation order. Preserve authoring fields; Word/Zotero interoperability is untested. Inspect actual text for specialist claims; record source location, brief permissible excerpt/paraphrase, warrant, assumptions, directness, sufficiency and verification scope. A metadata-verified DOI never verifies claim support; abstract-only cannot verify unobserved methods/SI. Export references, mappings, missing/unused citations and unresolved cases without inventing references.
+3. Preserve original_user_prompt and prior versions; use expected_version on saves. Read the common guide for the full user's writing rules. Return completed paragraphs first (architect returns a structure; reference manager returns structured references/evidence); never default to Original sentence / Revised sentence / Reason.
+4. Keep ordinary authorized drafting and saving local without extra approval. Do not publish private manuscripts or upload them to third-party polishing services. Configured cloud inference transmits input to that provider; do not call it on-device.
+5. Select only requested roles; do not require a five-role pipeline, execute Preview tasks, or create a team-leader agent. Scientific decisions missing evidence remain explicit unresolved questions.
+
+
+Read `../scientific-text-formatting.md` and enforce its native superscript/subscript formatting rule. Use ordinary characters with actual run formatting, never Unicode script glyphs. Preserve structured script metadata in plain-text handoffs.

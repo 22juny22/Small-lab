@@ -1,0 +1,14 @@
+{
+  "schema_version": 1,
+  "profiles": [
+    {"id":"generic","publisher":null,"status":"template-unverified"},
+    {"id":"acs","publisher":"ACS","status":"template-unverified"},
+    {"id":"nature","publisher":"Springer Nature","status":"template-unverified"},
+    {"id":"cell","publisher":"Cell Press","status":"template-unverified"},
+    {"id":"rsc","publisher":"RSC","status":"template-unverified"},
+    {"id":"wiley","publisher":"Wiley","status":"template-unverified"},
+    {"id":"proposal","publisher":null,"status":"template-unverified"}
+  ],
+  "rule_contract": {"official_source_url":null,"checked_at":null,"journal":null,"document_type":null,"verification_status":"unverified","mandatory_rules":[],"observed_patterns":[],"user_preferences":[]},
+  "instruction":"Select an exact journal and verify its official author instructions before creating mandatory rules. Publisher identity alone establishes no journal format."
+}

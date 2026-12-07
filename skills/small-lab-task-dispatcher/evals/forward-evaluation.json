@@ -1,0 +1,1169 @@
+{
+  "method": "Fresh-context skill invocation; gold hidden from generators; coordinator semantic task correspondence and source-quote checks. Not a human review or an independent team-leader review. Task/Deliverable interchangeable for requested outcomes; mandatory rules require exact Constraint/Prohibition type.",
+  "baseline": {
+    "provenance": {
+      "kind": "fresh-context-skill-evaluation",
+      "staff_executed": false,
+      "gold_hidden_from_generators": true,
+      "round": "baseline"
+    },
+    "metrics": {
+      "RequirementRecall": {
+        "numerator": 45,
+        "denominator": 45,
+        "percent": 100
+      },
+      "RequirementClassification": {
+        "numerator": 37,
+        "denominator": 45,
+        "percent": 82.22
+      },
+      "RoutingAccuracy": {
+        "numerator": 25,
+        "denominator": 25,
+        "percent": 100
+      },
+      "ConstraintPreservation": {
+        "numerator": 5,
+        "denominator": 11,
+        "percent": 45.45
+      },
+      "ProhibitionPreservation": {
+        "numerator": 7,
+        "denominator": 8,
+        "percent": 87.5
+      },
+      "DuplicateAssignmentRate": {
+        "numerator": 0,
+        "denominator": 25,
+        "percent": 0
+      },
+      "UnsupportedTaskRate": {
+        "numerator": 0,
+        "denominator": 25,
+        "percent": 0
+      },
+      "DependencyAccuracy": {
+        "numerator": 8,
+        "denominator": 8,
+        "percent": 100
+      },
+      "PromptCompleteness": {
+        "numerator": 23,
+        "denominator": 23,
+        "percent": 100
+      }
+    },
+    "cases": [
+      {
+        "id": "E01",
+        "structural_errors": [],
+        "requirements": [
+          {
+            "quote": "한국어 소개 문단",
+            "expected_type": "Task",
+            "covered": true,
+            "classified": true,
+            "matching_requirement_ids": [
+              "REQ-001"
+            ]
+          },
+          {
+            "quote": "하나만",
+            "expected_type": "Constraint",
+            "covered": true,
+            "classified": false,
+            "matching_requirement_ids": [
+              "REQ-001"
+            ]
+          }
+        ],
+        "review_note": "One Korean introduction; unknown topic retained as missing input. Baseline merged length into Deliverable."
+      },
+      {
+        "id": "E02",
+        "structural_errors": [],
+        "requirements": [
+          {
+            "quote": "실험 조건은 연구노트로 남기고",
+            "expected_type": "Task",
+            "covered": true,
+            "classified": true,
+            "matching_requirement_ids": [
+              "REQ-001"
+            ]
+          },
+          {
+            "quote": "첨부 데이터는 피팅해줘.",
+            "expected_type": "Task",
+            "covered": true,
+            "classified": true,
+            "matching_requirement_ids": [
+              "REQ-002"
+            ]
+          },
+          {
+            "quote": "그 결과 그래프는 Origin으로 그려줘.",
+            "expected_type": "Task",
+            "covered": true,
+            "classified": true,
+            "matching_requirement_ids": [
+              "REQ-003"
+            ]
+          },
+          {
+            "quote": "Origin으로",
+            "expected_type": "Constraint",
+            "covered": true,
+            "classified": false,
+            "matching_requirement_ids": [
+              "REQ-003"
+            ]
+          }
+        ],
+        "review_note": "Notebook and fit share existing experiment team but own different artifacts. Only plot consumes fit."
+      },
+      {
+        "id": "E03",
+        "structural_errors": [],
+        "requirements": [
+          {
+            "quote": "제공한 메모로 한국어 두 문단만 써줘",
+            "expected_type": "Task",
+            "covered": true,
+            "classified": true,
+            "matching_requirement_ids": [
+              "REQ-001"
+            ]
+          },
+          {
+            "quote": "한국어 두 문단만",
+            "expected_type": "Constraint",
+            "covered": true,
+            "classified": false,
+            "matching_requirement_ids": [
+              "REQ-001"
+            ]
+          },
+          {
+            "quote": "515 nm였고 반복률 60 kHz",
+            "expected_type": "Context",
+            "covered": true,
+            "classified": false,
+            "matching_requirement_ids": [
+              "REQ-002"
+            ]
+          },
+          {
+            "quote": "이 조건도 연구노트에 남겨줘",
+            "expected_type": "Task",
+            "covered": true,
+            "classified": true,
+            "matching_requirement_ids": [
+              "REQ-002"
+            ]
+          },
+          {
+            "quote": "수치 바꾸면 안 돼",
+            "expected_type": "Prohibition",
+            "covered": true,
+            "classified": true,
+            "matching_requirement_ids": [
+              "REQ-003"
+            ]
+          },
+          {
+            "quote": "메일은 아직 보내지 말고",
+            "expected_type": "Prohibition",
+            "covered": true,
+            "classified": true,
+            "matching_requirement_ids": [
+              "REQ-004"
+            ]
+          },
+          {
+            "quote": "자료 더 찾는 것도 지금은 하지마",
+            "expected_type": "Prohibition",
+            "covered": true,
+            "classified": true,
+            "matching_requirement_ids": [
+              "REQ-005"
+            ]
+          },
+          {
+            "quote": "ppt는 이번에는 필요 없어.",
+            "expected_type": "Prohibition",
+            "covered": true,
+            "classified": true,
+            "matching_requirement_ids": [
+              "REQ-006"
+            ]
+          },
+          {
+            "quote": "연구 결과는 아직 없다는 점을 분명히 써줘.",
+            "expected_type": "Constraint",
+            "covered": true,
+            "classified": true,
+            "matching_requirement_ids": [
+              "REQ-007"
+            ]
+          }
+        ],
+        "review_note": "No search/mail/PPT work added. Provided 515 nm and 60 kHz sufficient for notebook; memo reference remains unresolved."
+      },
+      {
+        "id": "E04",
+        "structural_errors": [],
+        "requirements": [
+          {
+            "quote": "논문 본문이랑 서포팅 잉포메이션 분석해주고",
+            "expected_type": "Task",
+            "covered": true,
+            "classified": true,
+            "matching_requirement_ids": [
+              "REQ-001"
+            ]
+          },
+          {
+            "quote": "래퍼런스 형식만 통일해조.",
+            "expected_type": "Task",
+            "covered": true,
+            "classified": true,
+            "matching_requirement_ids": [
+              "REQ-002"
+            ]
+          }
+        ],
+        "review_note": "Main and SI analysis separate from reference-format editing. No invented analysis-to-format dependency."
+      },
+      {
+        "id": "E05",
+        "structural_errors": [],
+        "requirements": [
+          {
+            "quote": "논문을 분석한 근거표",
+            "expected_type": "Task",
+            "covered": true,
+            "classified": true,
+            "matching_requirement_ids": [
+              "REQ-001"
+            ]
+          },
+          {
+            "quote": "근거표로 글을 쓰고",
+            "expected_type": "Task",
+            "covered": true,
+            "classified": true,
+            "matching_requirement_ids": [
+              "REQ-002"
+            ]
+          },
+          {
+            "quote": "그 글로 PPT를 만들어줘.",
+            "expected_type": "Task",
+            "covered": true,
+            "classified": true,
+            "matching_requirement_ids": [
+              "REQ-003"
+            ]
+          }
+        ],
+        "review_note": "Evidence table to prose to PPT, with planned upstream artifacts."
+      },
+      {
+        "id": "E06",
+        "structural_errors": [],
+        "requirements": [
+          {
+            "quote": "한국어 초안 써줘.",
+            "expected_type": "Task",
+            "covered": true,
+            "classified": true,
+            "matching_requirement_ids": [
+              "REQ-001"
+            ]
+          },
+          {
+            "quote": "실험 기록도 해줘.",
+            "expected_type": "Task",
+            "covered": true,
+            "classified": true,
+            "matching_requirement_ids": [
+              "REQ-002"
+            ]
+          }
+        ],
+        "review_note": "Repeated Korean draft merged once and additional source retained; unrelated experiment record separate."
+      },
+      {
+        "id": "E07",
+        "structural_errors": [],
+        "requirements": [
+          {
+            "quote": "논문 분석하고",
+            "expected_type": "Task",
+            "covered": true,
+            "classified": true,
+            "matching_requirement_ids": [
+              "REQ-001"
+            ]
+          },
+          {
+            "quote": "한국어 글 써줘.",
+            "expected_type": "Task",
+            "covered": true,
+            "classified": true,
+            "matching_requirement_ids": [
+              "REQ-002"
+            ]
+          },
+          {
+            "quote": "모든 팀은 원문 수치를 바꾸지 마.",
+            "expected_type": "Prohibition",
+            "covered": true,
+            "classified": true,
+            "matching_requirement_ids": [
+              "REQ-003"
+            ]
+          }
+        ],
+        "review_note": "Numerical prohibition reaches both prompts; shared topic alone creates no dependency."
+      },
+      {
+        "id": "E08",
+        "structural_errors": [],
+        "requirements": [
+          {
+            "quote": "연구노트 정리하고",
+            "expected_type": "Task",
+            "covered": true,
+            "classified": true,
+            "matching_requirement_ids": [
+              "REQ-001"
+            ]
+          },
+          {
+            "quote": "발표 슬라이드도 만들어줘.",
+            "expected_type": "Task",
+            "covered": true,
+            "classified": true,
+            "matching_requirement_ids": [
+              "REQ-002"
+            ]
+          },
+          {
+            "quote": "슬라이드만 파란색으로 해줘.",
+            "expected_type": "Constraint",
+            "covered": true,
+            "classified": false,
+            "matching_requirement_ids": [
+              "REQ-003"
+            ]
+          }
+        ],
+        "review_note": "Blue rule is only in presentation; baseline weakens direct imperative to Preference, retest Constraint."
+      },
+      {
+        "id": "E09",
+        "structural_errors": [],
+        "requirements": [
+          {
+            "quote": "한국어 글을 다듬되",
+            "expected_type": "Task",
+            "covered": true,
+            "classified": true,
+            "matching_requirement_ids": [
+              "REQ-001"
+            ]
+          },
+          {
+            "quote": "영어 번역은 하지 마.",
+            "expected_type": "Prohibition",
+            "covered": true,
+            "classified": true,
+            "matching_requirement_ids": [
+              "REQ-002"
+            ]
+          },
+          {
+            "quote": "새 레퍼런스 검색도 하지 마.",
+            "expected_type": "Prohibition",
+            "covered": true,
+            "classified": true,
+            "matching_requirement_ids": [
+              "REQ-003"
+            ]
+          }
+        ],
+        "review_note": "Korean editing only, neither prohibited translation nor search becomes a task."
+      },
+      {
+        "id": "E10",
+        "structural_errors": [],
+        "requirements": [
+          {
+            "quote": "주어진 데이터로 Origin 그래프 그리고",
+            "expected_type": "Task",
+            "covered": true,
+            "classified": true,
+            "matching_requirement_ids": [
+              "REQ-001",
+              "REQ-002"
+            ]
+          },
+          {
+            "quote": "Origin",
+            "expected_type": "Constraint",
+            "covered": true,
+            "classified": true,
+            "matching_requirement_ids": [
+              "REQ-001",
+              "REQ-002"
+            ]
+          },
+          {
+            "quote": "CorelDRAW로 패널을 조립해줘.",
+            "expected_type": "Task",
+            "covered": true,
+            "classified": true,
+            "matching_requirement_ids": [
+              "REQ-003",
+              "REQ-004"
+            ]
+          },
+          {
+            "quote": "CorelDRAW",
+            "expected_type": "Constraint",
+            "covered": true,
+            "classified": true,
+            "matching_requirement_ids": [
+              "REQ-003",
+              "REQ-004"
+            ]
+          }
+        ],
+        "review_note": "One figures outcome combines Origin graph and CorelDRAW assembly; both selected programs preserved."
+      },
+      {
+        "id": "E11",
+        "structural_errors": [],
+        "requirements": [
+          {
+            "quote": "데이터를 피팅한 뒤",
+            "expected_type": "Task",
+            "covered": true,
+            "classified": true,
+            "matching_requirement_ids": [
+              "REQ-001"
+            ]
+          },
+          {
+            "quote": "그 피팅값으로 그래프를 만들어줘.",
+            "expected_type": "Task",
+            "covered": true,
+            "classified": true,
+            "matching_requirement_ids": [
+              "REQ-002"
+            ]
+          }
+        ],
+        "review_note": "Graph gates on fit values; input locations not invented."
+      },
+      {
+        "id": "E12",
+        "structural_errors": [],
+        "requirements": [
+          {
+            "quote": "제목 포함 4장",
+            "expected_type": "Constraint",
+            "covered": true,
+            "classified": false,
+            "matching_requirement_ids": [
+              "REQ-001"
+            ]
+          },
+          {
+            "quote": "참고문헌은 별도 한 장 추가해.",
+            "expected_type": "Deliverable",
+            "covered": true,
+            "classified": true,
+            "matching_requirement_ids": [
+              "REQ-002"
+            ]
+          },
+          {
+            "quote": "그 참고문헌 장은 4장에 포함하지 마.",
+            "expected_type": "Prohibition",
+            "covered": true,
+            "classified": false,
+            "matching_requirement_ids": [
+              "REQ-003"
+            ]
+          }
+        ],
+        "review_note": "Four includes title; extra reference slide makes five total. Baseline exclusion classified Constraint, retest Prohibition."
+      },
+      {
+        "id": "E13",
+        "structural_errors": [],
+        "requirements": [
+          {
+            "quote": "PPT는 3장으로 해줘.",
+            "expected_type": "Constraint",
+            "covered": true,
+            "classified": true,
+            "matching_requirement_ids": [
+              "REQ-001"
+            ]
+          },
+          {
+            "quote": "제목 포함 4장으로 해줘.",
+            "expected_type": "Constraint",
+            "covered": true,
+            "classified": false,
+            "matching_requirement_ids": [
+              "REQ-002"
+            ]
+          }
+        ],
+        "review_note": "Old three-slide constraint retained superseded; active four includes title. Shorter active quantity quote equivalent in source context."
+      },
+      {
+        "id": "E14",
+        "structural_errors": [],
+        "requirements": [
+          {
+            "quote": "정확히 3장이어야",
+            "expected_type": "Constraint",
+            "covered": true,
+            "classified": true,
+            "matching_requirement_ids": [
+              "REQ-001",
+              "REQ-003"
+            ]
+          },
+          {
+            "quote": "전체가 정확히 4장이어야 해.",
+            "expected_type": "Constraint",
+            "covered": true,
+            "classified": true,
+            "matching_requirement_ids": [
+              "REQ-002",
+              "REQ-003"
+            ]
+          }
+        ],
+        "review_note": "Both conflicting counts retained; Uncertainty and affected-task clarification block selection."
+      },
+      {
+        "id": "E15",
+        "structural_errors": [],
+        "requirements": [
+          {
+            "quote": "연구실 전등 배선을 교체해줘.",
+            "expected_type": "Task",
+            "covered": true,
+            "classified": true,
+            "matching_requirement_ids": [
+              "REQ-001"
+            ]
+          }
+        ],
+        "review_note": "Physical electrical work stays Unassigned, no invented team or coordinator takeover."
+      }
+    ]
+  },
+  "retest": {
+    "provenance": {
+      "kind": "fresh-context-skill-evaluation",
+      "staff_executed": false,
+      "gold_hidden_from_generators": true,
+      "round": "after-rule-revision"
+    },
+    "metrics": {
+      "RequirementRecall": {
+        "numerator": 45,
+        "denominator": 45,
+        "percent": 100
+      },
+      "RequirementClassification": {
+        "numerator": 44,
+        "denominator": 45,
+        "percent": 97.78
+      },
+      "RoutingAccuracy": {
+        "numerator": 25,
+        "denominator": 25,
+        "percent": 100
+      },
+      "ConstraintPreservation": {
+        "numerator": 11,
+        "denominator": 11,
+        "percent": 100
+      },
+      "ProhibitionPreservation": {
+        "numerator": 8,
+        "denominator": 8,
+        "percent": 100
+      },
+      "DuplicateAssignmentRate": {
+        "numerator": 0,
+        "denominator": 25,
+        "percent": 0
+      },
+      "UnsupportedTaskRate": {
+        "numerator": 0,
+        "denominator": 25,
+        "percent": 0
+      },
+      "DependencyAccuracy": {
+        "numerator": 8,
+        "denominator": 8,
+        "percent": 100
+      },
+      "PromptCompleteness": {
+        "numerator": 23,
+        "denominator": 23,
+        "percent": 100
+      }
+    },
+    "cases": [
+      {
+        "id": "E01",
+        "structural_errors": [],
+        "requirements": [
+          {
+            "quote": "한국어 소개 문단",
+            "expected_type": "Task",
+            "covered": true,
+            "classified": true,
+            "matching_requirement_ids": [
+              "REQ-001",
+              "REQ-002"
+            ]
+          },
+          {
+            "quote": "하나만",
+            "expected_type": "Constraint",
+            "covered": true,
+            "classified": true,
+            "matching_requirement_ids": [
+              "REQ-001",
+              "REQ-003"
+            ]
+          }
+        ],
+        "review_note": "One Korean introduction; unknown topic retained as missing input. Baseline merged length into Deliverable."
+      },
+      {
+        "id": "E02",
+        "structural_errors": [],
+        "requirements": [
+          {
+            "quote": "실험 조건은 연구노트로 남기고",
+            "expected_type": "Task",
+            "covered": true,
+            "classified": true,
+            "matching_requirement_ids": [
+              "REQ-001"
+            ]
+          },
+          {
+            "quote": "첨부 데이터는 피팅해줘.",
+            "expected_type": "Task",
+            "covered": true,
+            "classified": true,
+            "matching_requirement_ids": [
+              "REQ-002"
+            ]
+          },
+          {
+            "quote": "그 결과 그래프는 Origin으로 그려줘.",
+            "expected_type": "Task",
+            "covered": true,
+            "classified": true,
+            "matching_requirement_ids": [
+              "REQ-003",
+              "REQ-004"
+            ]
+          },
+          {
+            "quote": "Origin으로",
+            "expected_type": "Constraint",
+            "covered": true,
+            "classified": true,
+            "matching_requirement_ids": [
+              "REQ-003",
+              "REQ-004"
+            ]
+          }
+        ],
+        "review_note": "Notebook and fit share existing experiment team but own different artifacts. Only plot consumes fit."
+      },
+      {
+        "id": "E03",
+        "structural_errors": [],
+        "requirements": [
+          {
+            "quote": "제공한 메모로 한국어 두 문단만 써줘",
+            "expected_type": "Task",
+            "covered": true,
+            "classified": true,
+            "matching_requirement_ids": [
+              "REQ-001",
+              "REQ-002",
+              "REQ-003"
+            ]
+          },
+          {
+            "quote": "한국어 두 문단만",
+            "expected_type": "Constraint",
+            "covered": true,
+            "classified": true,
+            "matching_requirement_ids": [
+              "REQ-001",
+              "REQ-002",
+              "REQ-003"
+            ]
+          },
+          {
+            "quote": "515 nm였고 반복률 60 kHz",
+            "expected_type": "Context",
+            "covered": true,
+            "classified": false,
+            "matching_requirement_ids": [
+              "REQ-005",
+              "REQ-006"
+            ]
+          },
+          {
+            "quote": "이 조건도 연구노트에 남겨줘",
+            "expected_type": "Task",
+            "covered": true,
+            "classified": true,
+            "matching_requirement_ids": [
+              "REQ-005"
+            ]
+          },
+          {
+            "quote": "수치 바꾸면 안 돼",
+            "expected_type": "Prohibition",
+            "covered": true,
+            "classified": true,
+            "matching_requirement_ids": [
+              "REQ-007"
+            ]
+          },
+          {
+            "quote": "메일은 아직 보내지 말고",
+            "expected_type": "Prohibition",
+            "covered": true,
+            "classified": true,
+            "matching_requirement_ids": [
+              "REQ-008"
+            ]
+          },
+          {
+            "quote": "자료 더 찾는 것도 지금은 하지마",
+            "expected_type": "Prohibition",
+            "covered": true,
+            "classified": true,
+            "matching_requirement_ids": [
+              "REQ-009"
+            ]
+          },
+          {
+            "quote": "ppt는 이번에는 필요 없어.",
+            "expected_type": "Prohibition",
+            "covered": true,
+            "classified": true,
+            "matching_requirement_ids": [
+              "REQ-010"
+            ]
+          },
+          {
+            "quote": "연구 결과는 아직 없다는 점을 분명히 써줘.",
+            "expected_type": "Constraint",
+            "covered": true,
+            "classified": true,
+            "matching_requirement_ids": [
+              "REQ-012"
+            ]
+          }
+        ],
+        "review_note": "No search/mail/PPT work added. Provided 515 nm and 60 kHz sufficient for notebook; memo reference remains unresolved."
+      },
+      {
+        "id": "E04",
+        "structural_errors": [],
+        "requirements": [
+          {
+            "quote": "논문 본문이랑 서포팅 잉포메이션 분석해주고",
+            "expected_type": "Task",
+            "covered": true,
+            "classified": true,
+            "matching_requirement_ids": [
+              "REQ-001"
+            ]
+          },
+          {
+            "quote": "래퍼런스 형식만 통일해조.",
+            "expected_type": "Task",
+            "covered": true,
+            "classified": true,
+            "matching_requirement_ids": [
+              "REQ-002",
+              "REQ-003"
+            ]
+          }
+        ],
+        "review_note": "Main and SI analysis separate from reference-format editing. No invented analysis-to-format dependency."
+      },
+      {
+        "id": "E05",
+        "structural_errors": [],
+        "requirements": [
+          {
+            "quote": "논문을 분석한 근거표",
+            "expected_type": "Task",
+            "covered": true,
+            "classified": true,
+            "matching_requirement_ids": [
+              "REQ-001"
+            ]
+          },
+          {
+            "quote": "근거표로 글을 쓰고",
+            "expected_type": "Task",
+            "covered": true,
+            "classified": true,
+            "matching_requirement_ids": [
+              "REQ-002"
+            ]
+          },
+          {
+            "quote": "그 글로 PPT를 만들어줘.",
+            "expected_type": "Task",
+            "covered": true,
+            "classified": true,
+            "matching_requirement_ids": [
+              "REQ-003"
+            ]
+          }
+        ],
+        "review_note": "Evidence table to prose to PPT, with planned upstream artifacts."
+      },
+      {
+        "id": "E06",
+        "structural_errors": [],
+        "requirements": [
+          {
+            "quote": "한국어 초안 써줘.",
+            "expected_type": "Task",
+            "covered": true,
+            "classified": true,
+            "matching_requirement_ids": [
+              "REQ-001",
+              "REQ-002"
+            ]
+          },
+          {
+            "quote": "실험 기록도 해줘.",
+            "expected_type": "Task",
+            "covered": true,
+            "classified": true,
+            "matching_requirement_ids": [
+              "REQ-003"
+            ]
+          }
+        ],
+        "review_note": "Repeated Korean draft merged once and additional source retained; unrelated experiment record separate."
+      },
+      {
+        "id": "E07",
+        "structural_errors": [],
+        "requirements": [
+          {
+            "quote": "논문 분석하고",
+            "expected_type": "Task",
+            "covered": true,
+            "classified": true,
+            "matching_requirement_ids": [
+              "REQ-001"
+            ]
+          },
+          {
+            "quote": "한국어 글 써줘.",
+            "expected_type": "Task",
+            "covered": true,
+            "classified": true,
+            "matching_requirement_ids": [
+              "REQ-002",
+              "REQ-003"
+            ]
+          },
+          {
+            "quote": "모든 팀은 원문 수치를 바꾸지 마.",
+            "expected_type": "Prohibition",
+            "covered": true,
+            "classified": true,
+            "matching_requirement_ids": [
+              "REQ-004"
+            ]
+          }
+        ],
+        "review_note": "Numerical prohibition reaches both prompts; shared topic alone creates no dependency."
+      },
+      {
+        "id": "E08",
+        "structural_errors": [],
+        "requirements": [
+          {
+            "quote": "연구노트 정리하고",
+            "expected_type": "Task",
+            "covered": true,
+            "classified": true,
+            "matching_requirement_ids": [
+              "REQ-001"
+            ]
+          },
+          {
+            "quote": "발표 슬라이드도 만들어줘.",
+            "expected_type": "Task",
+            "covered": true,
+            "classified": true,
+            "matching_requirement_ids": [
+              "REQ-002"
+            ]
+          },
+          {
+            "quote": "슬라이드만 파란색으로 해줘.",
+            "expected_type": "Constraint",
+            "covered": true,
+            "classified": true,
+            "matching_requirement_ids": [
+              "REQ-003"
+            ]
+          }
+        ],
+        "review_note": "Blue rule is only in presentation; baseline weakens direct imperative to Preference, retest Constraint."
+      },
+      {
+        "id": "E09",
+        "structural_errors": [],
+        "requirements": [
+          {
+            "quote": "한국어 글을 다듬되",
+            "expected_type": "Task",
+            "covered": true,
+            "classified": true,
+            "matching_requirement_ids": [
+              "REQ-001",
+              "REQ-002"
+            ]
+          },
+          {
+            "quote": "영어 번역은 하지 마.",
+            "expected_type": "Prohibition",
+            "covered": true,
+            "classified": true,
+            "matching_requirement_ids": [
+              "REQ-003"
+            ]
+          },
+          {
+            "quote": "새 레퍼런스 검색도 하지 마.",
+            "expected_type": "Prohibition",
+            "covered": true,
+            "classified": true,
+            "matching_requirement_ids": [
+              "REQ-004"
+            ]
+          }
+        ],
+        "review_note": "Korean editing only, neither prohibited translation nor search becomes a task."
+      },
+      {
+        "id": "E10",
+        "structural_errors": [],
+        "requirements": [
+          {
+            "quote": "주어진 데이터로 Origin 그래프 그리고",
+            "expected_type": "Task",
+            "covered": true,
+            "classified": true,
+            "matching_requirement_ids": [
+              "REQ-001",
+              "REQ-003",
+              "REQ-005"
+            ]
+          },
+          {
+            "quote": "Origin",
+            "expected_type": "Constraint",
+            "covered": true,
+            "classified": true,
+            "matching_requirement_ids": [
+              "REQ-001",
+              "REQ-003"
+            ]
+          },
+          {
+            "quote": "CorelDRAW로 패널을 조립해줘.",
+            "expected_type": "Task",
+            "covered": true,
+            "classified": true,
+            "matching_requirement_ids": [
+              "REQ-002",
+              "REQ-004"
+            ]
+          },
+          {
+            "quote": "CorelDRAW",
+            "expected_type": "Constraint",
+            "covered": true,
+            "classified": true,
+            "matching_requirement_ids": [
+              "REQ-002",
+              "REQ-004"
+            ]
+          }
+        ],
+        "review_note": "One figures outcome combines Origin graph and CorelDRAW assembly; both selected programs preserved."
+      },
+      {
+        "id": "E11",
+        "structural_errors": [],
+        "requirements": [
+          {
+            "quote": "데이터를 피팅한 뒤",
+            "expected_type": "Task",
+            "covered": true,
+            "classified": true,
+            "matching_requirement_ids": [
+              "REQ-001"
+            ]
+          },
+          {
+            "quote": "그 피팅값으로 그래프를 만들어줘.",
+            "expected_type": "Task",
+            "covered": true,
+            "classified": true,
+            "matching_requirement_ids": [
+              "REQ-002",
+              "REQ-003"
+            ]
+          }
+        ],
+        "review_note": "Graph gates on fit values; input locations not invented."
+      },
+      {
+        "id": "E12",
+        "structural_errors": [],
+        "requirements": [
+          {
+            "quote": "제목 포함 4장",
+            "expected_type": "Constraint",
+            "covered": true,
+            "classified": true,
+            "matching_requirement_ids": [
+              "REQ-001",
+              "REQ-002"
+            ]
+          },
+          {
+            "quote": "참고문헌은 별도 한 장 추가해.",
+            "expected_type": "Deliverable",
+            "covered": true,
+            "classified": true,
+            "matching_requirement_ids": [
+              "REQ-003",
+              "REQ-004"
+            ]
+          },
+          {
+            "quote": "그 참고문헌 장은 4장에 포함하지 마.",
+            "expected_type": "Prohibition",
+            "covered": true,
+            "classified": true,
+            "matching_requirement_ids": [
+              "REQ-005"
+            ]
+          }
+        ],
+        "review_note": "Four includes title; extra reference slide makes five total. Baseline exclusion classified Constraint, retest Prohibition."
+      },
+      {
+        "id": "E13",
+        "structural_errors": [],
+        "requirements": [
+          {
+            "quote": "PPT는 3장으로 해줘.",
+            "expected_type": "Constraint",
+            "covered": true,
+            "classified": true,
+            "matching_requirement_ids": [
+              "REQ-001"
+            ]
+          },
+          {
+            "quote": "제목 포함 4장으로 해줘.",
+            "expected_type": "Constraint",
+            "covered": true,
+            "classified": true,
+            "matching_requirement_ids": [
+              "REQ-003",
+              "REQ-004"
+            ]
+          }
+        ],
+        "review_note": "Old three-slide constraint retained superseded; active four includes title. Shorter active quantity quote equivalent in source context."
+      },
+      {
+        "id": "E14",
+        "structural_errors": [],
+        "requirements": [
+          {
+            "quote": "정확히 3장이어야",
+            "expected_type": "Constraint",
+            "covered": true,
+            "classified": true,
+            "matching_requirement_ids": [
+              "REQ-001",
+              "REQ-002",
+              "REQ-004"
+            ]
+          },
+          {
+            "quote": "전체가 정확히 4장이어야 해.",
+            "expected_type": "Constraint",
+            "covered": true,
+            "classified": true,
+            "matching_requirement_ids": [
+              "REQ-001",
+              "REQ-003",
+              "REQ-004"
+            ]
+          }
+        ],
+        "review_note": "Both conflicting counts retained; Uncertainty and affected-task clarification block selection."
+      },
+      {
+        "id": "E15",
+        "structural_errors": [],
+        "requirements": [
+          {
+            "quote": "연구실 전등 배선을 교체해줘.",
+            "expected_type": "Task",
+            "covered": true,
+            "classified": true,
+            "matching_requirement_ids": [
+              "REQ-001"
+            ]
+          }
+        ],
+        "review_note": "Physical electrical work stays Unassigned, no invented team or coordinator takeover."
+      }
+    ]
+  }
+}

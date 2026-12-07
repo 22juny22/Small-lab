@@ -1,0 +1,4 @@
+interface:
+  display_name: "과학 영어 번역"
+  short_description: "수치·인용·주장 강도를 보존하며 자연스러운 영어로 번역합니다."
+  default_prompt: "Use $small-lab-scientific-english-translator to complete the requested translator task while preserving scientific evidence and original meaning."

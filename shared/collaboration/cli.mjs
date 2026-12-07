@@ -1,0 +1,7 @@
+import fs from 'node:fs';import path from 'node:path';import {fileURLToPath} from 'node:url';
+import * as api from './engine.mjs';
+import {selectedCompletion} from '../execution/completion.mjs';
+import {executeRun} from './runner.mjs';
+const project=fileURLToPath(new URL('../../',import.meta.url));const root=process.env.SMALL_LAB_COLLAB_DIR||path.join(project,'.small-lab-runs','collaboration');
+const [op,arg,file]=process.argv.slice(2);try{let v;
+if(op==='execute')v=await executeRun(root,arg,{completion:args=>selectedCompletion({...args,selectionRole:args.role})});else if(op==='list')v=api.listRuns(root);else if(op==='create')v=api.createRun(root,JSON.parse(fs.readFileSync(arg,'utf8')));else if(op==='show')v=api.readRun(root,arg);else if(op==='heartbeat')v=api.heartbeat(root,arg);else if(['task','start','complete','review','fail'].includes(op)){const d=JSON.parse(fs.readFileSync(file,'utf8'));if(op==='task')v=api.addTask(root,arg,d);if(op==='start')v=api.startTask(root,arg,d.task_id,d);if(op==='complete')v=api.completeTask(root,arg,d.task_id,{...d,content:d.content??fs.readFileSync(d.source_file,'utf8')});if(op==='review')v=api.submitReview(root,arg,d.task_id,d);if(op==='fail')v=api.failTask(root,arg,d.task_id,d.error);}else throw Error('Usage: cli.mjs create input.json | execute RUN-ID | list | show RUN-ID | task/start/complete/review/fail RUN-ID input.json | heartbeat RUN-ID');console.log(JSON.stringify(v,null,2));}catch(e){console.error(e.message);process.exitCode=1;}

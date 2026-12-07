@@ -1,0 +1,3 @@
+# data linking
+
+File metadata includes ID/name/original path/relative path/type/size/hash/experiment/run/role/verification. Local verified bytes support size/hash; absent or unreadable files are expected, never verified. Do not modify/move/delete data. Link raw, preprocessed, fit, figure, photo, presentation and logs separately. Hashes identify full bytes and help detect repeated PPT/image artifacts. The panel displays paths and source identities; shell-opening arbitrary paths from remote text is intentionally absent. Future data analysts query the shared experiment/run IDs; no analyst skill is implemented here.

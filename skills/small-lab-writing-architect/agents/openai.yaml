@@ -1,0 +1,4 @@
+interface:
+  display_name: "논문 구조 설계"
+  short_description: "과학적 논문의 문단 구조와 논증·근거 지도를 설계합니다."
+  default_prompt: "Use $small-lab-writing-architect to complete the requested architect task while preserving scientific evidence and original meaning."

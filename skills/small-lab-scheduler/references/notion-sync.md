@@ -1,0 +1,3 @@
+# notion sync
+
+Inspect existing rules, maps, actual datasource properties/options and current remote records before enabling calendar writes. No live calendar schema was available here. Do not fabricate property names or new project options. Current official API docs use data_sources/{id}/query and Notion-Version 2026-12-01; use the actual verified integration version. Preserve remote user status/date/category/priority changes; conflict with local user edits stays unresolved. Match stable task ID and existing page before create. Read back before success. Provider/mock test is not a live service test. Notebook adapter is separate from calendar and only consumes approved Recorder outbox items. Do not create all unfinished research in Notion. No delete or blanket rewrite.

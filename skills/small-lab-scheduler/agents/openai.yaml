@@ -1,0 +1,4 @@
+interface:
+  display_name: "Small Lab Scheduler"
+  short_description: "Manage tasks, research progress and verified reports"
+  default_prompt: "Use $small-lab-scheduler to organize my tasks and research progress."

@@ -1,4 +1,4 @@
 interface:
   display_name: "Small Lab"
-  short_description: "���� ���� ������ ������� �����ϴ� ���� ������"
+  short_description: "연구 팀의 업무와 결과물을 연결하는 작은 연구소"
   default_prompt: "Use $small-lab to coordinate my research task, preserve shared project context, route scientific reading to the bundled child skill, and report observed progress and validated artifacts in Korean."

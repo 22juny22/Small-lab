@@ -1,12 +1,10 @@
-import { readFile, writeFile, mkdir, access } from 'node:fs/promises';
+import { readFile, writeFile, mkdir } from 'node:fs/promises';
 import path from 'node:path';
-import { fileURLToPath } from 'node:url';
-import { validatePlan, validateRegistry } from './dispatch-core.mjs';
+import { validatePlan } from './dispatch-core.mjs';
 import { buildPreview } from './render-preview.mjs';
+import { resolveRegistry } from './registry.mjs';
 
-const skillRoot = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const readJSON = async file => JSON.parse((await readFile(file, 'utf8')).replace(/^\uFEFF/,''));
-const exists = async file => { try { await access(file); return true; } catch (e) { if (e.code === 'ENOENT') return false; throw e; } };
 function parse(argv) { const [command, ...rest] = argv, options = {}; for (let i=0;i<rest.length;i+=2) { if (!['--input','--registry','--project-root','--plan','--out'].includes(rest[i]) || !rest[i+1] || rest[i+1].startsWith('--') || options[rest[i]]) throw new Error('Invalid or duplicate option: '+rest[i]); options[rest[i]] = rest[i+1]; } return { command, options }; }
 const requireOption = (options, key) => { if (!options[key]) throw new Error(`Missing ${key}`); return path.resolve(options[key]); };
 
@@ -17,14 +15,7 @@ async function main() {
   if (command === 'init') {
     const input = requireOption(options, '--input'), out = requireOption(options, '--out');
     const project = requireOption(options, '--project-root');
-    let registryPath = options['--registry'] ? path.resolve(options['--registry']) : path.join(project, 'config', 'team-registry.json');
-    if (!await exists(registryPath)) {
-      if (options['--registry']) throw new Error('Explicit registry does not exist; no fallback used');
-      if (await exists(path.join(project,'app','SmallLab.cs')) || await exists(path.join(project,'skills','small-lab','references','teams.md'))) throw new Error('Existing office configuration detected: inspect it and create config/team-registry.json before using a fallback');
-      registryPath = path.join(skillRoot, 'assets', 'fallback-team-registry.json');
-    }
-    const registry = await readJSON(registryPath), errors = validateRegistry(registry);
-    if (errors.length) throw new Error(errors.join('\n'));
+    const {registry,registryPath}=await resolveRegistry(project,options['--registry']);
     const raw = await readFile(input, 'utf8');
     if (!raw.trim()) throw new Error('Input is empty');
     const scaffold = { schema_version:'1.0', mode:'preview', original_user_prompt:raw, sources:[{source_id:'USER-001',kind:'original',text:raw}], project_goal:'', registry_snapshot:registry, requirements:[],tasks:[],open_questions:[],coordinator_notes:[`Registry source path: ${registryPath}`, 'Incomplete scaffold: semantic intent extraction by the coordinator is required before build.'] };

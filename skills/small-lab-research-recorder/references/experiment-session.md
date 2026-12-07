@@ -1,0 +1,3 @@
+# experiment session
+
+Session identity is project + experiment date + purpose + sample/equipment context, never sample alone. Store explicit experiment_id; missing fields preserve raw pending. Support multiple sessions per day/projects, retrospective records and alternating active sessions. started_at is record creation and experiment_date is measurement date, not interchangeable. A session finish only updates experiment status. Use registered project IDs; exploratory topics are not automatically registered. Store objectives, sample_information, equipment and working_directory only when supplied.

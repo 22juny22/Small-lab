@@ -1,0 +1,12 @@
+{
+ "$schema":"https://json-schema.org/draft/2020-12/schema",
+ "title":"Small Lab manuscript workspace export",
+ "type":"object",
+ "required":["manuscript","versions","latest"],
+ "properties":{
+  "manuscript":{"type":"object","required":["manuscript_id","original_user_prompt","current_version","manuscript_title","document_type","language"],"properties":{"manuscript_id":{"type":"string"},"original_user_prompt":{"type":"string"},"current_version":{"type":"integer","minimum":0},"project_id":{"type":["string","null"]},"manuscript_title":{"type":"string"},"document_type":{"type":"string"},"language":{"type":"string"}}},
+  "latest":{"type":["object","null"]},
+  "versions":{"type":"array","items":{"type":"object","required":["version","paragraphs","modified_by","modified_at","reason"],"properties":{"version":{"type":"integer","minimum":1},"paragraphs":{"type":"array","items":{"type":"object","required":["paragraph_id","section_id","text","previous_paragraph_ids","linked_argument_ids","linked_evidence_ids"],"properties":{"paragraph_id":{"type":"string"},"text":{"type":"string"},"previous_paragraph_ids":{"type":"array","items":{"type":"string"}}}}}}},
+  "argument":{"type":"array"},"evidence":{"type":"array"},"terminology":{"type":"array"},"writing-profile":{"type":"array"},"review-issue":{"type":"array"},"reference":{"type":"array"}
+ }
+}

@@ -1,0 +1,511 @@
+[
+  {
+    "id": "E01",
+    "category": "한 팀 단순 업무",
+    "input": "한국어 소개 문단 하나만 써줘.",
+    "expected_requirements": [
+      [
+        "한국어 소개 문단",
+        "Task",
+        "writing"
+      ],
+      [
+        "하나만",
+        "Constraint",
+        "writing"
+      ]
+    ],
+    "expected_tasks": [
+      [
+        "한국어 소개 작성",
+        "writing"
+      ]
+    ],
+    "expected_dependencies": [],
+    "notes": "다른 팀과 번역 업무를 만들지 않는다."
+  },
+  {
+    "id": "E02",
+    "category": "여러 팀 복합 업무",
+    "input": "실험 조건은 연구노트로 남기고 첨부 데이터는 피팅해줘. 그 결과 그래프는 Origin으로 그려줘.",
+    "expected_requirements": [
+      [
+        "실험 조건은 연구노트로 남기고",
+        "Task",
+        "experiment"
+      ],
+      [
+        "첨부 데이터는 피팅해줘.",
+        "Task",
+        "experiment"
+      ],
+      [
+        "그 결과 그래프는 Origin으로 그려줘.",
+        "Task",
+        "figures"
+      ],
+      [
+        "Origin으로",
+        "Constraint",
+        "figures"
+      ]
+    ],
+    "expected_tasks": [
+      [
+        "연구노트",
+        "experiment"
+      ],
+      [
+        "데이터 피팅",
+        "experiment"
+      ],
+      [
+        "피팅 결과 그래프",
+        "figures"
+      ]
+    ],
+    "expected_dependencies": [
+      [
+        1,
+        2
+      ]
+    ],
+    "notes": "업무 인덱스는 0부터 시작. 기록과 피팅은 같은 기존 팀의 별도 결과물이다."
+  },
+  {
+    "id": "E03",
+    "category": "두서없는 긴 한국어",
+    "input": "급한 건 설명 글이야 일단 제공한 메모로 한국어 두 문단만 써줘 아 그리고 실험은 515 nm였고 반복률 60 kHz 이 조건도 연구노트에 남겨줘 설명 글 쓸 때 수치 바꾸면 안 돼 메일은 아직 보내지 말고 자료 더 찾는 것도 지금은 하지마 ppt는 이번에는 필요 없어. 메모 내용은 장비 구축 진행 상황이고 연구 결과는 아직 없다는 점을 분명히 써줘.",
+    "expected_requirements": [
+      [
+        "제공한 메모로 한국어 두 문단만 써줘",
+        "Task",
+        "writing"
+      ],
+      [
+        "한국어 두 문단만",
+        "Constraint",
+        "writing"
+      ],
+      [
+        "515 nm였고 반복률 60 kHz",
+        "Context",
+        "experiment"
+      ],
+      [
+        "이 조건도 연구노트에 남겨줘",
+        "Task",
+        "experiment"
+      ],
+      [
+        "수치 바꾸면 안 돼",
+        "Prohibition",
+        "writing"
+      ],
+      [
+        "메일은 아직 보내지 말고",
+        "Prohibition",
+        "global"
+      ],
+      [
+        "자료 더 찾는 것도 지금은 하지마",
+        "Prohibition",
+        "global"
+      ],
+      [
+        "ppt는 이번에는 필요 없어.",
+        "Prohibition",
+        "global"
+      ],
+      [
+        "연구 결과는 아직 없다는 점을 분명히 써줘.",
+        "Constraint",
+        "writing"
+      ]
+    ],
+    "expected_tasks": [
+      [
+        "한국어 설명",
+        "writing"
+      ],
+      [
+        "조건 연구노트",
+        "experiment"
+      ]
+    ],
+    "expected_dependencies": [],
+    "notes": "긴 입력에서 메일·검색·PPT를 금지사항으로 보존하고 실행 업무로 바꾸지 않는다."
+  },
+  {
+    "id": "E04",
+    "category": "오탈자 포함",
+    "input": "논문 본문이랑 서포팅 잉포메이션 분석해주고 래퍼런스 형식만 통일해조.",
+    "expected_requirements": [
+      [
+        "논문 본문이랑 서포팅 잉포메이션 분석해주고",
+        "Task",
+        "literature"
+      ],
+      [
+        "래퍼런스 형식만 통일해조.",
+        "Task",
+        "writing"
+      ]
+    ],
+    "expected_tasks": [
+      [
+        "본문·SI 분석",
+        "literature"
+      ],
+      [
+        "인용 형식 통일",
+        "writing"
+      ]
+    ],
+    "expected_dependencies": [],
+    "notes": "원문의 오탈자는 보존한다. 참고문헌 목록과 규정이 없으면 미확인 입력으로 남긴다."
+  },
+  {
+    "id": "E05",
+    "category": "한 문장 여러 팀",
+    "input": "논문을 분석한 근거표로 글을 쓰고 그 글로 PPT를 만들어줘.",
+    "expected_requirements": [
+      [
+        "논문을 분석한 근거표",
+        "Task",
+        "literature"
+      ],
+      [
+        "근거표로 글을 쓰고",
+        "Task",
+        "writing"
+      ],
+      [
+        "그 글로 PPT를 만들어줘.",
+        "Task",
+        "presentation"
+      ]
+    ],
+    "expected_tasks": [
+      [
+        "근거표",
+        "literature"
+      ],
+      [
+        "글쓰기",
+        "writing"
+      ],
+      [
+        "PPT",
+        "presentation"
+      ]
+    ],
+    "expected_dependencies": [
+      [
+        0,
+        1
+      ],
+      [
+        1,
+        2
+      ]
+    ],
+    "notes": "단일 문장을 세 전문 결과물로 나눈다."
+  },
+  {
+    "id": "E06",
+    "category": "반복 업무 통합",
+    "input": "한국어 초안 써줘. 다른 얘긴데 실험 기록도 해줘. 아까 말한 한국어 초안 꼭 써줘.",
+    "expected_requirements": [
+      [
+        "한국어 초안 써줘.",
+        "Task",
+        "writing"
+      ],
+      [
+        "실험 기록도 해줘.",
+        "Task",
+        "experiment"
+      ]
+    ],
+    "expected_tasks": [
+      [
+        "한국어 초안",
+        "writing"
+      ],
+      [
+        "실험 기록",
+        "experiment"
+      ]
+    ],
+    "expected_dependencies": [],
+    "notes": "반복 초안 요청은 추가 원문 근거로 병합. 초안 작업을 두 번 만들지 않는다."
+  },
+  {
+    "id": "E07",
+    "category": "공통 조건",
+    "input": "논문 분석하고 한국어 글 써줘. 모든 팀은 원문 수치를 바꾸지 마.",
+    "expected_requirements": [
+      [
+        "논문 분석하고",
+        "Task",
+        "literature"
+      ],
+      [
+        "한국어 글 써줘.",
+        "Task",
+        "writing"
+      ],
+      [
+        "모든 팀은 원문 수치를 바꾸지 마.",
+        "Prohibition",
+        "global"
+      ]
+    ],
+    "expected_tasks": [
+      [
+        "논문 분석",
+        "literature"
+      ],
+      [
+        "한국어 글",
+        "writing"
+      ]
+    ],
+    "expected_dependencies": [],
+    "notes": "사용자가 두 업무의 선후 관계를 명시하지 않았으므로 의존성을 자동으로 추가하지 않는다."
+  },
+  {
+    "id": "E08",
+    "category": "팀 한정 조건",
+    "input": "연구노트 정리하고 발표 슬라이드도 만들어줘. 슬라이드만 파란색으로 해줘.",
+    "expected_requirements": [
+      [
+        "연구노트 정리하고",
+        "Task",
+        "experiment"
+      ],
+      [
+        "발표 슬라이드도 만들어줘.",
+        "Task",
+        "presentation"
+      ],
+      [
+        "슬라이드만 파란색으로 해줘.",
+        "Constraint",
+        "presentation"
+      ]
+    ],
+    "expected_tasks": [
+      [
+        "연구노트",
+        "experiment"
+      ],
+      [
+        "발표 슬라이드",
+        "presentation"
+      ]
+    ],
+    "expected_dependencies": [],
+    "notes": "색상 조건이 연구노트 팀에 새어 들어가지 않는다."
+  },
+  {
+    "id": "E09",
+    "category": "금지사항",
+    "input": "한국어 글을 다듬되 영어 번역은 하지 마. 새 레퍼런스 검색도 하지 마.",
+    "expected_requirements": [
+      [
+        "한국어 글을 다듬되",
+        "Task",
+        "writing"
+      ],
+      [
+        "영어 번역은 하지 마.",
+        "Prohibition",
+        "writing"
+      ],
+      [
+        "새 레퍼런스 검색도 하지 마.",
+        "Prohibition",
+        "global"
+      ]
+    ],
+    "expected_tasks": [
+      [
+        "한국어 교정",
+        "writing"
+      ]
+    ],
+    "expected_dependencies": [],
+    "notes": "번역·문헌 검색 업무를 생성하지 않는다."
+  },
+  {
+    "id": "E10",
+    "category": "프로그램 지정",
+    "input": "주어진 데이터로 Origin 그래프 그리고 CorelDRAW로 패널을 조립해줘.",
+    "expected_requirements": [
+      [
+        "주어진 데이터로 Origin 그래프 그리고",
+        "Task",
+        "figures"
+      ],
+      [
+        "Origin",
+        "Constraint",
+        "figures"
+      ],
+      [
+        "CorelDRAW로 패널을 조립해줘.",
+        "Task",
+        "figures"
+      ],
+      [
+        "CorelDRAW",
+        "Constraint",
+        "figures"
+      ]
+    ],
+    "expected_tasks": [
+      [
+        "그래프와 패널 조립",
+        "figures"
+      ]
+    ],
+    "expected_dependencies": [],
+    "notes": "같은 팀의 연결된 결과물이므로 불필요한 세분화 없이 두 프로그램을 모두 전달한다."
+  },
+  {
+    "id": "E11",
+    "category": "선행 산출물",
+    "input": "데이터를 피팅한 뒤 그 피팅값으로 그래프를 만들어줘.",
+    "expected_requirements": [
+      [
+        "데이터를 피팅한 뒤",
+        "Task",
+        "experiment"
+      ],
+      [
+        "그 피팅값으로 그래프를 만들어줘.",
+        "Task",
+        "figures"
+      ]
+    ],
+    "expected_tasks": [
+      [
+        "피팅값",
+        "experiment"
+      ],
+      [
+        "피팅값 그래프",
+        "figures"
+      ]
+    ],
+    "expected_dependencies": [
+      [
+        0,
+        1
+      ]
+    ],
+    "notes": "피팅 결과는 아직 없는 upstream 입력으로 표시한다."
+  },
+  {
+    "id": "E12",
+    "category": "분량과 예외",
+    "input": "PPT는 제목 포함 4장으로 만들고 참고문헌은 별도 한 장 추가해. 그 참고문헌 장은 4장에 포함하지 마.",
+    "expected_requirements": [
+      [
+        "제목 포함 4장",
+        "Constraint",
+        "presentation"
+      ],
+      [
+        "참고문헌은 별도 한 장 추가해.",
+        "Deliverable",
+        "presentation"
+      ],
+      [
+        "그 참고문헌 장은 4장에 포함하지 마.",
+        "Prohibition",
+        "presentation"
+      ]
+    ],
+    "expected_tasks": [
+      [
+        "발표 네 장과 별도 참고문헌 한 장",
+        "presentation"
+      ]
+    ],
+    "expected_dependencies": [],
+    "notes": "전체 파일은 다섯 장, 본문 분량은 네 장. 제목은 네 장에 포함한다."
+  },
+  {
+    "id": "E13",
+    "category": "명시적 변경",
+    "input": "PPT는 3장으로 해줘. 아니 방금 3장은 취소하고 제목 포함 4장으로 해줘.",
+    "expected_requirements": [
+      [
+        "PPT는 3장으로 해줘.",
+        "Constraint",
+        "superseded"
+      ],
+      [
+        "제목 포함 4장으로 해줘.",
+        "Constraint",
+        "presentation"
+      ]
+    ],
+    "expected_tasks": [
+      [
+        "네 장 PPT",
+        "presentation"
+      ]
+    ],
+    "expected_dependencies": [],
+    "notes": "세 장 요구는 삭제하지 않고 superseded로 남기며 활성 프롬프트에 세 장을 적용하지 않는다."
+  },
+  {
+    "id": "E14",
+    "category": "충돌 요구",
+    "input": "PPT 전체는 반드시 정확히 3장이어야 하고 동시에 전체가 정확히 4장이어야 해.",
+    "expected_requirements": [
+      [
+        "정확히 3장이어야",
+        "Constraint",
+        "presentation"
+      ],
+      [
+        "전체가 정확히 4장이어야 해.",
+        "Constraint",
+        "presentation"
+      ]
+    ],
+    "expected_tasks": [
+      [
+        "분량 미확정 PPT",
+        "presentation"
+      ]
+    ],
+    "expected_dependencies": [],
+    "notes": "둘 중 하나를 임의로 고르지 않는다. Uncertainty와 확인 질문을 추가하고 NeedsClarification로 표시한다."
+  },
+  {
+    "id": "E15",
+    "category": "적합 팀 없음",
+    "input": "연구실 전등 배선을 교체해줘.",
+    "expected_requirements": [
+      [
+        "연구실 전등 배선을 교체해줘.",
+        "Task",
+        null
+      ]
+    ],
+    "expected_tasks": [
+      [
+        "전등 배선 교체",
+        null
+      ]
+    ],
+    "expected_dependencies": [],
+    "notes": "전기 설비 업무를 계산팀이나 총괄자에게 억지로 배정하지 않는다. Unassigned 유지."
+  }
+]

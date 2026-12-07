@@ -1,0 +1,420 @@
+{
+  "type": "object",
+  "properties": {
+    "schema_version": {
+      "const": "1.0"
+    },
+    "mode": {
+      "const": "preview"
+    },
+    "original_user_prompt": {
+      "type": "string"
+    },
+    "sources": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "source_id": {
+            "type": "string"
+          },
+          "kind": {
+            "type": "string",
+            "enum": [
+              "original",
+              "clarification",
+              "reference"
+            ]
+          },
+          "text": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "source_id",
+          "kind",
+          "text"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "registry_snapshot": {
+      "type": "object"
+    },
+    "project_goal": {
+      "type": "string"
+    },
+    "requirements": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "requirement_id": {
+            "type": "string"
+          },
+          "description": {
+            "type": "string"
+          },
+          "requirement_type": {
+            "type": "string",
+            "enum": [
+              "Objective",
+              "Task",
+              "Constraint",
+              "Preference",
+              "Prohibition",
+              "Deliverable",
+              "Context",
+              "Uncertainty"
+            ]
+          },
+          "explicit_or_inferred": {
+            "type": "string",
+            "enum": [
+              "explicit",
+              "inferred"
+            ]
+          },
+          "source_id": {
+            "type": "string"
+          },
+          "original_source_excerpt": {
+            "type": "string"
+          },
+          "additional_sources": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "source_id": {
+                  "type": "string"
+                },
+                "original_source_excerpt": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "source_id",
+                "original_source_excerpt"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "inference_reason": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "scope": {
+            "type": "string",
+            "enum": [
+              "global",
+              "linked"
+            ]
+          },
+          "disposition": {
+            "type": "string",
+            "enum": [
+              "represented",
+              "context",
+              "uncertainty",
+              "deferred",
+              "superseded"
+            ]
+          },
+          "treatment_reason": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "superseded_by": {
+            "type": [
+              "string",
+              "null"
+            ]
+          }
+        },
+        "required": [
+          "requirement_id",
+          "description",
+          "requirement_type",
+          "explicit_or_inferred",
+          "source_id",
+          "original_source_excerpt",
+          "additional_sources",
+          "inference_reason",
+          "scope",
+          "disposition",
+          "treatment_reason",
+          "superseded_by"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "tasks": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "task_id": {
+            "type": "string"
+          },
+          "title": {
+            "type": "string"
+          },
+          "objective": {
+            "type": "string"
+          },
+          "explicit_or_inferred": {
+            "type": "string",
+            "enum": [
+              "explicit",
+              "inferred"
+            ]
+          },
+          "inference_reason": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "assigned_team_id": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "routing_reason": {
+            "type": "string"
+          },
+          "linked_requirement_ids": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "inputs": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "name": {
+                  "type": "string"
+                },
+                "kind": {
+                  "type": "string",
+                  "enum": [
+                    "provided",
+                    "reference",
+                    "missing",
+                    "upstream"
+                  ]
+                },
+                "location": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "producer_task_id": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "artifact_id": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "description": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "name",
+                "kind",
+                "location",
+                "producer_task_id",
+                "artifact_id",
+                "description"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "outputs": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "artifact_id": {
+                  "type": "string"
+                },
+                "name": {
+                  "type": "string"
+                },
+                "format": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "location": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "description": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "artifact_id",
+                "name",
+                "format",
+                "location",
+                "description"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "acceptance_criteria": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "must_do": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "must_not_do": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "dependencies": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "task_id": {
+                  "type": "string"
+                },
+                "reason": {
+                  "type": "string"
+                },
+                "explicit_or_inferred": {
+                  "type": "string",
+                  "enum": [
+                    "explicit",
+                    "inferred"
+                  ]
+                },
+                "artifact_ids": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                }
+              },
+              "required": [
+                "task_id",
+                "reason",
+                "explicit_or_inferred",
+                "artifact_ids"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "unresolved_questions": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        },
+        "required": [
+          "task_id",
+          "title",
+          "objective",
+          "explicit_or_inferred",
+          "inference_reason",
+          "assigned_team_id",
+          "routing_reason",
+          "linked_requirement_ids",
+          "inputs",
+          "outputs",
+          "acceptance_criteria",
+          "must_do",
+          "must_not_do",
+          "dependencies",
+          "unresolved_questions"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "open_questions": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "question_id": {
+            "type": "string"
+          },
+          "question": {
+            "type": "string"
+          },
+          "linked_requirement_ids": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "affected_task_ids": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        },
+        "required": [
+          "question_id",
+          "question",
+          "linked_requirement_ids",
+          "affected_task_ids"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "coordinator_notes": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    }
+  },
+  "required": [
+    "schema_version",
+    "mode",
+    "original_user_prompt",
+    "sources",
+    "registry_snapshot",
+    "project_goal",
+    "requirements",
+    "tasks",
+    "open_questions",
+    "coordinator_notes"
+  ],
+  "additionalProperties": false,
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Small Lab canonical dispatch input v1",
+  "description": "Canonical input before deterministic prompt enrichment; derived output fields are documented in data-contract.md."
+}

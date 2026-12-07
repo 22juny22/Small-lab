@@ -1,0 +1,2 @@
+export const effortLabels={none:'None',minimal:'Minimal',low:'Low',medium:'Medium',high:'High',xhigh:'Extra High',max:'Max',ultra:'Ultra'};
+export function modelReasoning(model){return (model.supported_reasoning_levels||model.supported_reasoning_efforts||[]).map(value=>typeof value==='string'?value:value.effort).filter(value=>Object.hasOwn(effortLabels,value)).map(id=>({id,label:effortLabels[id]}));}

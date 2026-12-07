@@ -1,0 +1,122 @@
+{
+  "version": "1.0",
+  "source_decks": [
+    {
+      "deck": "260528 Progress Meeting.pptx",
+      "sha256": "01c5ebb01dc0a6b9533cb612c85f256f983e402c8f305230ccc2afe2fb80deae",
+      "profile": "research_widescreen",
+      "slide_count": 10,
+      "dimensions_inches": [
+        26.664931102362203,
+        15.0
+      ]
+    },
+    {
+      "deck": "260604 Progress Meeting.pptx",
+      "sha256": "c7013dfa9488965f518f02af8cf28191ed7853cd2f3bc22de4a99a359935c433",
+      "profile": "research_widescreen",
+      "slide_count": 11,
+      "dimensions_inches": [
+        26.664931102362203,
+        15.0
+      ]
+    },
+    {
+      "deck": "260630 Progress Meeting.pptx",
+      "sha256": "3bd0629891f41d64a601bd544b00deb1c04a6c51496828246983d7fc0b8417d9",
+      "profile": "research_widescreen",
+      "slide_count": 12,
+      "dimensions_inches": [
+        26.664931102362203,
+        15.0
+      ]
+    },
+    {
+      "deck": "260716 Progress Meeting.pptx",
+      "sha256": "b258ddb211382ee07626545fbb65c4283870d37e5379412df4dca61a18485e60",
+      "profile": "research_standard",
+      "slide_count": 8,
+      "dimensions_inches": [
+        10.0,
+        7.5
+      ]
+    },
+    {
+      "deck": "260723 Progress Meeting.pptx",
+      "sha256": "4cfa0c118ed64c1387710906881a20758cef08531121cb081c7e273d784c9712",
+      "profile": "research_standard",
+      "slide_count": 8,
+      "dimensions_inches": [
+        10.0,
+        7.5
+      ]
+    },
+    {
+      "deck": "260806 Progress Meeting.pptx",
+      "sha256": "5145693f83f7f617bbcf4c010a9cb8913f6b66120c982e4c4b0699786888e0e0",
+      "profile": "research_standard",
+      "slide_count": 13,
+      "dimensions_inches": [
+        10.0,
+        7.5
+      ]
+    },
+    {
+      "deck": "260813 Progress Meeting.pptx",
+      "sha256": "4b57db50b76691a7ee89b6f12639a2d79ad58e8d8a1cbdcd947f011e071c16e7",
+      "profile": "research_standard",
+      "slide_count": 10,
+      "dimensions_inches": [
+        10.0,
+        7.5
+      ]
+    },
+    {
+      "deck": "261022 Eu2+-Doped Perovskite Quantum Dot.pptx",
+      "sha256": "7b5af9b464f73770a9000c940a3390954e316a6572a9c57620d140f0121736d5",
+      "profile": "research_standard",
+      "slide_count": 7,
+      "dimensions_inches": [
+        10.0,
+        7.5
+      ]
+    },
+    {
+      "deck": "261022 Progress Meeting.pptx",
+      "sha256": "113fa795dc820e32eb5d9756024a684dcdffe7254c2269e5342a3c35ae209c90",
+      "profile": "research_standard",
+      "slide_count": 9,
+      "dimensions_inches": [
+        10.0,
+        7.5
+      ]
+    },
+    {
+      "deck": "261102 Progress Meeting.pptx",
+      "sha256": "6a905994a3f870a9df214d566c5acd3ce1da57f0c124993a11e4493f768db15f",
+      "profile": "research_standard",
+      "slide_count": 6,
+      "dimensions_inches": [
+        10.0,
+        7.5
+      ]
+    },
+    {
+      "deck": "261126 Progress Meeting.pptx",
+      "sha256": "e4b34262d5e9bf7f4b99575fce21a2cbb78f31565cea3328493e63fd05afa4ff",
+      "profile": "research_standard",
+      "slide_count": 7,
+      "dimensions_inches": [
+        10.0,
+        7.5
+      ]
+    }
+  ],
+  "total_slides": 101,
+  "provenance": {
+    "header": "cross-deck invariant",
+    "font_scale": "profile-specific",
+    "layout": "relationship-specific",
+    "dates_names_results": "incidental; never copy"
+  }
+}

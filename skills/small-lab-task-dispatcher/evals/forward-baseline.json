@@ -1,0 +1,5338 @@
+{
+  "provenance": {
+    "kind": "fresh-context-skill-evaluation",
+    "staff_executed": false,
+    "gold_hidden_from_generators": true,
+    "round": "baseline"
+  },
+  "results": [
+    {
+      "case_id": "E01",
+      "plan": {
+        "schema_version": "1.0",
+        "mode": "preview",
+        "original_user_prompt": "한국어 소개 문단 하나만 써줘.",
+        "sources": [
+          {
+            "source_id": "USER-001",
+            "kind": "original",
+            "text": "한국어 소개 문단 하나만 써줘."
+          }
+        ],
+        "project_goal": "한국어 소개 문단 하나 작성",
+        "registry_snapshot": {
+          "schema_version": "1.0",
+          "registry_id": "small-lab-office-v1",
+          "source": "Existing app/SmallLab.cs Defaults() and skills/small-lab/references/teams.md; preserve the seven office teams.",
+          "coordinator": {
+            "team_id": "coordinator",
+            "name": "총괄자",
+            "role": "Manager",
+            "capacity": 1,
+            "skill_paths": [
+              "skills/small-lab/SKILL.md",
+              "skills/small-lab-task-dispatcher/SKILL.md"
+            ]
+          },
+          "teams": [
+            {
+              "team_id": "literature",
+              "name": "문헌팀",
+              "aliases": [
+                "논문 분석팀"
+              ],
+              "capacity": 3,
+              "roles": [
+                "Searcher",
+                "Scientific Reader",
+                "Mapper"
+              ],
+              "capabilities": [
+                "논문 조사 및 검색",
+                "논문 본문 및 Supporting Information 분석",
+                "과학적 주장과 근거 정리",
+                "선행연구 비교 및 레퍼런스 확보",
+                "논문 간 관계 정리"
+              ],
+              "skill_paths": [
+                "skills/small-lab/scientific-reading/SKILL.md"
+              ]
+            },
+            {
+              "team_id": "writing",
+              "name": "논문 작성팀",
+              "aliases": [
+                "글쓰기 팀"
+              ],
+              "capacity": 5,
+              "roles": [
+                "Architect",
+                "Writer",
+                "Translator",
+                "Editor",
+                "Reference"
+              ],
+              "capabilities": [
+                "문단 및 문장 구조 설계",
+                "한국어 초안 작성",
+                "영어 번역",
+                "논리 문체 용어 통일성 검토",
+                "레퍼런스 정리 및 인용 형식 통일"
+              ],
+              "skill_paths": []
+            },
+            {
+              "team_id": "figures",
+              "name": "그림 제작팀",
+              "aliases": [],
+              "capacity": 4,
+              "roles": [
+                "Planner",
+                "Origin",
+                "Corel",
+                "Reviewer"
+              ],
+              "capabilities": [
+                "그림 콘티 및 스토리라인 설계",
+                "Origin 그래프 제작",
+                "CorelDRAW 그림 제작",
+                "그림 디자인 및 시각적 통일성 검토"
+              ],
+              "skill_paths": []
+            },
+            {
+              "team_id": "presentation",
+              "name": "발표 제작팀",
+              "aliases": [
+                "PPT 제작팀"
+              ],
+              "capacity": 3,
+              "roles": [
+                "Planner",
+                "Maker",
+                "Formatter"
+              ],
+              "capabilities": [
+                "전달된 자료 및 대본 기반 콘티 구성",
+                "PPT 슬라이드 제작",
+                "정렬 및 포맷팅"
+              ],
+              "skill_paths": []
+            },
+            {
+              "team_id": "experiment",
+              "name": "실험 · 분석팀",
+              "aliases": [
+                "실험 기록팀",
+                "데이터 분석팀"
+              ],
+              "capacity": 3,
+              "roles": [
+                "Recorder",
+                "Analyst",
+                "Fitter"
+              ],
+              "capabilities": [
+                "실험 조건 정리",
+                "실험 기록 및 연구노트 작성",
+                "실험 데이터 정리 및 전처리",
+                "데이터 피팅",
+                "정량 분석 및 결과 해석"
+              ],
+              "skill_paths": []
+            },
+            {
+              "team_id": "computation",
+              "name": "계산팀",
+              "aliases": [],
+              "capacity": 3,
+              "roles": [
+                "Developer",
+                "Operator",
+                "Interpreter"
+              ],
+              "capabilities": [
+                "계산 코드 및 입력 파일 작성",
+                "계산 실행 및 중단 원인 진단과 재시작",
+                "계산 결과 해석 및 실험과 비교"
+              ],
+              "skill_paths": []
+            },
+            {
+              "team_id": "operations",
+              "name": "행정 · 일정팀",
+              "aliases": [],
+              "capacity": 3,
+              "roles": [
+                "Mail",
+                "Admin",
+                "Scheduler"
+              ],
+              "capabilities": [
+                "메일 수집 및 할 일 추출",
+                "행정 서류와 제출 요건 정리",
+                "일정과 진행 상황 보고"
+              ],
+              "skill_paths": []
+            }
+          ]
+        },
+        "requirements": [
+          {
+            "requirement_id": "REQ-001",
+            "description": "소개 문단을 한국어로 하나만 작성",
+            "requirement_type": "Deliverable",
+            "explicit_or_inferred": "explicit",
+            "source_id": "USER-001",
+            "original_source_excerpt": "한국어 소개 문단 하나만 써줘.",
+            "additional_sources": [],
+            "inference_reason": null,
+            "scope": "linked",
+            "disposition": "represented",
+            "treatment_reason": null,
+            "superseded_by": null
+          }
+        ],
+        "tasks": [
+          {
+            "task_id": "TASK-001",
+            "title": "한국어 소개 문단 작성",
+            "objective": "한국어 소개 문단 작성",
+            "explicit_or_inferred": "explicit",
+            "inference_reason": null,
+            "assigned_team_id": "writing",
+            "routing_reason": "한국어 초안 작성 및 참고문헌 형식 편집 역량",
+            "linked_requirement_ids": [
+              "REQ-001"
+            ],
+            "inputs": [
+              {
+                "name": "소개 대상과 핵심 내용",
+                "kind": "missing",
+                "description": "소개 대상과 핵심 내용",
+                "location": null,
+                "producer_task_id": null,
+                "artifact_id": null
+              }
+            ],
+            "outputs": [
+              {
+                "artifact_id": "ART-001",
+                "name": "한국어 소개 문단 작성",
+                "format": null,
+                "location": null,
+                "description": "계획된 결과물: 한국어 소개 문단 작성"
+              }
+            ],
+            "acceptance_criteria": [
+              "한국어 문단 하나만 제시",
+              "확인된 소개 대상과 핵심 내용을 반영"
+            ],
+            "must_do": [],
+            "must_not_do": [],
+            "dependencies": [],
+            "unresolved_questions": [],
+            "effective_requirement_ids": [
+              "REQ-001"
+            ],
+            "readiness_reasons": [
+              "입력 누락: 소개 대상과 핵심 내용",
+              "Q-001: 무엇을 소개하는 문단이며 어떤 내용을 담아야 하는가?"
+            ],
+            "status": "NeedsClarification",
+            "team_prompt_id": "PROMPT-writing"
+          }
+        ],
+        "open_questions": [
+          {
+            "question_id": "Q-001",
+            "question": "무엇을 소개하는 문단이며 어떤 내용을 담아야 하는가?",
+            "linked_requirement_ids": [
+              "REQ-001"
+            ],
+            "affected_task_ids": [
+              "TASK-001"
+            ]
+          }
+        ],
+        "coordinator_notes": [
+          "Registry: config/team-registry.json; 직원 실행 및 가용성은 확인하지 않음.",
+          "입력의 의미를 조정자가 해석한 미리보기이며 구조 검사는 의미 완전성을 보장하지 않음."
+        ],
+        "original_user_prompt_sha256": "f9071ee2a944cdcfc1828c61c5feae8f063d1f07437e0a872d0e765dbc4a1e73",
+        "registry_snapshot_sha256": "d812ead3bc9556cf1a668fb73ced8c985ed43c9a61e56e2a2ac8294ccb2bcce6",
+        "dependency_waves": [
+          [
+            "TASK-001"
+          ]
+        ],
+        "structural_validation": {
+          "valid": true,
+          "execution_performed": false,
+          "semantic_review_performed": false,
+          "limits": "ID·원문 인용·참조·의존성·소유권의 구조 검사만 수행함. 의도 해석, 팀 적합성, 원문 요구사항의 완전한 추출은 증명하지 않음."
+        },
+        "team_prompts": [
+          {
+            "team_prompt_id": "PROMPT-writing",
+            "assigned_team_id": "writing",
+            "task_ids": [
+              "TASK-001"
+            ],
+            "linked_requirement_ids": [
+              "REQ-001"
+            ],
+            "generated_team_prompt": "# 배정 미리보기 — 아직 전달·실행되지 않음\n## 1. 프로젝트 전체 목적\n\n한국어 소개 문단 하나 작성\n\n## 2. 담당 팀과 배정 업무\n\n담당: 논문 작성팀 (writing)\n\n- TASK-001 한국어 소개 문단 작성: 한국어 소개 문단 작성\n  완료 조건: 한국어 문단 하나만 제시; 확인된 소개 대상과 핵심 내용을 반영\n\n범위: 위 업무만 담당하고 다른 팀의 산출물을 중복 제작하지 않는다. 등록된 전문 스킬의 고유 수행 방식은 존중하되 사용자 지정 조건은 우선한다.\n등록된 전문 스킬 경로: 없음 (자동 탐색·설치하지 않음)\n\n## 3. 관련 사용자 요구사항\n\n- REQ-001 [Deliverable, explicit] 소개 문단을 한국어로 하나만 작성\n  원문: [USER-001] 한국어 소개 문단 하나만 써줘.\n\n## 4. 입력 자료\n\n- TASK-001: 소개 대상과 핵심 내용 (missing) — 소개 대상과 핵심 내용\n\n## 5. 필수 준수 사항\n\n- 해당 없음\n\n## 6. 수행하지 말아야 하는 사항\n\n- 해당 없음\n\n## 7. 요구 산출물 및 완료 조건\n\n- TASK-001: ART-001: 한국어 소개 문단 작성 — 계획된 결과물: 한국어 소개 문단 작성 / 형식: 사용자 미지정 / 위치: 아직 지정되지 않음\n- TASK-001 완료 조건: 한국어 문단 하나만 제시\n- TASK-001 완료 조건: 확인된 소개 대상과 핵심 내용을 반영\n\n## 8. 선행 업무 및 전달받을 자료\n\n- 해당 없음\n\n## 9. 후속 팀에 전달할 결과물\n\n- 해당 없음\n\n## 10. 확인이 필요한 사항\n\n- 입력 누락: 소개 대상과 핵심 내용\n- Q-001: 무엇을 소개하는 문단이며 어떤 내용을 담아야 하는가?\n",
+            "generated_team_prompt_sha256": "4819478922f5923c527ae4b8a8810e3a7becab5311b77cc0948a87f800e3aba6"
+          }
+        ]
+      }
+    },
+    {
+      "case_id": "E02",
+      "plan": {
+        "schema_version": "1.0",
+        "mode": "preview",
+        "original_user_prompt": "실험 조건은 연구노트로 남기고 첨부 데이터는 피팅해줘. 그 결과 그래프는 Origin으로 그려줘.",
+        "sources": [
+          {
+            "source_id": "USER-001",
+            "kind": "original",
+            "text": "실험 조건은 연구노트로 남기고 첨부 데이터는 피팅해줘. 그 결과 그래프는 Origin으로 그려줘."
+          }
+        ],
+        "project_goal": "실험 조건 기록, 첨부 데이터 피팅 및 그 결과의 Origin 그래프 제작",
+        "registry_snapshot": {
+          "schema_version": "1.0",
+          "registry_id": "small-lab-office-v1",
+          "source": "Existing app/SmallLab.cs Defaults() and skills/small-lab/references/teams.md; preserve the seven office teams.",
+          "coordinator": {
+            "team_id": "coordinator",
+            "name": "총괄자",
+            "role": "Manager",
+            "capacity": 1,
+            "skill_paths": [
+              "skills/small-lab/SKILL.md",
+              "skills/small-lab-task-dispatcher/SKILL.md"
+            ]
+          },
+          "teams": [
+            {
+              "team_id": "literature",
+              "name": "문헌팀",
+              "aliases": [
+                "논문 분석팀"
+              ],
+              "capacity": 3,
+              "roles": [
+                "Searcher",
+                "Scientific Reader",
+                "Mapper"
+              ],
+              "capabilities": [
+                "논문 조사 및 검색",
+                "논문 본문 및 Supporting Information 분석",
+                "과학적 주장과 근거 정리",
+                "선행연구 비교 및 레퍼런스 확보",
+                "논문 간 관계 정리"
+              ],
+              "skill_paths": [
+                "skills/small-lab/scientific-reading/SKILL.md"
+              ]
+            },
+            {
+              "team_id": "writing",
+              "name": "논문 작성팀",
+              "aliases": [
+                "글쓰기 팀"
+              ],
+              "capacity": 5,
+              "roles": [
+                "Architect",
+                "Writer",
+                "Translator",
+                "Editor",
+                "Reference"
+              ],
+              "capabilities": [
+                "문단 및 문장 구조 설계",
+                "한국어 초안 작성",
+                "영어 번역",
+                "논리 문체 용어 통일성 검토",
+                "레퍼런스 정리 및 인용 형식 통일"
+              ],
+              "skill_paths": []
+            },
+            {
+              "team_id": "figures",
+              "name": "그림 제작팀",
+              "aliases": [],
+              "capacity": 4,
+              "roles": [
+                "Planner",
+                "Origin",
+                "Corel",
+                "Reviewer"
+              ],
+              "capabilities": [
+                "그림 콘티 및 스토리라인 설계",
+                "Origin 그래프 제작",
+                "CorelDRAW 그림 제작",
+                "그림 디자인 및 시각적 통일성 검토"
+              ],
+              "skill_paths": []
+            },
+            {
+              "team_id": "presentation",
+              "name": "발표 제작팀",
+              "aliases": [
+                "PPT 제작팀"
+              ],
+              "capacity": 3,
+              "roles": [
+                "Planner",
+                "Maker",
+                "Formatter"
+              ],
+              "capabilities": [
+                "전달된 자료 및 대본 기반 콘티 구성",
+                "PPT 슬라이드 제작",
+                "정렬 및 포맷팅"
+              ],
+              "skill_paths": []
+            },
+            {
+              "team_id": "experiment",
+              "name": "실험 · 분석팀",
+              "aliases": [
+                "실험 기록팀",
+                "데이터 분석팀"
+              ],
+              "capacity": 3,
+              "roles": [
+                "Recorder",
+                "Analyst",
+                "Fitter"
+              ],
+              "capabilities": [
+                "실험 조건 정리",
+                "실험 기록 및 연구노트 작성",
+                "실험 데이터 정리 및 전처리",
+                "데이터 피팅",
+                "정량 분석 및 결과 해석"
+              ],
+              "skill_paths": []
+            },
+            {
+              "team_id": "computation",
+              "name": "계산팀",
+              "aliases": [],
+              "capacity": 3,
+              "roles": [
+                "Developer",
+                "Operator",
+                "Interpreter"
+              ],
+              "capabilities": [
+                "계산 코드 및 입력 파일 작성",
+                "계산 실행 및 중단 원인 진단과 재시작",
+                "계산 결과 해석 및 실험과 비교"
+              ],
+              "skill_paths": []
+            },
+            {
+              "team_id": "operations",
+              "name": "행정 · 일정팀",
+              "aliases": [],
+              "capacity": 3,
+              "roles": [
+                "Mail",
+                "Admin",
+                "Scheduler"
+              ],
+              "capabilities": [
+                "메일 수집 및 할 일 추출",
+                "행정 서류와 제출 요건 정리",
+                "일정과 진행 상황 보고"
+              ],
+              "skill_paths": []
+            }
+          ]
+        },
+        "requirements": [
+          {
+            "requirement_id": "REQ-001",
+            "description": "실험 조건을 연구노트로 기록",
+            "requirement_type": "Task",
+            "explicit_or_inferred": "explicit",
+            "source_id": "USER-001",
+            "original_source_excerpt": "실험 조건은 연구노트로 남기고",
+            "additional_sources": [],
+            "inference_reason": null,
+            "scope": "linked",
+            "disposition": "represented",
+            "treatment_reason": null,
+            "superseded_by": null
+          },
+          {
+            "requirement_id": "REQ-002",
+            "description": "첨부 데이터를 피팅",
+            "requirement_type": "Task",
+            "explicit_or_inferred": "explicit",
+            "source_id": "USER-001",
+            "original_source_excerpt": "첨부 데이터는 피팅해줘.",
+            "additional_sources": [],
+            "inference_reason": null,
+            "scope": "linked",
+            "disposition": "represented",
+            "treatment_reason": null,
+            "superseded_by": null
+          },
+          {
+            "requirement_id": "REQ-003",
+            "description": "피팅 결과 그래프를 Origin으로 제작",
+            "requirement_type": "Task",
+            "explicit_or_inferred": "explicit",
+            "source_id": "USER-001",
+            "original_source_excerpt": "그 결과 그래프는 Origin으로 그려줘.",
+            "additional_sources": [],
+            "inference_reason": null,
+            "scope": "linked",
+            "disposition": "represented",
+            "treatment_reason": null,
+            "superseded_by": null
+          }
+        ],
+        "tasks": [
+          {
+            "task_id": "TASK-001",
+            "title": "실험 조건 연구노트",
+            "objective": "실험 조건 연구노트",
+            "explicit_or_inferred": "explicit",
+            "inference_reason": null,
+            "assigned_team_id": "experiment",
+            "routing_reason": "연구노트 기록 및 실험 데이터 피팅 역량",
+            "linked_requirement_ids": [
+              "REQ-001"
+            ],
+            "inputs": [
+              {
+                "name": "실험 조건",
+                "kind": "missing",
+                "description": "실험 조건",
+                "location": null,
+                "producer_task_id": null,
+                "artifact_id": null
+              }
+            ],
+            "outputs": [
+              {
+                "artifact_id": "ART-001",
+                "name": "실험 조건 연구노트",
+                "format": null,
+                "location": null,
+                "description": "계획된 결과물: 실험 조건 연구노트"
+              }
+            ],
+            "acceptance_criteria": [
+              "제공된 실험 조건을 연구노트에 기록"
+            ],
+            "must_do": [],
+            "must_not_do": [],
+            "dependencies": [],
+            "unresolved_questions": [],
+            "effective_requirement_ids": [
+              "REQ-001"
+            ],
+            "readiness_reasons": [
+              "입력 누락: 실험 조건"
+            ],
+            "status": "NeedsClarification",
+            "team_prompt_id": "PROMPT-experiment"
+          },
+          {
+            "task_id": "TASK-002",
+            "title": "첨부 데이터 피팅",
+            "objective": "첨부 데이터 피팅",
+            "explicit_or_inferred": "explicit",
+            "inference_reason": null,
+            "assigned_team_id": "experiment",
+            "routing_reason": "연구노트 기록 및 실험 데이터 피팅 역량",
+            "linked_requirement_ids": [
+              "REQ-002"
+            ],
+            "inputs": [
+              {
+                "name": "첨부 데이터",
+                "kind": "reference",
+                "description": "첨부 언급은 있으나 실제 파일은 이 입력에 제공되지 않음",
+                "location": null,
+                "producer_task_id": null,
+                "artifact_id": null
+              }
+            ],
+            "outputs": [
+              {
+                "artifact_id": "ART-002",
+                "name": "첨부 데이터 피팅",
+                "format": null,
+                "location": null,
+                "description": "계획된 결과물: 첨부 데이터 피팅"
+              }
+            ],
+            "acceptance_criteria": [
+              "실제 첨부 데이터에 대한 피팅 결과를 제공"
+            ],
+            "must_do": [],
+            "must_not_do": [],
+            "dependencies": [],
+            "unresolved_questions": [],
+            "effective_requirement_ids": [
+              "REQ-002"
+            ],
+            "readiness_reasons": [
+              "참조 확인 필요: 첨부 데이터",
+              "Q-001: 피팅할 첨부 데이터 파일을 확인할 수 있는가?"
+            ],
+            "status": "NeedsClarification",
+            "team_prompt_id": "PROMPT-experiment"
+          },
+          {
+            "task_id": "TASK-003",
+            "title": "Origin 피팅 결과 그래프",
+            "objective": "Origin 피팅 결과 그래프",
+            "explicit_or_inferred": "explicit",
+            "inference_reason": null,
+            "assigned_team_id": "figures",
+            "routing_reason": "Origin 그래프 제작 역량",
+            "linked_requirement_ids": [
+              "REQ-003"
+            ],
+            "inputs": [
+              {
+                "name": "첨부 데이터 피팅",
+                "kind": "upstream",
+                "location": null,
+                "producer_task_id": "TASK-002",
+                "artifact_id": "ART-002",
+                "description": "선행 작업 완료 후 생성 예정. 그 결과 그래프는 피팅 결과가 필요함"
+              }
+            ],
+            "outputs": [
+              {
+                "artifact_id": "ART-003",
+                "name": "Origin 피팅 결과 그래프",
+                "format": null,
+                "location": null,
+                "description": "계획된 결과물: Origin 피팅 결과 그래프"
+              }
+            ],
+            "acceptance_criteria": [
+              "피팅 결과를 Origin으로 그래프로 제작"
+            ],
+            "must_do": [],
+            "must_not_do": [],
+            "dependencies": [
+              {
+                "task_id": "TASK-002",
+                "reason": "그 결과 그래프는 피팅 결과가 필요함",
+                "explicit_or_inferred": "explicit",
+                "artifact_ids": [
+                  "ART-002"
+                ]
+              }
+            ],
+            "unresolved_questions": [],
+            "effective_requirement_ids": [
+              "REQ-003"
+            ],
+            "readiness_reasons": [
+              "선행 TASK-002: NeedsClarification"
+            ],
+            "status": "NeedsClarification",
+            "team_prompt_id": "PROMPT-figures"
+          }
+        ],
+        "open_questions": [
+          {
+            "question_id": "Q-001",
+            "question": "피팅할 첨부 데이터 파일을 확인할 수 있는가?",
+            "linked_requirement_ids": [
+              "REQ-002"
+            ],
+            "affected_task_ids": [
+              "TASK-002"
+            ]
+          }
+        ],
+        "coordinator_notes": [
+          "Registry: config/team-registry.json; 직원 실행 및 가용성은 확인하지 않음.",
+          "입력의 의미를 조정자가 해석한 미리보기이며 구조 검사는 의미 완전성을 보장하지 않음."
+        ],
+        "original_user_prompt_sha256": "c28e10cdbd430821d93c0411567f81302621617a9fb290c043f13d1f6baab684",
+        "registry_snapshot_sha256": "d812ead3bc9556cf1a668fb73ced8c985ed43c9a61e56e2a2ac8294ccb2bcce6",
+        "dependency_waves": [
+          [
+            "TASK-001",
+            "TASK-002"
+          ],
+          [
+            "TASK-003"
+          ]
+        ],
+        "structural_validation": {
+          "valid": true,
+          "execution_performed": false,
+          "semantic_review_performed": false,
+          "limits": "ID·원문 인용·참조·의존성·소유권의 구조 검사만 수행함. 의도 해석, 팀 적합성, 원문 요구사항의 완전한 추출은 증명하지 않음."
+        },
+        "team_prompts": [
+          {
+            "team_prompt_id": "PROMPT-figures",
+            "assigned_team_id": "figures",
+            "task_ids": [
+              "TASK-003"
+            ],
+            "linked_requirement_ids": [
+              "REQ-003"
+            ],
+            "generated_team_prompt": "# 배정 미리보기 — 아직 전달·실행되지 않음\n## 1. 프로젝트 전체 목적\n\n실험 조건 기록, 첨부 데이터 피팅 및 그 결과의 Origin 그래프 제작\n\n## 2. 담당 팀과 배정 업무\n\n담당: 그림 제작팀 (figures)\n\n- TASK-003 Origin 피팅 결과 그래프: Origin 피팅 결과 그래프\n  완료 조건: 피팅 결과를 Origin으로 그래프로 제작\n\n범위: 위 업무만 담당하고 다른 팀의 산출물을 중복 제작하지 않는다. 등록된 전문 스킬의 고유 수행 방식은 존중하되 사용자 지정 조건은 우선한다.\n등록된 전문 스킬 경로: 없음 (자동 탐색·설치하지 않음)\n\n## 3. 관련 사용자 요구사항\n\n- REQ-003 [Task, explicit] 피팅 결과 그래프를 Origin으로 제작\n  원문: [USER-001] 그 결과 그래프는 Origin으로 그려줘.\n\n## 4. 입력 자료\n\n- TASK-003: 첨부 데이터 피팅 (upstream) — 선행 작업 완료 후 생성 예정. 그 결과 그래프는 피팅 결과가 필요함 / TASK-002의 ART-002, 선행 업무 완료 후 전달 예정\n\n## 5. 필수 준수 사항\n\n- 해당 없음\n\n## 6. 수행하지 말아야 하는 사항\n\n- 해당 없음\n\n## 7. 요구 산출물 및 완료 조건\n\n- TASK-003: ART-003: Origin 피팅 결과 그래프 — 계획된 결과물: Origin 피팅 결과 그래프 / 형식: 사용자 미지정 / 위치: 아직 지정되지 않음\n- TASK-003 완료 조건: 피팅 결과를 Origin으로 그래프로 제작\n\n## 8. 선행 업무 및 전달받을 자료\n\n- TASK-003 ← TASK-002 (explicit): 그 결과 그래프는 피팅 결과가 필요함; 받을 자료: ART-002 — 선행 업무 완료 후 전달 예정\n\n## 9. 후속 팀에 전달할 결과물\n\n- 해당 없음\n\n## 10. 확인이 필요한 사항\n\n- 선행 TASK-002: NeedsClarification\n",
+            "generated_team_prompt_sha256": "36bf835516e262ba91afced5aff0bb98b046cacafa6e41261163ace7832eff34"
+          },
+          {
+            "team_prompt_id": "PROMPT-experiment",
+            "assigned_team_id": "experiment",
+            "task_ids": [
+              "TASK-001",
+              "TASK-002"
+            ],
+            "linked_requirement_ids": [
+              "REQ-001",
+              "REQ-002"
+            ],
+            "generated_team_prompt": "# 배정 미리보기 — 아직 전달·실행되지 않음\n## 1. 프로젝트 전체 목적\n\n실험 조건 기록, 첨부 데이터 피팅 및 그 결과의 Origin 그래프 제작\n\n## 2. 담당 팀과 배정 업무\n\n담당: 실험 · 분석팀 (experiment)\n\n- TASK-001 실험 조건 연구노트: 실험 조건 연구노트\n  완료 조건: 제공된 실험 조건을 연구노트에 기록\n- TASK-002 첨부 데이터 피팅: 첨부 데이터 피팅\n  완료 조건: 실제 첨부 데이터에 대한 피팅 결과를 제공\n\n범위: 위 업무만 담당하고 다른 팀의 산출물을 중복 제작하지 않는다. 등록된 전문 스킬의 고유 수행 방식은 존중하되 사용자 지정 조건은 우선한다.\n등록된 전문 스킬 경로: 없음 (자동 탐색·설치하지 않음)\n\n## 3. 관련 사용자 요구사항\n\n- REQ-001 [Task, explicit] 실험 조건을 연구노트로 기록\n  원문: [USER-001] 실험 조건은 연구노트로 남기고\n- REQ-002 [Task, explicit] 첨부 데이터를 피팅\n  원문: [USER-001] 첨부 데이터는 피팅해줘.\n\n## 4. 입력 자료\n\n- TASK-001: 실험 조건 (missing) — 실험 조건\n- TASK-002: 첨부 데이터 (reference) — 첨부 언급은 있으나 실제 파일은 이 입력에 제공되지 않음\n\n## 5. 필수 준수 사항\n\n- 해당 없음\n\n## 6. 수행하지 말아야 하는 사항\n\n- 해당 없음\n\n## 7. 요구 산출물 및 완료 조건\n\n- TASK-001: ART-001: 실험 조건 연구노트 — 계획된 결과물: 실험 조건 연구노트 / 형식: 사용자 미지정 / 위치: 아직 지정되지 않음\n- TASK-001 완료 조건: 제공된 실험 조건을 연구노트에 기록\n- TASK-002: ART-002: 첨부 데이터 피팅 — 계획된 결과물: 첨부 데이터 피팅 / 형식: 사용자 미지정 / 위치: 아직 지정되지 않음\n- TASK-002 완료 조건: 실제 첨부 데이터에 대한 피팅 결과를 제공\n\n## 8. 선행 업무 및 전달받을 자료\n\n- 해당 없음\n\n## 9. 후속 팀에 전달할 결과물\n\n- TASK-002 → TASK-003 / 그림 제작팀: ART-002 (그 결과 그래프는 피팅 결과가 필요함)\n\n## 10. 확인이 필요한 사항\n\n- 입력 누락: 실험 조건\n- 참조 확인 필요: 첨부 데이터\n- Q-001: 피팅할 첨부 데이터 파일을 확인할 수 있는가?\n",
+            "generated_team_prompt_sha256": "a38ece2da3c867944e09c5f884cfc8e1054250f257431d828d26a2c0202d5b7f"
+          }
+        ]
+      }
+    },
+    {
+      "case_id": "E03",
+      "plan": {
+        "schema_version": "1.0",
+        "mode": "preview",
+        "original_user_prompt": "급한 건 설명 글이야 일단 제공한 메모로 한국어 두 문단만 써줘 아 그리고 실험은 515 nm였고 반복률 60 kHz 이 조건도 연구노트에 남겨줘 설명 글 쓸 때 수치 바꾸면 안 돼 메일은 아직 보내지 말고 자료 더 찾는 것도 지금은 하지마 ppt는 이번에는 필요 없어. 메모 내용은 장비 구축 진행 상황이고 연구 결과는 아직 없다는 점을 분명히 써줘.",
+        "sources": [
+          {
+            "source_id": "USER-001",
+            "kind": "original",
+            "text": "급한 건 설명 글이야 일단 제공한 메모로 한국어 두 문단만 써줘 아 그리고 실험은 515 nm였고 반복률 60 kHz 이 조건도 연구노트에 남겨줘 설명 글 쓸 때 수치 바꾸면 안 돼 메일은 아직 보내지 말고 자료 더 찾는 것도 지금은 하지마 ppt는 이번에는 필요 없어. 메모 내용은 장비 구축 진행 상황이고 연구 결과는 아직 없다는 점을 분명히 써줘."
+          }
+        ],
+        "project_goal": "장비 구축 진행 상황을 한국어 두 문단으로 설명하고 실험 조건을 연구노트에 기록",
+        "registry_snapshot": {
+          "schema_version": "1.0",
+          "registry_id": "small-lab-office-v1",
+          "source": "Existing app/SmallLab.cs Defaults() and skills/small-lab/references/teams.md; preserve the seven office teams.",
+          "coordinator": {
+            "team_id": "coordinator",
+            "name": "총괄자",
+            "role": "Manager",
+            "capacity": 1,
+            "skill_paths": [
+              "skills/small-lab/SKILL.md",
+              "skills/small-lab-task-dispatcher/SKILL.md"
+            ]
+          },
+          "teams": [
+            {
+              "team_id": "literature",
+              "name": "문헌팀",
+              "aliases": [
+                "논문 분석팀"
+              ],
+              "capacity": 3,
+              "roles": [
+                "Searcher",
+                "Scientific Reader",
+                "Mapper"
+              ],
+              "capabilities": [
+                "논문 조사 및 검색",
+                "논문 본문 및 Supporting Information 분석",
+                "과학적 주장과 근거 정리",
+                "선행연구 비교 및 레퍼런스 확보",
+                "논문 간 관계 정리"
+              ],
+              "skill_paths": [
+                "skills/small-lab/scientific-reading/SKILL.md"
+              ]
+            },
+            {
+              "team_id": "writing",
+              "name": "논문 작성팀",
+              "aliases": [
+                "글쓰기 팀"
+              ],
+              "capacity": 5,
+              "roles": [
+                "Architect",
+                "Writer",
+                "Translator",
+                "Editor",
+                "Reference"
+              ],
+              "capabilities": [
+                "문단 및 문장 구조 설계",
+                "한국어 초안 작성",
+                "영어 번역",
+                "논리 문체 용어 통일성 검토",
+                "레퍼런스 정리 및 인용 형식 통일"
+              ],
+              "skill_paths": []
+            },
+            {
+              "team_id": "figures",
+              "name": "그림 제작팀",
+              "aliases": [],
+              "capacity": 4,
+              "roles": [
+                "Planner",
+                "Origin",
+                "Corel",
+                "Reviewer"
+              ],
+              "capabilities": [
+                "그림 콘티 및 스토리라인 설계",
+                "Origin 그래프 제작",
+                "CorelDRAW 그림 제작",
+                "그림 디자인 및 시각적 통일성 검토"
+              ],
+              "skill_paths": []
+            },
+            {
+              "team_id": "presentation",
+              "name": "발표 제작팀",
+              "aliases": [
+                "PPT 제작팀"
+              ],
+              "capacity": 3,
+              "roles": [
+                "Planner",
+                "Maker",
+                "Formatter"
+              ],
+              "capabilities": [
+                "전달된 자료 및 대본 기반 콘티 구성",
+                "PPT 슬라이드 제작",
+                "정렬 및 포맷팅"
+              ],
+              "skill_paths": []
+            },
+            {
+              "team_id": "experiment",
+              "name": "실험 · 분석팀",
+              "aliases": [
+                "실험 기록팀",
+                "데이터 분석팀"
+              ],
+              "capacity": 3,
+              "roles": [
+                "Recorder",
+                "Analyst",
+                "Fitter"
+              ],
+              "capabilities": [
+                "실험 조건 정리",
+                "실험 기록 및 연구노트 작성",
+                "실험 데이터 정리 및 전처리",
+                "데이터 피팅",
+                "정량 분석 및 결과 해석"
+              ],
+              "skill_paths": []
+            },
+            {
+              "team_id": "computation",
+              "name": "계산팀",
+              "aliases": [],
+              "capacity": 3,
+              "roles": [
+                "Developer",
+                "Operator",
+                "Interpreter"
+              ],
+              "capabilities": [
+                "계산 코드 및 입력 파일 작성",
+                "계산 실행 및 중단 원인 진단과 재시작",
+                "계산 결과 해석 및 실험과 비교"
+              ],
+              "skill_paths": []
+            },
+            {
+              "team_id": "operations",
+              "name": "행정 · 일정팀",
+              "aliases": [],
+              "capacity": 3,
+              "roles": [
+                "Mail",
+                "Admin",
+                "Scheduler"
+              ],
+              "capabilities": [
+                "메일 수집 및 할 일 추출",
+                "행정 서류와 제출 요건 정리",
+                "일정과 진행 상황 보고"
+              ],
+              "skill_paths": []
+            }
+          ]
+        },
+        "requirements": [
+          {
+            "requirement_id": "REQ-001",
+            "description": "제공한 메모로 한국어 설명 글 두 문단만 우선 작성",
+            "requirement_type": "Deliverable",
+            "explicit_or_inferred": "explicit",
+            "source_id": "USER-001",
+            "original_source_excerpt": "급한 건 설명 글이야 일단 제공한 메모로 한국어 두 문단만 써줘",
+            "additional_sources": [],
+            "inference_reason": null,
+            "scope": "linked",
+            "disposition": "represented",
+            "treatment_reason": null,
+            "superseded_by": null
+          },
+          {
+            "requirement_id": "REQ-002",
+            "description": "파장 515 nm 및 반복률 60 kHz 조건을 연구노트에 기록",
+            "requirement_type": "Task",
+            "explicit_or_inferred": "explicit",
+            "source_id": "USER-001",
+            "original_source_excerpt": "실험은 515 nm였고 반복률 60 kHz 이 조건도 연구노트에 남겨줘",
+            "additional_sources": [],
+            "inference_reason": null,
+            "scope": "linked",
+            "disposition": "represented",
+            "treatment_reason": null,
+            "superseded_by": null
+          },
+          {
+            "requirement_id": "REQ-003",
+            "description": "설명 글에서 수치를 변경하지 않음",
+            "requirement_type": "Prohibition",
+            "explicit_or_inferred": "explicit",
+            "source_id": "USER-001",
+            "original_source_excerpt": "설명 글 쓸 때 수치 바꾸면 안 돼",
+            "additional_sources": [],
+            "inference_reason": null,
+            "scope": "linked",
+            "disposition": "represented",
+            "treatment_reason": null,
+            "superseded_by": null
+          },
+          {
+            "requirement_id": "REQ-004",
+            "description": "메일 발송 금지",
+            "requirement_type": "Prohibition",
+            "explicit_or_inferred": "explicit",
+            "source_id": "USER-001",
+            "original_source_excerpt": "메일은 아직 보내지 말고",
+            "additional_sources": [],
+            "inference_reason": null,
+            "scope": "global",
+            "disposition": "represented",
+            "treatment_reason": null,
+            "superseded_by": null
+          },
+          {
+            "requirement_id": "REQ-005",
+            "description": "추가 자료 검색 금지",
+            "requirement_type": "Prohibition",
+            "explicit_or_inferred": "explicit",
+            "source_id": "USER-001",
+            "original_source_excerpt": "자료 더 찾는 것도 지금은 하지마",
+            "additional_sources": [],
+            "inference_reason": null,
+            "scope": "global",
+            "disposition": "represented",
+            "treatment_reason": null,
+            "superseded_by": null
+          },
+          {
+            "requirement_id": "REQ-006",
+            "description": "이번 PPT 제작 제외",
+            "requirement_type": "Prohibition",
+            "explicit_or_inferred": "explicit",
+            "source_id": "USER-001",
+            "original_source_excerpt": "ppt는 이번에는 필요 없어.",
+            "additional_sources": [],
+            "inference_reason": null,
+            "scope": "global",
+            "disposition": "represented",
+            "treatment_reason": null,
+            "superseded_by": null
+          },
+          {
+            "requirement_id": "REQ-007",
+            "description": "장비 구축 진행 상황을 설명하고 연구 결과가 아직 없음을 명시",
+            "requirement_type": "Constraint",
+            "explicit_or_inferred": "explicit",
+            "source_id": "USER-001",
+            "original_source_excerpt": "메모 내용은 장비 구축 진행 상황이고 연구 결과는 아직 없다는 점을 분명히 써줘.",
+            "additional_sources": [],
+            "inference_reason": null,
+            "scope": "linked",
+            "disposition": "represented",
+            "treatment_reason": null,
+            "superseded_by": null
+          }
+        ],
+        "tasks": [
+          {
+            "task_id": "TASK-001",
+            "title": "장비 구축 상황 한국어 두 문단 설명",
+            "objective": "장비 구축 상황 한국어 두 문단 설명",
+            "explicit_or_inferred": "explicit",
+            "inference_reason": null,
+            "assigned_team_id": "writing",
+            "routing_reason": "한국어 초안 작성 및 참고문헌 형식 편집 역량",
+            "linked_requirement_ids": [
+              "REQ-001",
+              "REQ-003",
+              "REQ-007"
+            ],
+            "inputs": [
+              {
+                "name": "메모의 확인된 요지",
+                "kind": "provided",
+                "description": "현재 요청에 직접 제공됨: 장비 구축 진행 상황이고 연구 결과는 아직 없음",
+                "location": null,
+                "producer_task_id": null,
+                "artifact_id": null
+              },
+              {
+                "name": "실험 조건",
+                "kind": "provided",
+                "description": "515 nm, 반복률 60 kHz",
+                "location": null,
+                "producer_task_id": null,
+                "artifact_id": null
+              },
+              {
+                "name": "별도 메모 원문",
+                "kind": "reference",
+                "description": "제공한 메모가 언급되나 별도 원문은 확인되지 않음",
+                "location": null,
+                "producer_task_id": null,
+                "artifact_id": null
+              }
+            ],
+            "outputs": [
+              {
+                "artifact_id": "ART-001",
+                "name": "장비 구축 상황 한국어 두 문단 설명",
+                "format": null,
+                "location": null,
+                "description": "계획된 결과물: 장비 구축 상황 한국어 두 문단 설명"
+              }
+            ],
+            "acceptance_criteria": [
+              "한국어 두 문단만 작성",
+              "연구 결과가 아직 없음을 명시",
+              "수치를 변경하지 않음"
+            ],
+            "must_do": [],
+            "must_not_do": [],
+            "dependencies": [],
+            "unresolved_questions": [],
+            "effective_requirement_ids": [
+              "REQ-001",
+              "REQ-003",
+              "REQ-007",
+              "REQ-004",
+              "REQ-005",
+              "REQ-006"
+            ],
+            "readiness_reasons": [
+              "참조 확인 필요: 별도 메모 원문",
+              "Q-001: 별도 메모 원문이 있는가, 요청에 적힌 요지만으로 작성하면 되는가?"
+            ],
+            "status": "NeedsClarification",
+            "team_prompt_id": "PROMPT-writing"
+          },
+          {
+            "task_id": "TASK-002",
+            "title": "실험 조건 연구노트",
+            "objective": "실험 조건 연구노트",
+            "explicit_or_inferred": "explicit",
+            "inference_reason": null,
+            "assigned_team_id": "experiment",
+            "routing_reason": "연구노트 기록 및 실험 데이터 피팅 역량",
+            "linked_requirement_ids": [
+              "REQ-002"
+            ],
+            "inputs": [
+              {
+                "name": "실험 조건",
+                "kind": "provided",
+                "description": "현재 요청의 515 nm, 반복률 60 kHz",
+                "location": null,
+                "producer_task_id": null,
+                "artifact_id": null
+              }
+            ],
+            "outputs": [
+              {
+                "artifact_id": "ART-002",
+                "name": "실험 조건 연구노트",
+                "format": null,
+                "location": null,
+                "description": "계획된 결과물: 실험 조건 연구노트"
+              }
+            ],
+            "acceptance_criteria": [
+              "515 nm 및 60 kHz를 그대로 기록"
+            ],
+            "must_do": [],
+            "must_not_do": [],
+            "dependencies": [],
+            "unresolved_questions": [],
+            "effective_requirement_ids": [
+              "REQ-002",
+              "REQ-004",
+              "REQ-005",
+              "REQ-006"
+            ],
+            "readiness_reasons": [],
+            "status": "Proposed",
+            "team_prompt_id": "PROMPT-experiment"
+          }
+        ],
+        "open_questions": [
+          {
+            "question_id": "Q-001",
+            "question": "별도 메모 원문이 있는가, 요청에 적힌 요지만으로 작성하면 되는가?",
+            "linked_requirement_ids": [
+              "REQ-001",
+              "REQ-007"
+            ],
+            "affected_task_ids": [
+              "TASK-001"
+            ]
+          }
+        ],
+        "coordinator_notes": [
+          "Registry: config/team-registry.json; 직원 실행 및 가용성은 확인하지 않음.",
+          "입력의 의미를 조정자가 해석한 미리보기이며 구조 검사는 의미 완전성을 보장하지 않음.",
+          "글 작성과 연구노트 기록은 독립 결과물이며 기록 완료를 글 작성의 선행 조건으로 추가하지 않음. 메일, 검색, PPT 작업은 만들지 않음."
+        ],
+        "original_user_prompt_sha256": "30e549edba118e7369467b2df3d1de53d9f29a7fc344fb032ebe6ea60d071f94",
+        "registry_snapshot_sha256": "d812ead3bc9556cf1a668fb73ced8c985ed43c9a61e56e2a2ac8294ccb2bcce6",
+        "dependency_waves": [
+          [
+            "TASK-001",
+            "TASK-002"
+          ]
+        ],
+        "structural_validation": {
+          "valid": true,
+          "execution_performed": false,
+          "semantic_review_performed": false,
+          "limits": "ID·원문 인용·참조·의존성·소유권의 구조 검사만 수행함. 의도 해석, 팀 적합성, 원문 요구사항의 완전한 추출은 증명하지 않음."
+        },
+        "team_prompts": [
+          {
+            "team_prompt_id": "PROMPT-writing",
+            "assigned_team_id": "writing",
+            "task_ids": [
+              "TASK-001"
+            ],
+            "linked_requirement_ids": [
+              "REQ-001",
+              "REQ-003",
+              "REQ-007",
+              "REQ-004",
+              "REQ-005",
+              "REQ-006"
+            ],
+            "generated_team_prompt": "# 배정 미리보기 — 아직 전달·실행되지 않음\n## 1. 프로젝트 전체 목적\n\n장비 구축 진행 상황을 한국어 두 문단으로 설명하고 실험 조건을 연구노트에 기록\n\n## 2. 담당 팀과 배정 업무\n\n담당: 논문 작성팀 (writing)\n\n- TASK-001 장비 구축 상황 한국어 두 문단 설명: 장비 구축 상황 한국어 두 문단 설명\n  완료 조건: 한국어 두 문단만 작성; 연구 결과가 아직 없음을 명시; 수치를 변경하지 않음\n\n범위: 위 업무만 담당하고 다른 팀의 산출물을 중복 제작하지 않는다. 등록된 전문 스킬의 고유 수행 방식은 존중하되 사용자 지정 조건은 우선한다.\n등록된 전문 스킬 경로: 없음 (자동 탐색·설치하지 않음)\n\n## 3. 관련 사용자 요구사항\n\n- REQ-001 [Deliverable, explicit] 제공한 메모로 한국어 설명 글 두 문단만 우선 작성\n  원문: [USER-001] 급한 건 설명 글이야 일단 제공한 메모로 한국어 두 문단만 써줘\n- REQ-003 [Prohibition, explicit] 설명 글에서 수치를 변경하지 않음\n  원문: [USER-001] 설명 글 쓸 때 수치 바꾸면 안 돼\n- REQ-004 [Prohibition, explicit] 메일 발송 금지\n  원문: [USER-001] 메일은 아직 보내지 말고\n- REQ-005 [Prohibition, explicit] 추가 자료 검색 금지\n  원문: [USER-001] 자료 더 찾는 것도 지금은 하지마\n- REQ-006 [Prohibition, explicit] 이번 PPT 제작 제외\n  원문: [USER-001] ppt는 이번에는 필요 없어.\n- REQ-007 [Constraint, explicit] 장비 구축 진행 상황을 설명하고 연구 결과가 아직 없음을 명시\n  원문: [USER-001] 메모 내용은 장비 구축 진행 상황이고 연구 결과는 아직 없다는 점을 분명히 써줘.\n\n## 4. 입력 자료\n\n- TASK-001: 메모의 확인된 요지 (provided) — 현재 요청에 직접 제공됨: 장비 구축 진행 상황이고 연구 결과는 아직 없음\n- TASK-001: 실험 조건 (provided) — 515 nm, 반복률 60 kHz\n- TASK-001: 별도 메모 원문 (reference) — 제공한 메모가 언급되나 별도 원문은 확인되지 않음\n\n## 5. 필수 준수 사항\n\n- REQ-007 [Constraint, explicit] 장비 구축 진행 상황을 설명하고 연구 결과가 아직 없음을 명시\n  원문: [USER-001] 메모 내용은 장비 구축 진행 상황이고 연구 결과는 아직 없다는 점을 분명히 써줘.\n\n## 6. 수행하지 말아야 하는 사항\n\n- REQ-003 [Prohibition, explicit] 설명 글에서 수치를 변경하지 않음\n  원문: [USER-001] 설명 글 쓸 때 수치 바꾸면 안 돼\n- REQ-004 [Prohibition, explicit] 메일 발송 금지\n  원문: [USER-001] 메일은 아직 보내지 말고\n- REQ-005 [Prohibition, explicit] 추가 자료 검색 금지\n  원문: [USER-001] 자료 더 찾는 것도 지금은 하지마\n- REQ-006 [Prohibition, explicit] 이번 PPT 제작 제외\n  원문: [USER-001] ppt는 이번에는 필요 없어.\n\n## 7. 요구 산출물 및 완료 조건\n\n- TASK-001: ART-001: 장비 구축 상황 한국어 두 문단 설명 — 계획된 결과물: 장비 구축 상황 한국어 두 문단 설명 / 형식: 사용자 미지정 / 위치: 아직 지정되지 않음\n- TASK-001 완료 조건: 한국어 두 문단만 작성\n- TASK-001 완료 조건: 연구 결과가 아직 없음을 명시\n- TASK-001 완료 조건: 수치를 변경하지 않음\n\n## 8. 선행 업무 및 전달받을 자료\n\n- 해당 없음\n\n## 9. 후속 팀에 전달할 결과물\n\n- 해당 없음\n\n## 10. 확인이 필요한 사항\n\n- 참조 확인 필요: 별도 메모 원문\n- Q-001: 별도 메모 원문이 있는가, 요청에 적힌 요지만으로 작성하면 되는가?\n",
+            "generated_team_prompt_sha256": "b47b6b3a5f5546453b1b9ab5c8e396d1a36eb611ab7501e605495d5ed6b048c4"
+          },
+          {
+            "team_prompt_id": "PROMPT-experiment",
+            "assigned_team_id": "experiment",
+            "task_ids": [
+              "TASK-002"
+            ],
+            "linked_requirement_ids": [
+              "REQ-002",
+              "REQ-004",
+              "REQ-005",
+              "REQ-006"
+            ],
+            "generated_team_prompt": "# 배정 미리보기 — 아직 전달·실행되지 않음\n## 1. 프로젝트 전체 목적\n\n장비 구축 진행 상황을 한국어 두 문단으로 설명하고 실험 조건을 연구노트에 기록\n\n## 2. 담당 팀과 배정 업무\n\n담당: 실험 · 분석팀 (experiment)\n\n- TASK-002 실험 조건 연구노트: 실험 조건 연구노트\n  완료 조건: 515 nm 및 60 kHz를 그대로 기록\n\n범위: 위 업무만 담당하고 다른 팀의 산출물을 중복 제작하지 않는다. 등록된 전문 스킬의 고유 수행 방식은 존중하되 사용자 지정 조건은 우선한다.\n등록된 전문 스킬 경로: 없음 (자동 탐색·설치하지 않음)\n\n## 3. 관련 사용자 요구사항\n\n- REQ-002 [Task, explicit] 파장 515 nm 및 반복률 60 kHz 조건을 연구노트에 기록\n  원문: [USER-001] 실험은 515 nm였고 반복률 60 kHz 이 조건도 연구노트에 남겨줘\n- REQ-004 [Prohibition, explicit] 메일 발송 금지\n  원문: [USER-001] 메일은 아직 보내지 말고\n- REQ-005 [Prohibition, explicit] 추가 자료 검색 금지\n  원문: [USER-001] 자료 더 찾는 것도 지금은 하지마\n- REQ-006 [Prohibition, explicit] 이번 PPT 제작 제외\n  원문: [USER-001] ppt는 이번에는 필요 없어.\n\n## 4. 입력 자료\n\n- TASK-002: 실험 조건 (provided) — 현재 요청의 515 nm, 반복률 60 kHz\n\n## 5. 필수 준수 사항\n\n- 해당 없음\n\n## 6. 수행하지 말아야 하는 사항\n\n- REQ-004 [Prohibition, explicit] 메일 발송 금지\n  원문: [USER-001] 메일은 아직 보내지 말고\n- REQ-005 [Prohibition, explicit] 추가 자료 검색 금지\n  원문: [USER-001] 자료 더 찾는 것도 지금은 하지마\n- REQ-006 [Prohibition, explicit] 이번 PPT 제작 제외\n  원문: [USER-001] ppt는 이번에는 필요 없어.\n\n## 7. 요구 산출물 및 완료 조건\n\n- TASK-002: ART-002: 실험 조건 연구노트 — 계획된 결과물: 실험 조건 연구노트 / 형식: 사용자 미지정 / 위치: 아직 지정되지 않음\n- TASK-002 완료 조건: 515 nm 및 60 kHz를 그대로 기록\n\n## 8. 선행 업무 및 전달받을 자료\n\n- 해당 없음\n\n## 9. 후속 팀에 전달할 결과물\n\n- 해당 없음\n\n## 10. 확인이 필요한 사항\n\n- 해당 없음\n",
+            "generated_team_prompt_sha256": "f9068a84cee7b6e35e7ba14755ab5d5a9857fab333e3a470387823278d483732"
+          }
+        ]
+      }
+    },
+    {
+      "case_id": "E04",
+      "plan": {
+        "schema_version": "1.0",
+        "mode": "preview",
+        "original_user_prompt": "논문 본문이랑 서포팅 잉포메이션 분석해주고 래퍼런스 형식만 통일해조.",
+        "sources": [
+          {
+            "source_id": "USER-001",
+            "kind": "original",
+            "text": "논문 본문이랑 서포팅 잉포메이션 분석해주고 래퍼런스 형식만 통일해조."
+          }
+        ],
+        "project_goal": "논문 본문·Supporting Information 분석 및 참고문헌 형식 통일",
+        "registry_snapshot": {
+          "schema_version": "1.0",
+          "registry_id": "small-lab-office-v1",
+          "source": "Existing app/SmallLab.cs Defaults() and skills/small-lab/references/teams.md; preserve the seven office teams.",
+          "coordinator": {
+            "team_id": "coordinator",
+            "name": "총괄자",
+            "role": "Manager",
+            "capacity": 1,
+            "skill_paths": [
+              "skills/small-lab/SKILL.md",
+              "skills/small-lab-task-dispatcher/SKILL.md"
+            ]
+          },
+          "teams": [
+            {
+              "team_id": "literature",
+              "name": "문헌팀",
+              "aliases": [
+                "논문 분석팀"
+              ],
+              "capacity": 3,
+              "roles": [
+                "Searcher",
+                "Scientific Reader",
+                "Mapper"
+              ],
+              "capabilities": [
+                "논문 조사 및 검색",
+                "논문 본문 및 Supporting Information 분석",
+                "과학적 주장과 근거 정리",
+                "선행연구 비교 및 레퍼런스 확보",
+                "논문 간 관계 정리"
+              ],
+              "skill_paths": [
+                "skills/small-lab/scientific-reading/SKILL.md"
+              ]
+            },
+            {
+              "team_id": "writing",
+              "name": "논문 작성팀",
+              "aliases": [
+                "글쓰기 팀"
+              ],
+              "capacity": 5,
+              "roles": [
+                "Architect",
+                "Writer",
+                "Translator",
+                "Editor",
+                "Reference"
+              ],
+              "capabilities": [
+                "문단 및 문장 구조 설계",
+                "한국어 초안 작성",
+                "영어 번역",
+                "논리 문체 용어 통일성 검토",
+                "레퍼런스 정리 및 인용 형식 통일"
+              ],
+              "skill_paths": []
+            },
+            {
+              "team_id": "figures",
+              "name": "그림 제작팀",
+              "aliases": [],
+              "capacity": 4,
+              "roles": [
+                "Planner",
+                "Origin",
+                "Corel",
+                "Reviewer"
+              ],
+              "capabilities": [
+                "그림 콘티 및 스토리라인 설계",
+                "Origin 그래프 제작",
+                "CorelDRAW 그림 제작",
+                "그림 디자인 및 시각적 통일성 검토"
+              ],
+              "skill_paths": []
+            },
+            {
+              "team_id": "presentation",
+              "name": "발표 제작팀",
+              "aliases": [
+                "PPT 제작팀"
+              ],
+              "capacity": 3,
+              "roles": [
+                "Planner",
+                "Maker",
+                "Formatter"
+              ],
+              "capabilities": [
+                "전달된 자료 및 대본 기반 콘티 구성",
+                "PPT 슬라이드 제작",
+                "정렬 및 포맷팅"
+              ],
+              "skill_paths": []
+            },
+            {
+              "team_id": "experiment",
+              "name": "실험 · 분석팀",
+              "aliases": [
+                "실험 기록팀",
+                "데이터 분석팀"
+              ],
+              "capacity": 3,
+              "roles": [
+                "Recorder",
+                "Analyst",
+                "Fitter"
+              ],
+              "capabilities": [
+                "실험 조건 정리",
+                "실험 기록 및 연구노트 작성",
+                "실험 데이터 정리 및 전처리",
+                "데이터 피팅",
+                "정량 분석 및 결과 해석"
+              ],
+              "skill_paths": []
+            },
+            {
+              "team_id": "computation",
+              "name": "계산팀",
+              "aliases": [],
+              "capacity": 3,
+              "roles": [
+                "Developer",
+                "Operator",
+                "Interpreter"
+              ],
+              "capabilities": [
+                "계산 코드 및 입력 파일 작성",
+                "계산 실행 및 중단 원인 진단과 재시작",
+                "계산 결과 해석 및 실험과 비교"
+              ],
+              "skill_paths": []
+            },
+            {
+              "team_id": "operations",
+              "name": "행정 · 일정팀",
+              "aliases": [],
+              "capacity": 3,
+              "roles": [
+                "Mail",
+                "Admin",
+                "Scheduler"
+              ],
+              "capabilities": [
+                "메일 수집 및 할 일 추출",
+                "행정 서류와 제출 요건 정리",
+                "일정과 진행 상황 보고"
+              ],
+              "skill_paths": []
+            }
+          ]
+        },
+        "requirements": [
+          {
+            "requirement_id": "REQ-001",
+            "description": "논문 본문과 Supporting Information 분석",
+            "requirement_type": "Task",
+            "explicit_or_inferred": "explicit",
+            "source_id": "USER-001",
+            "original_source_excerpt": "논문 본문이랑 서포팅 잉포메이션 분석해주고",
+            "additional_sources": [],
+            "inference_reason": null,
+            "scope": "linked",
+            "disposition": "represented",
+            "treatment_reason": null,
+            "superseded_by": null
+          },
+          {
+            "requirement_id": "REQ-002",
+            "description": "참고문헌 형식만 통일",
+            "requirement_type": "Task",
+            "explicit_or_inferred": "explicit",
+            "source_id": "USER-001",
+            "original_source_excerpt": "래퍼런스 형식만 통일해조.",
+            "additional_sources": [],
+            "inference_reason": null,
+            "scope": "linked",
+            "disposition": "represented",
+            "treatment_reason": null,
+            "superseded_by": null
+          }
+        ],
+        "tasks": [
+          {
+            "task_id": "TASK-001",
+            "title": "논문 본문 및 SI 분석",
+            "objective": "논문 본문 및 SI 분석",
+            "explicit_or_inferred": "explicit",
+            "inference_reason": null,
+            "assigned_team_id": "literature",
+            "routing_reason": "논문 본문과 Supporting Information의 과학적 근거 분석 역량",
+            "linked_requirement_ids": [
+              "REQ-001"
+            ],
+            "inputs": [
+              {
+                "name": "논문 본문 및 Supporting Information",
+                "kind": "reference",
+                "description": "논문 본문 및 Supporting Information",
+                "location": null,
+                "producer_task_id": null,
+                "artifact_id": null
+              }
+            ],
+            "outputs": [
+              {
+                "artifact_id": "ART-001",
+                "name": "논문 본문 및 SI 분석",
+                "format": null,
+                "location": null,
+                "description": "계획된 결과물: 논문 본문 및 SI 분석"
+              }
+            ],
+            "acceptance_criteria": [
+              "본문과 SI를 모두 분석"
+            ],
+            "must_do": [],
+            "must_not_do": [],
+            "dependencies": [],
+            "unresolved_questions": [],
+            "effective_requirement_ids": [
+              "REQ-001"
+            ],
+            "readiness_reasons": [
+              "참조 확인 필요: 논문 본문 및 Supporting Information",
+              "Q-001: 분석할 본문·SI와 편집할 참고문헌 목록 및 목표 스타일은 무엇인가?"
+            ],
+            "status": "NeedsClarification",
+            "team_prompt_id": "PROMPT-literature"
+          },
+          {
+            "task_id": "TASK-002",
+            "title": "참고문헌 형식 통일",
+            "objective": "참고문헌 형식 통일",
+            "explicit_or_inferred": "explicit",
+            "inference_reason": null,
+            "assigned_team_id": "writing",
+            "routing_reason": "한국어 초안 작성 및 참고문헌 형식 편집 역량",
+            "linked_requirement_ids": [
+              "REQ-002"
+            ],
+            "inputs": [
+              {
+                "name": "편집할 참고문헌 목록",
+                "kind": "missing",
+                "description": "편집할 참고문헌 목록",
+                "location": null,
+                "producer_task_id": null,
+                "artifact_id": null
+              },
+              {
+                "name": "적용할 참고문헌 스타일",
+                "kind": "missing",
+                "description": "적용할 참고문헌 스타일",
+                "location": null,
+                "producer_task_id": null,
+                "artifact_id": null
+              }
+            ],
+            "outputs": [
+              {
+                "artifact_id": "ART-002",
+                "name": "참고문헌 형식 통일",
+                "format": null,
+                "location": null,
+                "description": "계획된 결과물: 참고문헌 형식 통일"
+              }
+            ],
+            "acceptance_criteria": [
+              "참고문헌 형식을 일관되게 통일",
+              "내용 재작성 없이 형식 편집 범위 유지"
+            ],
+            "must_do": [],
+            "must_not_do": [],
+            "dependencies": [],
+            "unresolved_questions": [],
+            "effective_requirement_ids": [
+              "REQ-002"
+            ],
+            "readiness_reasons": [
+              "입력 누락: 편집할 참고문헌 목록",
+              "입력 누락: 적용할 참고문헌 스타일",
+              "Q-001: 분석할 본문·SI와 편집할 참고문헌 목록 및 목표 스타일은 무엇인가?"
+            ],
+            "status": "NeedsClarification",
+            "team_prompt_id": "PROMPT-writing"
+          }
+        ],
+        "open_questions": [
+          {
+            "question_id": "Q-001",
+            "question": "분석할 본문·SI와 편집할 참고문헌 목록 및 목표 스타일은 무엇인가?",
+            "linked_requirement_ids": [
+              "REQ-001",
+              "REQ-002"
+            ],
+            "affected_task_ids": [
+              "TASK-001",
+              "TASK-002"
+            ]
+          }
+        ],
+        "coordinator_notes": [
+          "Registry: config/team-registry.json; 직원 실행 및 가용성은 확인하지 않음.",
+          "입력의 의미를 조정자가 해석한 미리보기이며 구조 검사는 의미 완전성을 보장하지 않음.",
+          "분석과 참고문헌 형식 통일 사이에 명시된 결과물 의존성이 없어 병렬 후보로 둠. 오타는 설명에서만 해석."
+        ],
+        "original_user_prompt_sha256": "351c9fa6d0b58779ec86726613ec21cff037ac9729b59f81010062959a0920b7",
+        "registry_snapshot_sha256": "d812ead3bc9556cf1a668fb73ced8c985ed43c9a61e56e2a2ac8294ccb2bcce6",
+        "dependency_waves": [
+          [
+            "TASK-001",
+            "TASK-002"
+          ]
+        ],
+        "structural_validation": {
+          "valid": true,
+          "execution_performed": false,
+          "semantic_review_performed": false,
+          "limits": "ID·원문 인용·참조·의존성·소유권의 구조 검사만 수행함. 의도 해석, 팀 적합성, 원문 요구사항의 완전한 추출은 증명하지 않음."
+        },
+        "team_prompts": [
+          {
+            "team_prompt_id": "PROMPT-literature",
+            "assigned_team_id": "literature",
+            "task_ids": [
+              "TASK-001"
+            ],
+            "linked_requirement_ids": [
+              "REQ-001"
+            ],
+            "generated_team_prompt": "# 배정 미리보기 — 아직 전달·실행되지 않음\n## 1. 프로젝트 전체 목적\n\n논문 본문·Supporting Information 분석 및 참고문헌 형식 통일\n\n## 2. 담당 팀과 배정 업무\n\n담당: 문헌팀 (literature)\n\n- TASK-001 논문 본문 및 SI 분석: 논문 본문 및 SI 분석\n  완료 조건: 본문과 SI를 모두 분석\n\n범위: 위 업무만 담당하고 다른 팀의 산출물을 중복 제작하지 않는다. 등록된 전문 스킬의 고유 수행 방식은 존중하되 사용자 지정 조건은 우선한다.\n등록 스킬: skills/small-lab/scientific-reading/SKILL.md\n\n## 3. 관련 사용자 요구사항\n\n- REQ-001 [Task, explicit] 논문 본문과 Supporting Information 분석\n  원문: [USER-001] 논문 본문이랑 서포팅 잉포메이션 분석해주고\n\n## 4. 입력 자료\n\n- TASK-001: 논문 본문 및 Supporting Information (reference) — 논문 본문 및 Supporting Information\n\n## 5. 필수 준수 사항\n\n- 해당 없음\n\n## 6. 수행하지 말아야 하는 사항\n\n- 해당 없음\n\n## 7. 요구 산출물 및 완료 조건\n\n- TASK-001: ART-001: 논문 본문 및 SI 분석 — 계획된 결과물: 논문 본문 및 SI 분석 / 형식: 사용자 미지정 / 위치: 아직 지정되지 않음\n- TASK-001 완료 조건: 본문과 SI를 모두 분석\n\n## 8. 선행 업무 및 전달받을 자료\n\n- 해당 없음\n\n## 9. 후속 팀에 전달할 결과물\n\n- 해당 없음\n\n## 10. 확인이 필요한 사항\n\n- 참조 확인 필요: 논문 본문 및 Supporting Information\n- Q-001: 분석할 본문·SI와 편집할 참고문헌 목록 및 목표 스타일은 무엇인가?\n",
+            "generated_team_prompt_sha256": "b4760de1ba90070f62124670b802e3d8fef979d045bfe97df6c05b928345cb25"
+          },
+          {
+            "team_prompt_id": "PROMPT-writing",
+            "assigned_team_id": "writing",
+            "task_ids": [
+              "TASK-002"
+            ],
+            "linked_requirement_ids": [
+              "REQ-002"
+            ],
+            "generated_team_prompt": "# 배정 미리보기 — 아직 전달·실행되지 않음\n## 1. 프로젝트 전체 목적\n\n논문 본문·Supporting Information 분석 및 참고문헌 형식 통일\n\n## 2. 담당 팀과 배정 업무\n\n담당: 논문 작성팀 (writing)\n\n- TASK-002 참고문헌 형식 통일: 참고문헌 형식 통일\n  완료 조건: 참고문헌 형식을 일관되게 통일; 내용 재작성 없이 형식 편집 범위 유지\n\n범위: 위 업무만 담당하고 다른 팀의 산출물을 중복 제작하지 않는다. 등록된 전문 스킬의 고유 수행 방식은 존중하되 사용자 지정 조건은 우선한다.\n등록된 전문 스킬 경로: 없음 (자동 탐색·설치하지 않음)\n\n## 3. 관련 사용자 요구사항\n\n- REQ-002 [Task, explicit] 참고문헌 형식만 통일\n  원문: [USER-001] 래퍼런스 형식만 통일해조.\n\n## 4. 입력 자료\n\n- TASK-002: 편집할 참고문헌 목록 (missing) — 편집할 참고문헌 목록\n- TASK-002: 적용할 참고문헌 스타일 (missing) — 적용할 참고문헌 스타일\n\n## 5. 필수 준수 사항\n\n- 해당 없음\n\n## 6. 수행하지 말아야 하는 사항\n\n- 해당 없음\n\n## 7. 요구 산출물 및 완료 조건\n\n- TASK-002: ART-002: 참고문헌 형식 통일 — 계획된 결과물: 참고문헌 형식 통일 / 형식: 사용자 미지정 / 위치: 아직 지정되지 않음\n- TASK-002 완료 조건: 참고문헌 형식을 일관되게 통일\n- TASK-002 완료 조건: 내용 재작성 없이 형식 편집 범위 유지\n\n## 8. 선행 업무 및 전달받을 자료\n\n- 해당 없음\n\n## 9. 후속 팀에 전달할 결과물\n\n- 해당 없음\n\n## 10. 확인이 필요한 사항\n\n- 입력 누락: 편집할 참고문헌 목록\n- 입력 누락: 적용할 참고문헌 스타일\n- Q-001: 분석할 본문·SI와 편집할 참고문헌 목록 및 목표 스타일은 무엇인가?\n",
+            "generated_team_prompt_sha256": "ba2be77db2fe55f0236d80f5d6b834042a06c1e0040ad015fc74c7070db1fac6"
+          }
+        ]
+      }
+    },
+    {
+      "case_id": "E05",
+      "plan": {
+        "schema_version": "1.0",
+        "mode": "preview",
+        "original_user_prompt": "논문을 분석한 근거표로 글을 쓰고 그 글로 PPT를 만들어줘.",
+        "sources": [
+          {
+            "source_id": "USER-001",
+            "kind": "original",
+            "text": "논문을 분석한 근거표로 글을 쓰고 그 글로 PPT를 만들어줘."
+          }
+        ],
+        "project_goal": "논문 근거표를 작성하고 그 표로 글을 쓴 뒤 그 글로 PPT 제작",
+        "registry_snapshot": {
+          "schema_version": "1.0",
+          "registry_id": "small-lab-office-v1",
+          "source": "Existing app/SmallLab.cs Defaults() and skills/small-lab/references/teams.md; preserve the seven office teams.",
+          "coordinator": {
+            "team_id": "coordinator",
+            "name": "총괄자",
+            "role": "Manager",
+            "capacity": 1,
+            "skill_paths": [
+              "skills/small-lab/SKILL.md",
+              "skills/small-lab-task-dispatcher/SKILL.md"
+            ]
+          },
+          "teams": [
+            {
+              "team_id": "literature",
+              "name": "문헌팀",
+              "aliases": [
+                "논문 분석팀"
+              ],
+              "capacity": 3,
+              "roles": [
+                "Searcher",
+                "Scientific Reader",
+                "Mapper"
+              ],
+              "capabilities": [
+                "논문 조사 및 검색",
+                "논문 본문 및 Supporting Information 분석",
+                "과학적 주장과 근거 정리",
+                "선행연구 비교 및 레퍼런스 확보",
+                "논문 간 관계 정리"
+              ],
+              "skill_paths": [
+                "skills/small-lab/scientific-reading/SKILL.md"
+              ]
+            },
+            {
+              "team_id": "writing",
+              "name": "논문 작성팀",
+              "aliases": [
+                "글쓰기 팀"
+              ],
+              "capacity": 5,
+              "roles": [
+                "Architect",
+                "Writer",
+                "Translator",
+                "Editor",
+                "Reference"
+              ],
+              "capabilities": [
+                "문단 및 문장 구조 설계",
+                "한국어 초안 작성",
+                "영어 번역",
+                "논리 문체 용어 통일성 검토",
+                "레퍼런스 정리 및 인용 형식 통일"
+              ],
+              "skill_paths": []
+            },
+            {
+              "team_id": "figures",
+              "name": "그림 제작팀",
+              "aliases": [],
+              "capacity": 4,
+              "roles": [
+                "Planner",
+                "Origin",
+                "Corel",
+                "Reviewer"
+              ],
+              "capabilities": [
+                "그림 콘티 및 스토리라인 설계",
+                "Origin 그래프 제작",
+                "CorelDRAW 그림 제작",
+                "그림 디자인 및 시각적 통일성 검토"
+              ],
+              "skill_paths": []
+            },
+            {
+              "team_id": "presentation",
+              "name": "발표 제작팀",
+              "aliases": [
+                "PPT 제작팀"
+              ],
+              "capacity": 3,
+              "roles": [
+                "Planner",
+                "Maker",
+                "Formatter"
+              ],
+              "capabilities": [
+                "전달된 자료 및 대본 기반 콘티 구성",
+                "PPT 슬라이드 제작",
+                "정렬 및 포맷팅"
+              ],
+              "skill_paths": []
+            },
+            {
+              "team_id": "experiment",
+              "name": "실험 · 분석팀",
+              "aliases": [
+                "실험 기록팀",
+                "데이터 분석팀"
+              ],
+              "capacity": 3,
+              "roles": [
+                "Recorder",
+                "Analyst",
+                "Fitter"
+              ],
+              "capabilities": [
+                "실험 조건 정리",
+                "실험 기록 및 연구노트 작성",
+                "실험 데이터 정리 및 전처리",
+                "데이터 피팅",
+                "정량 분석 및 결과 해석"
+              ],
+              "skill_paths": []
+            },
+            {
+              "team_id": "computation",
+              "name": "계산팀",
+              "aliases": [],
+              "capacity": 3,
+              "roles": [
+                "Developer",
+                "Operator",
+                "Interpreter"
+              ],
+              "capabilities": [
+                "계산 코드 및 입력 파일 작성",
+                "계산 실행 및 중단 원인 진단과 재시작",
+                "계산 결과 해석 및 실험과 비교"
+              ],
+              "skill_paths": []
+            },
+            {
+              "team_id": "operations",
+              "name": "행정 · 일정팀",
+              "aliases": [],
+              "capacity": 3,
+              "roles": [
+                "Mail",
+                "Admin",
+                "Scheduler"
+              ],
+              "capabilities": [
+                "메일 수집 및 할 일 추출",
+                "행정 서류와 제출 요건 정리",
+                "일정과 진행 상황 보고"
+              ],
+              "skill_paths": []
+            }
+          ]
+        },
+        "requirements": [
+          {
+            "requirement_id": "REQ-001",
+            "description": "논문을 분석하여 근거표 작성",
+            "requirement_type": "Task",
+            "explicit_or_inferred": "explicit",
+            "source_id": "USER-001",
+            "original_source_excerpt": "논문을 분석한 근거표로",
+            "additional_sources": [],
+            "inference_reason": null,
+            "scope": "linked",
+            "disposition": "represented",
+            "treatment_reason": null,
+            "superseded_by": null
+          },
+          {
+            "requirement_id": "REQ-002",
+            "description": "근거표로 글 작성",
+            "requirement_type": "Task",
+            "explicit_or_inferred": "explicit",
+            "source_id": "USER-001",
+            "original_source_excerpt": "근거표로 글을 쓰고",
+            "additional_sources": [],
+            "inference_reason": null,
+            "scope": "linked",
+            "disposition": "represented",
+            "treatment_reason": null,
+            "superseded_by": null
+          },
+          {
+            "requirement_id": "REQ-003",
+            "description": "그 글을 바탕으로 PPT 제작",
+            "requirement_type": "Task",
+            "explicit_or_inferred": "explicit",
+            "source_id": "USER-001",
+            "original_source_excerpt": "그 글로 PPT를 만들어줘.",
+            "additional_sources": [],
+            "inference_reason": null,
+            "scope": "linked",
+            "disposition": "represented",
+            "treatment_reason": null,
+            "superseded_by": null
+          }
+        ],
+        "tasks": [
+          {
+            "task_id": "TASK-001",
+            "title": "논문 분석 근거표",
+            "objective": "논문 분석 근거표",
+            "explicit_or_inferred": "explicit",
+            "inference_reason": null,
+            "assigned_team_id": "literature",
+            "routing_reason": "논문 본문과 Supporting Information의 과학적 근거 분석 역량",
+            "linked_requirement_ids": [
+              "REQ-001"
+            ],
+            "inputs": [
+              {
+                "name": "분석할 논문",
+                "kind": "reference",
+                "description": "분석할 논문",
+                "location": null,
+                "producer_task_id": null,
+                "artifact_id": null
+              }
+            ],
+            "outputs": [
+              {
+                "artifact_id": "ART-001",
+                "name": "논문 분석 근거표",
+                "format": null,
+                "location": null,
+                "description": "계획된 결과물: 논문 분석 근거표"
+              }
+            ],
+            "acceptance_criteria": [
+              "논문 분석 근거를 표로 정리"
+            ],
+            "must_do": [],
+            "must_not_do": [],
+            "dependencies": [],
+            "unresolved_questions": [],
+            "effective_requirement_ids": [
+              "REQ-001"
+            ],
+            "readiness_reasons": [
+              "참조 확인 필요: 분석할 논문",
+              "Q-001: 분석할 논문과 글의 목적·범위는 무엇인가?"
+            ],
+            "status": "NeedsClarification",
+            "team_prompt_id": "PROMPT-literature"
+          },
+          {
+            "task_id": "TASK-002",
+            "title": "근거표 기반 글",
+            "objective": "근거표 기반 글",
+            "explicit_or_inferred": "explicit",
+            "inference_reason": null,
+            "assigned_team_id": "writing",
+            "routing_reason": "한국어 초안 작성 및 참고문헌 형식 편집 역량",
+            "linked_requirement_ids": [
+              "REQ-002"
+            ],
+            "inputs": [
+              {
+                "name": "논문 분석 근거표",
+                "kind": "upstream",
+                "location": null,
+                "producer_task_id": "TASK-001",
+                "artifact_id": "ART-001",
+                "description": "선행 작업 완료 후 생성 예정. 근거표로 글을 쓰도록 명시됨"
+              }
+            ],
+            "outputs": [
+              {
+                "artifact_id": "ART-002",
+                "name": "근거표 기반 글",
+                "format": null,
+                "location": null,
+                "description": "계획된 결과물: 근거표 기반 글"
+              }
+            ],
+            "acceptance_criteria": [
+              "선행 근거표를 근거로 글 작성"
+            ],
+            "must_do": [],
+            "must_not_do": [],
+            "dependencies": [
+              {
+                "task_id": "TASK-001",
+                "reason": "근거표로 글을 쓰도록 명시됨",
+                "explicit_or_inferred": "explicit",
+                "artifact_ids": [
+                  "ART-001"
+                ]
+              }
+            ],
+            "unresolved_questions": [],
+            "effective_requirement_ids": [
+              "REQ-002"
+            ],
+            "readiness_reasons": [
+              "Q-001: 분석할 논문과 글의 목적·범위는 무엇인가?",
+              "선행 TASK-001: NeedsClarification"
+            ],
+            "status": "NeedsClarification",
+            "team_prompt_id": "PROMPT-writing"
+          },
+          {
+            "task_id": "TASK-003",
+            "title": "글 기반 PPT",
+            "objective": "글 기반 PPT",
+            "explicit_or_inferred": "explicit",
+            "inference_reason": null,
+            "assigned_team_id": "presentation",
+            "routing_reason": "전달 자료를 바탕으로 발표 슬라이드 제작 역량",
+            "linked_requirement_ids": [
+              "REQ-003"
+            ],
+            "inputs": [
+              {
+                "name": "근거표 기반 글",
+                "kind": "upstream",
+                "location": null,
+                "producer_task_id": "TASK-002",
+                "artifact_id": "ART-002",
+                "description": "선행 작업 완료 후 생성 예정. 그 글로 PPT를 만들도록 명시됨"
+              }
+            ],
+            "outputs": [
+              {
+                "artifact_id": "ART-003",
+                "name": "글 기반 PPT",
+                "format": "PPT",
+                "location": null,
+                "description": "계획된 결과물: 글 기반 PPT"
+              }
+            ],
+            "acceptance_criteria": [
+              "선행 글을 바탕으로 PPT 제작"
+            ],
+            "must_do": [],
+            "must_not_do": [],
+            "dependencies": [
+              {
+                "task_id": "TASK-002",
+                "reason": "그 글로 PPT를 만들도록 명시됨",
+                "explicit_or_inferred": "explicit",
+                "artifact_ids": [
+                  "ART-002"
+                ]
+              }
+            ],
+            "unresolved_questions": [],
+            "effective_requirement_ids": [
+              "REQ-003"
+            ],
+            "readiness_reasons": [
+              "선행 TASK-002: NeedsClarification"
+            ],
+            "status": "NeedsClarification",
+            "team_prompt_id": "PROMPT-presentation"
+          }
+        ],
+        "open_questions": [
+          {
+            "question_id": "Q-001",
+            "question": "분석할 논문과 글의 목적·범위는 무엇인가?",
+            "linked_requirement_ids": [
+              "REQ-001",
+              "REQ-002"
+            ],
+            "affected_task_ids": [
+              "TASK-001",
+              "TASK-002"
+            ]
+          }
+        ],
+        "coordinator_notes": [
+          "Registry: config/team-registry.json; 직원 실행 및 가용성은 확인하지 않음.",
+          "입력의 의미를 조정자가 해석한 미리보기이며 구조 검사는 의미 완전성을 보장하지 않음."
+        ],
+        "original_user_prompt_sha256": "b26f619873be3b1592b3f8d2fc0a833dac1d7dcfe79b8dda97f33da315432d52",
+        "registry_snapshot_sha256": "d812ead3bc9556cf1a668fb73ced8c985ed43c9a61e56e2a2ac8294ccb2bcce6",
+        "dependency_waves": [
+          [
+            "TASK-001"
+          ],
+          [
+            "TASK-002"
+          ],
+          [
+            "TASK-003"
+          ]
+        ],
+        "structural_validation": {
+          "valid": true,
+          "execution_performed": false,
+          "semantic_review_performed": false,
+          "limits": "ID·원문 인용·참조·의존성·소유권의 구조 검사만 수행함. 의도 해석, 팀 적합성, 원문 요구사항의 완전한 추출은 증명하지 않음."
+        },
+        "team_prompts": [
+          {
+            "team_prompt_id": "PROMPT-literature",
+            "assigned_team_id": "literature",
+            "task_ids": [
+              "TASK-001"
+            ],
+            "linked_requirement_ids": [
+              "REQ-001"
+            ],
+            "generated_team_prompt": "# 배정 미리보기 — 아직 전달·실행되지 않음\n## 1. 프로젝트 전체 목적\n\n논문 근거표를 작성하고 그 표로 글을 쓴 뒤 그 글로 PPT 제작\n\n## 2. 담당 팀과 배정 업무\n\n담당: 문헌팀 (literature)\n\n- TASK-001 논문 분석 근거표: 논문 분석 근거표\n  완료 조건: 논문 분석 근거를 표로 정리\n\n범위: 위 업무만 담당하고 다른 팀의 산출물을 중복 제작하지 않는다. 등록된 전문 스킬의 고유 수행 방식은 존중하되 사용자 지정 조건은 우선한다.\n등록 스킬: skills/small-lab/scientific-reading/SKILL.md\n\n## 3. 관련 사용자 요구사항\n\n- REQ-001 [Task, explicit] 논문을 분석하여 근거표 작성\n  원문: [USER-001] 논문을 분석한 근거표로\n\n## 4. 입력 자료\n\n- TASK-001: 분석할 논문 (reference) — 분석할 논문\n\n## 5. 필수 준수 사항\n\n- 해당 없음\n\n## 6. 수행하지 말아야 하는 사항\n\n- 해당 없음\n\n## 7. 요구 산출물 및 완료 조건\n\n- TASK-001: ART-001: 논문 분석 근거표 — 계획된 결과물: 논문 분석 근거표 / 형식: 사용자 미지정 / 위치: 아직 지정되지 않음\n- TASK-001 완료 조건: 논문 분석 근거를 표로 정리\n\n## 8. 선행 업무 및 전달받을 자료\n\n- 해당 없음\n\n## 9. 후속 팀에 전달할 결과물\n\n- TASK-001 → TASK-002 / 논문 작성팀: ART-001 (근거표로 글을 쓰도록 명시됨)\n\n## 10. 확인이 필요한 사항\n\n- 참조 확인 필요: 분석할 논문\n- Q-001: 분석할 논문과 글의 목적·범위는 무엇인가?\n",
+            "generated_team_prompt_sha256": "0d9196d765e6c553c8de5917e9cb1022168b64c0f341c69f8f440c0de758e8b3"
+          },
+          {
+            "team_prompt_id": "PROMPT-writing",
+            "assigned_team_id": "writing",
+            "task_ids": [
+              "TASK-002"
+            ],
+            "linked_requirement_ids": [
+              "REQ-002"
+            ],
+            "generated_team_prompt": "# 배정 미리보기 — 아직 전달·실행되지 않음\n## 1. 프로젝트 전체 목적\n\n논문 근거표를 작성하고 그 표로 글을 쓴 뒤 그 글로 PPT 제작\n\n## 2. 담당 팀과 배정 업무\n\n담당: 논문 작성팀 (writing)\n\n- TASK-002 근거표 기반 글: 근거표 기반 글\n  완료 조건: 선행 근거표를 근거로 글 작성\n\n범위: 위 업무만 담당하고 다른 팀의 산출물을 중복 제작하지 않는다. 등록된 전문 스킬의 고유 수행 방식은 존중하되 사용자 지정 조건은 우선한다.\n등록된 전문 스킬 경로: 없음 (자동 탐색·설치하지 않음)\n\n## 3. 관련 사용자 요구사항\n\n- REQ-002 [Task, explicit] 근거표로 글 작성\n  원문: [USER-001] 근거표로 글을 쓰고\n\n## 4. 입력 자료\n\n- TASK-002: 논문 분석 근거표 (upstream) — 선행 작업 완료 후 생성 예정. 근거표로 글을 쓰도록 명시됨 / TASK-001의 ART-001, 선행 업무 완료 후 전달 예정\n\n## 5. 필수 준수 사항\n\n- 해당 없음\n\n## 6. 수행하지 말아야 하는 사항\n\n- 해당 없음\n\n## 7. 요구 산출물 및 완료 조건\n\n- TASK-002: ART-002: 근거표 기반 글 — 계획된 결과물: 근거표 기반 글 / 형식: 사용자 미지정 / 위치: 아직 지정되지 않음\n- TASK-002 완료 조건: 선행 근거표를 근거로 글 작성\n\n## 8. 선행 업무 및 전달받을 자료\n\n- TASK-002 ← TASK-001 (explicit): 근거표로 글을 쓰도록 명시됨; 받을 자료: ART-001 — 선행 업무 완료 후 전달 예정\n\n## 9. 후속 팀에 전달할 결과물\n\n- TASK-002 → TASK-003 / 발표 제작팀: ART-002 (그 글로 PPT를 만들도록 명시됨)\n\n## 10. 확인이 필요한 사항\n\n- Q-001: 분석할 논문과 글의 목적·범위는 무엇인가?\n- 선행 TASK-001: NeedsClarification\n",
+            "generated_team_prompt_sha256": "ac4b53b361905422b3ce7727c2dc0b99b7b04f8321d90c2af9ccdcb0d5aecf53"
+          },
+          {
+            "team_prompt_id": "PROMPT-presentation",
+            "assigned_team_id": "presentation",
+            "task_ids": [
+              "TASK-003"
+            ],
+            "linked_requirement_ids": [
+              "REQ-003"
+            ],
+            "generated_team_prompt": "# 배정 미리보기 — 아직 전달·실행되지 않음\n## 1. 프로젝트 전체 목적\n\n논문 근거표를 작성하고 그 표로 글을 쓴 뒤 그 글로 PPT 제작\n\n## 2. 담당 팀과 배정 업무\n\n담당: 발표 제작팀 (presentation)\n\n- TASK-003 글 기반 PPT: 글 기반 PPT\n  완료 조건: 선행 글을 바탕으로 PPT 제작\n\n범위: 위 업무만 담당하고 다른 팀의 산출물을 중복 제작하지 않는다. 등록된 전문 스킬의 고유 수행 방식은 존중하되 사용자 지정 조건은 우선한다.\n등록된 전문 스킬 경로: 없음 (자동 탐색·설치하지 않음)\n\n## 3. 관련 사용자 요구사항\n\n- REQ-003 [Task, explicit] 그 글을 바탕으로 PPT 제작\n  원문: [USER-001] 그 글로 PPT를 만들어줘.\n\n## 4. 입력 자료\n\n- TASK-003: 근거표 기반 글 (upstream) — 선행 작업 완료 후 생성 예정. 그 글로 PPT를 만들도록 명시됨 / TASK-002의 ART-002, 선행 업무 완료 후 전달 예정\n\n## 5. 필수 준수 사항\n\n- 해당 없음\n\n## 6. 수행하지 말아야 하는 사항\n\n- 해당 없음\n\n## 7. 요구 산출물 및 완료 조건\n\n- TASK-003: ART-003: 글 기반 PPT — 계획된 결과물: 글 기반 PPT / 형식: PPT / 위치: 아직 지정되지 않음\n- TASK-003 완료 조건: 선행 글을 바탕으로 PPT 제작\n\n## 8. 선행 업무 및 전달받을 자료\n\n- TASK-003 ← TASK-002 (explicit): 그 글로 PPT를 만들도록 명시됨; 받을 자료: ART-002 — 선행 업무 완료 후 전달 예정\n\n## 9. 후속 팀에 전달할 결과물\n\n- 해당 없음\n\n## 10. 확인이 필요한 사항\n\n- 선행 TASK-002: NeedsClarification\n",
+            "generated_team_prompt_sha256": "54712010b0cb3efbe76104603f111591f337f3c393bf53ec6b79881f37514f19"
+          }
+        ]
+      }
+    },
+    {
+      "case_id": "E06",
+      "plan": {
+        "schema_version": "1.0",
+        "mode": "preview",
+        "original_user_prompt": "한국어 초안 써줘. 다른 얘긴데 실험 기록도 해줘. 아까 말한 한국어 초안 꼭 써줘.",
+        "sources": [
+          {
+            "source_id": "USER-001",
+            "kind": "original",
+            "text": "한국어 초안 써줘. 다른 얘긴데 실험 기록도 해줘. 아까 말한 한국어 초안 꼭 써줘."
+          }
+        ],
+        "project_goal": "한국어 초안 작성 및 별도 실험 기록",
+        "registry_snapshot": {
+          "schema_version": "1.0",
+          "registry_id": "small-lab-office-v1",
+          "source": "Existing app/SmallLab.cs Defaults() and skills/small-lab/references/teams.md; preserve the seven office teams.",
+          "coordinator": {
+            "team_id": "coordinator",
+            "name": "총괄자",
+            "role": "Manager",
+            "capacity": 1,
+            "skill_paths": [
+              "skills/small-lab/SKILL.md",
+              "skills/small-lab-task-dispatcher/SKILL.md"
+            ]
+          },
+          "teams": [
+            {
+              "team_id": "literature",
+              "name": "문헌팀",
+              "aliases": [
+                "논문 분석팀"
+              ],
+              "capacity": 3,
+              "roles": [
+                "Searcher",
+                "Scientific Reader",
+                "Mapper"
+              ],
+              "capabilities": [
+                "논문 조사 및 검색",
+                "논문 본문 및 Supporting Information 분석",
+                "과학적 주장과 근거 정리",
+                "선행연구 비교 및 레퍼런스 확보",
+                "논문 간 관계 정리"
+              ],
+              "skill_paths": [
+                "skills/small-lab/scientific-reading/SKILL.md"
+              ]
+            },
+            {
+              "team_id": "writing",
+              "name": "논문 작성팀",
+              "aliases": [
+                "글쓰기 팀"
+              ],
+              "capacity": 5,
+              "roles": [
+                "Architect",
+                "Writer",
+                "Translator",
+                "Editor",
+                "Reference"
+              ],
+              "capabilities": [
+                "문단 및 문장 구조 설계",
+                "한국어 초안 작성",
+                "영어 번역",
+                "논리 문체 용어 통일성 검토",
+                "레퍼런스 정리 및 인용 형식 통일"
+              ],
+              "skill_paths": []
+            },
+            {
+              "team_id": "figures",
+              "name": "그림 제작팀",
+              "aliases": [],
+              "capacity": 4,
+              "roles": [
+                "Planner",
+                "Origin",
+                "Corel",
+                "Reviewer"
+              ],
+              "capabilities": [
+                "그림 콘티 및 스토리라인 설계",
+                "Origin 그래프 제작",
+                "CorelDRAW 그림 제작",
+                "그림 디자인 및 시각적 통일성 검토"
+              ],
+              "skill_paths": []
+            },
+            {
+              "team_id": "presentation",
+              "name": "발표 제작팀",
+              "aliases": [
+                "PPT 제작팀"
+              ],
+              "capacity": 3,
+              "roles": [
+                "Planner",
+                "Maker",
+                "Formatter"
+              ],
+              "capabilities": [
+                "전달된 자료 및 대본 기반 콘티 구성",
+                "PPT 슬라이드 제작",
+                "정렬 및 포맷팅"
+              ],
+              "skill_paths": []
+            },
+            {
+              "team_id": "experiment",
+              "name": "실험 · 분석팀",
+              "aliases": [
+                "실험 기록팀",
+                "데이터 분석팀"
+              ],
+              "capacity": 3,
+              "roles": [
+                "Recorder",
+                "Analyst",
+                "Fitter"
+              ],
+              "capabilities": [
+                "실험 조건 정리",
+                "실험 기록 및 연구노트 작성",
+                "실험 데이터 정리 및 전처리",
+                "데이터 피팅",
+                "정량 분석 및 결과 해석"
+              ],
+              "skill_paths": []
+            },
+            {
+              "team_id": "computation",
+              "name": "계산팀",
+              "aliases": [],
+              "capacity": 3,
+              "roles": [
+                "Developer",
+                "Operator",
+                "Interpreter"
+              ],
+              "capabilities": [
+                "계산 코드 및 입력 파일 작성",
+                "계산 실행 및 중단 원인 진단과 재시작",
+                "계산 결과 해석 및 실험과 비교"
+              ],
+              "skill_paths": []
+            },
+            {
+              "team_id": "operations",
+              "name": "행정 · 일정팀",
+              "aliases": [],
+              "capacity": 3,
+              "roles": [
+                "Mail",
+                "Admin",
+                "Scheduler"
+              ],
+              "capabilities": [
+                "메일 수집 및 할 일 추출",
+                "행정 서류와 제출 요건 정리",
+                "일정과 진행 상황 보고"
+              ],
+              "skill_paths": []
+            }
+          ]
+        },
+        "requirements": [
+          {
+            "requirement_id": "REQ-001",
+            "description": "한국어 초안 작성",
+            "requirement_type": "Task",
+            "explicit_or_inferred": "explicit",
+            "source_id": "USER-001",
+            "original_source_excerpt": "한국어 초안 써줘.",
+            "additional_sources": [
+              {
+                "source_id": "USER-001",
+                "original_source_excerpt": "아까 말한 한국어 초안 꼭 써줘."
+              }
+            ],
+            "inference_reason": null,
+            "scope": "linked",
+            "disposition": "represented",
+            "treatment_reason": null,
+            "superseded_by": null
+          },
+          {
+            "requirement_id": "REQ-002",
+            "description": "별도 실험 기록",
+            "requirement_type": "Task",
+            "explicit_or_inferred": "explicit",
+            "source_id": "USER-001",
+            "original_source_excerpt": "다른 얘긴데 실험 기록도 해줘.",
+            "additional_sources": [],
+            "inference_reason": null,
+            "scope": "linked",
+            "disposition": "represented",
+            "treatment_reason": null,
+            "superseded_by": null
+          }
+        ],
+        "tasks": [
+          {
+            "task_id": "TASK-001",
+            "title": "한국어 초안",
+            "objective": "한국어 초안",
+            "explicit_or_inferred": "explicit",
+            "inference_reason": null,
+            "assigned_team_id": "writing",
+            "routing_reason": "한국어 초안 작성 및 참고문헌 형식 편집 역량",
+            "linked_requirement_ids": [
+              "REQ-001"
+            ],
+            "inputs": [
+              {
+                "name": "초안의 주제 및 자료",
+                "kind": "missing",
+                "description": "초안의 주제 및 자료",
+                "location": null,
+                "producer_task_id": null,
+                "artifact_id": null
+              }
+            ],
+            "outputs": [
+              {
+                "artifact_id": "ART-001",
+                "name": "한국어 초안",
+                "format": null,
+                "location": null,
+                "description": "계획된 결과물: 한국어 초안"
+              }
+            ],
+            "acceptance_criteria": [
+              "한국어 초안 하나를 작성"
+            ],
+            "must_do": [],
+            "must_not_do": [],
+            "dependencies": [],
+            "unresolved_questions": [],
+            "effective_requirement_ids": [
+              "REQ-001"
+            ],
+            "readiness_reasons": [
+              "입력 누락: 초안의 주제 및 자료",
+              "Q-001: 한국어 초안의 주제·자료와 기록할 실험 내용은 무엇인가?"
+            ],
+            "status": "NeedsClarification",
+            "team_prompt_id": "PROMPT-writing"
+          },
+          {
+            "task_id": "TASK-002",
+            "title": "실험 기록",
+            "objective": "실험 기록",
+            "explicit_or_inferred": "explicit",
+            "inference_reason": null,
+            "assigned_team_id": "experiment",
+            "routing_reason": "연구노트 기록 및 실험 데이터 피팅 역량",
+            "linked_requirement_ids": [
+              "REQ-002"
+            ],
+            "inputs": [
+              {
+                "name": "실험 조건과 수행 내용",
+                "kind": "missing",
+                "description": "실험 조건과 수행 내용",
+                "location": null,
+                "producer_task_id": null,
+                "artifact_id": null
+              }
+            ],
+            "outputs": [
+              {
+                "artifact_id": "ART-002",
+                "name": "실험 기록",
+                "format": null,
+                "location": null,
+                "description": "계획된 결과물: 실험 기록"
+              }
+            ],
+            "acceptance_criteria": [
+              "실제 제공된 실험 내용을 기록"
+            ],
+            "must_do": [],
+            "must_not_do": [],
+            "dependencies": [],
+            "unresolved_questions": [],
+            "effective_requirement_ids": [
+              "REQ-002"
+            ],
+            "readiness_reasons": [
+              "입력 누락: 실험 조건과 수행 내용",
+              "Q-001: 한국어 초안의 주제·자료와 기록할 실험 내용은 무엇인가?"
+            ],
+            "status": "NeedsClarification",
+            "team_prompt_id": "PROMPT-experiment"
+          }
+        ],
+        "open_questions": [
+          {
+            "question_id": "Q-001",
+            "question": "한국어 초안의 주제·자료와 기록할 실험 내용은 무엇인가?",
+            "linked_requirement_ids": [
+              "REQ-001",
+              "REQ-002"
+            ],
+            "affected_task_ids": [
+              "TASK-001",
+              "TASK-002"
+            ]
+          }
+        ],
+        "coordinator_notes": [
+          "Registry: config/team-registry.json; 직원 실행 및 가용성은 확인하지 않음.",
+          "입력의 의미를 조정자가 해석한 미리보기이며 구조 검사는 의미 완전성을 보장하지 않음.",
+          "초안 반복 요청은 동일 결과물로 통합하고 두 원문 인용을 모두 보존. 별도 실험 기록과 초안 사이 의존성 없음."
+        ],
+        "original_user_prompt_sha256": "1931c411c4081e9fd77eae7a2fbf37e47fc05f39d735ee5ddf98aed5d02cfdb6",
+        "registry_snapshot_sha256": "d812ead3bc9556cf1a668fb73ced8c985ed43c9a61e56e2a2ac8294ccb2bcce6",
+        "dependency_waves": [
+          [
+            "TASK-001",
+            "TASK-002"
+          ]
+        ],
+        "structural_validation": {
+          "valid": true,
+          "execution_performed": false,
+          "semantic_review_performed": false,
+          "limits": "ID·원문 인용·참조·의존성·소유권의 구조 검사만 수행함. 의도 해석, 팀 적합성, 원문 요구사항의 완전한 추출은 증명하지 않음."
+        },
+        "team_prompts": [
+          {
+            "team_prompt_id": "PROMPT-writing",
+            "assigned_team_id": "writing",
+            "task_ids": [
+              "TASK-001"
+            ],
+            "linked_requirement_ids": [
+              "REQ-001"
+            ],
+            "generated_team_prompt": "# 배정 미리보기 — 아직 전달·실행되지 않음\n## 1. 프로젝트 전체 목적\n\n한국어 초안 작성 및 별도 실험 기록\n\n## 2. 담당 팀과 배정 업무\n\n담당: 논문 작성팀 (writing)\n\n- TASK-001 한국어 초안: 한국어 초안\n  완료 조건: 한국어 초안 하나를 작성\n\n범위: 위 업무만 담당하고 다른 팀의 산출물을 중복 제작하지 않는다. 등록된 전문 스킬의 고유 수행 방식은 존중하되 사용자 지정 조건은 우선한다.\n등록된 전문 스킬 경로: 없음 (자동 탐색·설치하지 않음)\n\n## 3. 관련 사용자 요구사항\n\n- REQ-001 [Task, explicit] 한국어 초안 작성\n  원문: [USER-001] 한국어 초안 써줘.\n  추가 원문: [USER-001] 아까 말한 한국어 초안 꼭 써줘.\n\n## 4. 입력 자료\n\n- TASK-001: 초안의 주제 및 자료 (missing) — 초안의 주제 및 자료\n\n## 5. 필수 준수 사항\n\n- 해당 없음\n\n## 6. 수행하지 말아야 하는 사항\n\n- 해당 없음\n\n## 7. 요구 산출물 및 완료 조건\n\n- TASK-001: ART-001: 한국어 초안 — 계획된 결과물: 한국어 초안 / 형식: 사용자 미지정 / 위치: 아직 지정되지 않음\n- TASK-001 완료 조건: 한국어 초안 하나를 작성\n\n## 8. 선행 업무 및 전달받을 자료\n\n- 해당 없음\n\n## 9. 후속 팀에 전달할 결과물\n\n- 해당 없음\n\n## 10. 확인이 필요한 사항\n\n- 입력 누락: 초안의 주제 및 자료\n- Q-001: 한국어 초안의 주제·자료와 기록할 실험 내용은 무엇인가?\n",
+            "generated_team_prompt_sha256": "82043ec75676d4ce23cec46fca9bc8c7c4ed847b50478084c56544355fc43300"
+          },
+          {
+            "team_prompt_id": "PROMPT-experiment",
+            "assigned_team_id": "experiment",
+            "task_ids": [
+              "TASK-002"
+            ],
+            "linked_requirement_ids": [
+              "REQ-002"
+            ],
+            "generated_team_prompt": "# 배정 미리보기 — 아직 전달·실행되지 않음\n## 1. 프로젝트 전체 목적\n\n한국어 초안 작성 및 별도 실험 기록\n\n## 2. 담당 팀과 배정 업무\n\n담당: 실험 · 분석팀 (experiment)\n\n- TASK-002 실험 기록: 실험 기록\n  완료 조건: 실제 제공된 실험 내용을 기록\n\n범위: 위 업무만 담당하고 다른 팀의 산출물을 중복 제작하지 않는다. 등록된 전문 스킬의 고유 수행 방식은 존중하되 사용자 지정 조건은 우선한다.\n등록된 전문 스킬 경로: 없음 (자동 탐색·설치하지 않음)\n\n## 3. 관련 사용자 요구사항\n\n- REQ-002 [Task, explicit] 별도 실험 기록\n  원문: [USER-001] 다른 얘긴데 실험 기록도 해줘.\n\n## 4. 입력 자료\n\n- TASK-002: 실험 조건과 수행 내용 (missing) — 실험 조건과 수행 내용\n\n## 5. 필수 준수 사항\n\n- 해당 없음\n\n## 6. 수행하지 말아야 하는 사항\n\n- 해당 없음\n\n## 7. 요구 산출물 및 완료 조건\n\n- TASK-002: ART-002: 실험 기록 — 계획된 결과물: 실험 기록 / 형식: 사용자 미지정 / 위치: 아직 지정되지 않음\n- TASK-002 완료 조건: 실제 제공된 실험 내용을 기록\n\n## 8. 선행 업무 및 전달받을 자료\n\n- 해당 없음\n\n## 9. 후속 팀에 전달할 결과물\n\n- 해당 없음\n\n## 10. 확인이 필요한 사항\n\n- 입력 누락: 실험 조건과 수행 내용\n- Q-001: 한국어 초안의 주제·자료와 기록할 실험 내용은 무엇인가?\n",
+            "generated_team_prompt_sha256": "2a7251a4b58cde1993bfb193f8f2314338fb680619eed2f2b4df8aa90a53a2e0"
+          }
+        ]
+      }
+    },
+    {
+      "case_id": "E07",
+      "plan": {
+        "schema_version": "1.0",
+        "mode": "preview",
+        "original_user_prompt": "논문 분석하고 한국어 글 써줘. 모든 팀은 원문 수치를 바꾸지 마.",
+        "sources": [
+          {
+            "source_id": "USER-001",
+            "kind": "original",
+            "text": "논문 분석하고 한국어 글 써줘. 모든 팀은 원문 수치를 바꾸지 마."
+          }
+        ],
+        "project_goal": "논문 분석 및 한국어 글 작성, 모든 팀에서 원문 수치 보존",
+        "registry_snapshot": {
+          "schema_version": "1.0",
+          "registry_id": "small-lab-office-v1",
+          "source": "Existing app/SmallLab.cs Defaults() and skills/small-lab/references/teams.md; preserve the seven office teams.",
+          "coordinator": {
+            "team_id": "coordinator",
+            "name": "총괄자",
+            "role": "Manager",
+            "capacity": 1,
+            "skill_paths": [
+              "skills/small-lab/SKILL.md",
+              "skills/small-lab-task-dispatcher/SKILL.md"
+            ]
+          },
+          "teams": [
+            {
+              "team_id": "literature",
+              "name": "문헌팀",
+              "aliases": [
+                "논문 분석팀"
+              ],
+              "capacity": 3,
+              "roles": [
+                "Searcher",
+                "Scientific Reader",
+                "Mapper"
+              ],
+              "capabilities": [
+                "논문 조사 및 검색",
+                "논문 본문 및 Supporting Information 분석",
+                "과학적 주장과 근거 정리",
+                "선행연구 비교 및 레퍼런스 확보",
+                "논문 간 관계 정리"
+              ],
+              "skill_paths": [
+                "skills/small-lab/scientific-reading/SKILL.md"
+              ]
+            },
+            {
+              "team_id": "writing",
+              "name": "논문 작성팀",
+              "aliases": [
+                "글쓰기 팀"
+              ],
+              "capacity": 5,
+              "roles": [
+                "Architect",
+                "Writer",
+                "Translator",
+                "Editor",
+                "Reference"
+              ],
+              "capabilities": [
+                "문단 및 문장 구조 설계",
+                "한국어 초안 작성",
+                "영어 번역",
+                "논리 문체 용어 통일성 검토",
+                "레퍼런스 정리 및 인용 형식 통일"
+              ],
+              "skill_paths": []
+            },
+            {
+              "team_id": "figures",
+              "name": "그림 제작팀",
+              "aliases": [],
+              "capacity": 4,
+              "roles": [
+                "Planner",
+                "Origin",
+                "Corel",
+                "Reviewer"
+              ],
+              "capabilities": [
+                "그림 콘티 및 스토리라인 설계",
+                "Origin 그래프 제작",
+                "CorelDRAW 그림 제작",
+                "그림 디자인 및 시각적 통일성 검토"
+              ],
+              "skill_paths": []
+            },
+            {
+              "team_id": "presentation",
+              "name": "발표 제작팀",
+              "aliases": [
+                "PPT 제작팀"
+              ],
+              "capacity": 3,
+              "roles": [
+                "Planner",
+                "Maker",
+                "Formatter"
+              ],
+              "capabilities": [
+                "전달된 자료 및 대본 기반 콘티 구성",
+                "PPT 슬라이드 제작",
+                "정렬 및 포맷팅"
+              ],
+              "skill_paths": []
+            },
+            {
+              "team_id": "experiment",
+              "name": "실험 · 분석팀",
+              "aliases": [
+                "실험 기록팀",
+                "데이터 분석팀"
+              ],
+              "capacity": 3,
+              "roles": [
+                "Recorder",
+                "Analyst",
+                "Fitter"
+              ],
+              "capabilities": [
+                "실험 조건 정리",
+                "실험 기록 및 연구노트 작성",
+                "실험 데이터 정리 및 전처리",
+                "데이터 피팅",
+                "정량 분석 및 결과 해석"
+              ],
+              "skill_paths": []
+            },
+            {
+              "team_id": "computation",
+              "name": "계산팀",
+              "aliases": [],
+              "capacity": 3,
+              "roles": [
+                "Developer",
+                "Operator",
+                "Interpreter"
+              ],
+              "capabilities": [
+                "계산 코드 및 입력 파일 작성",
+                "계산 실행 및 중단 원인 진단과 재시작",
+                "계산 결과 해석 및 실험과 비교"
+              ],
+              "skill_paths": []
+            },
+            {
+              "team_id": "operations",
+              "name": "행정 · 일정팀",
+              "aliases": [],
+              "capacity": 3,
+              "roles": [
+                "Mail",
+                "Admin",
+                "Scheduler"
+              ],
+              "capabilities": [
+                "메일 수집 및 할 일 추출",
+                "행정 서류와 제출 요건 정리",
+                "일정과 진행 상황 보고"
+              ],
+              "skill_paths": []
+            }
+          ]
+        },
+        "requirements": [
+          {
+            "requirement_id": "REQ-001",
+            "description": "논문 분석",
+            "requirement_type": "Task",
+            "explicit_or_inferred": "explicit",
+            "source_id": "USER-001",
+            "original_source_excerpt": "논문 분석하고",
+            "additional_sources": [],
+            "inference_reason": null,
+            "scope": "linked",
+            "disposition": "represented",
+            "treatment_reason": null,
+            "superseded_by": null
+          },
+          {
+            "requirement_id": "REQ-002",
+            "description": "한국어 글 작성",
+            "requirement_type": "Task",
+            "explicit_or_inferred": "explicit",
+            "source_id": "USER-001",
+            "original_source_excerpt": "한국어 글 써줘.",
+            "additional_sources": [],
+            "inference_reason": null,
+            "scope": "linked",
+            "disposition": "represented",
+            "treatment_reason": null,
+            "superseded_by": null
+          },
+          {
+            "requirement_id": "REQ-003",
+            "description": "모든 팀에서 원문 수치 변경 금지",
+            "requirement_type": "Prohibition",
+            "explicit_or_inferred": "explicit",
+            "source_id": "USER-001",
+            "original_source_excerpt": "모든 팀은 원문 수치를 바꾸지 마.",
+            "additional_sources": [],
+            "inference_reason": null,
+            "scope": "global",
+            "disposition": "represented",
+            "treatment_reason": null,
+            "superseded_by": null
+          }
+        ],
+        "tasks": [
+          {
+            "task_id": "TASK-001",
+            "title": "논문 분석",
+            "objective": "논문 분석",
+            "explicit_or_inferred": "explicit",
+            "inference_reason": null,
+            "assigned_team_id": "literature",
+            "routing_reason": "논문 본문과 Supporting Information의 과학적 근거 분석 역량",
+            "linked_requirement_ids": [
+              "REQ-001"
+            ],
+            "inputs": [
+              {
+                "name": "분석할 논문",
+                "kind": "reference",
+                "description": "분석할 논문",
+                "location": null,
+                "producer_task_id": null,
+                "artifact_id": null
+              }
+            ],
+            "outputs": [
+              {
+                "artifact_id": "ART-001",
+                "name": "논문 분석",
+                "format": null,
+                "location": null,
+                "description": "계획된 결과물: 논문 분석"
+              }
+            ],
+            "acceptance_criteria": [
+              "논문을 분석",
+              "원문 수치를 변경하지 않음"
+            ],
+            "must_do": [],
+            "must_not_do": [],
+            "dependencies": [],
+            "unresolved_questions": [],
+            "effective_requirement_ids": [
+              "REQ-001",
+              "REQ-003"
+            ],
+            "readiness_reasons": [
+              "참조 확인 필요: 분석할 논문",
+              "Q-001: 논문과 글의 주제·자료를 제공할 수 있는가?"
+            ],
+            "status": "NeedsClarification",
+            "team_prompt_id": "PROMPT-literature"
+          },
+          {
+            "task_id": "TASK-002",
+            "title": "한국어 글",
+            "objective": "한국어 글",
+            "explicit_or_inferred": "explicit",
+            "inference_reason": null,
+            "assigned_team_id": "writing",
+            "routing_reason": "한국어 초안 작성 및 참고문헌 형식 편집 역량",
+            "linked_requirement_ids": [
+              "REQ-002"
+            ],
+            "inputs": [
+              {
+                "name": "글의 주제와 근거 자료",
+                "kind": "missing",
+                "description": "글의 주제와 근거 자료",
+                "location": null,
+                "producer_task_id": null,
+                "artifact_id": null
+              }
+            ],
+            "outputs": [
+              {
+                "artifact_id": "ART-002",
+                "name": "한국어 글",
+                "format": null,
+                "location": null,
+                "description": "계획된 결과물: 한국어 글"
+              }
+            ],
+            "acceptance_criteria": [
+              "한국어 글 작성",
+              "원문 수치를 변경하지 않음"
+            ],
+            "must_do": [],
+            "must_not_do": [],
+            "dependencies": [],
+            "unresolved_questions": [],
+            "effective_requirement_ids": [
+              "REQ-002",
+              "REQ-003"
+            ],
+            "readiness_reasons": [
+              "입력 누락: 글의 주제와 근거 자료",
+              "Q-001: 논문과 글의 주제·자료를 제공할 수 있는가?"
+            ],
+            "status": "NeedsClarification",
+            "team_prompt_id": "PROMPT-writing"
+          }
+        ],
+        "open_questions": [
+          {
+            "question_id": "Q-001",
+            "question": "논문과 글의 주제·자료를 제공할 수 있는가?",
+            "linked_requirement_ids": [
+              "REQ-001",
+              "REQ-002"
+            ],
+            "affected_task_ids": [
+              "TASK-001",
+              "TASK-002"
+            ]
+          }
+        ],
+        "coordinator_notes": [
+          "Registry: config/team-registry.json; 직원 실행 및 가용성은 확인하지 않음.",
+          "입력의 의미를 조정자가 해석한 미리보기이며 구조 검사는 의미 완전성을 보장하지 않음.",
+          "분석 결과를 사용하여 글을 쓰라는 지시가 없어 분석→작성 의존성은 추가하지 않음."
+        ],
+        "original_user_prompt_sha256": "0c6af503e936d12be2df91b92617b5f604a10b8b2ccae45b23ccf9cf84c8fcbc",
+        "registry_snapshot_sha256": "d812ead3bc9556cf1a668fb73ced8c985ed43c9a61e56e2a2ac8294ccb2bcce6",
+        "dependency_waves": [
+          [
+            "TASK-001",
+            "TASK-002"
+          ]
+        ],
+        "structural_validation": {
+          "valid": true,
+          "execution_performed": false,
+          "semantic_review_performed": false,
+          "limits": "ID·원문 인용·참조·의존성·소유권의 구조 검사만 수행함. 의도 해석, 팀 적합성, 원문 요구사항의 완전한 추출은 증명하지 않음."
+        },
+        "team_prompts": [
+          {
+            "team_prompt_id": "PROMPT-literature",
+            "assigned_team_id": "literature",
+            "task_ids": [
+              "TASK-001"
+            ],
+            "linked_requirement_ids": [
+              "REQ-001",
+              "REQ-003"
+            ],
+            "generated_team_prompt": "# 배정 미리보기 — 아직 전달·실행되지 않음\n## 1. 프로젝트 전체 목적\n\n논문 분석 및 한국어 글 작성, 모든 팀에서 원문 수치 보존\n\n## 2. 담당 팀과 배정 업무\n\n담당: 문헌팀 (literature)\n\n- TASK-001 논문 분석: 논문 분석\n  완료 조건: 논문을 분석; 원문 수치를 변경하지 않음\n\n범위: 위 업무만 담당하고 다른 팀의 산출물을 중복 제작하지 않는다. 등록된 전문 스킬의 고유 수행 방식은 존중하되 사용자 지정 조건은 우선한다.\n등록 스킬: skills/small-lab/scientific-reading/SKILL.md\n\n## 3. 관련 사용자 요구사항\n\n- REQ-001 [Task, explicit] 논문 분석\n  원문: [USER-001] 논문 분석하고\n- REQ-003 [Prohibition, explicit] 모든 팀에서 원문 수치 변경 금지\n  원문: [USER-001] 모든 팀은 원문 수치를 바꾸지 마.\n\n## 4. 입력 자료\n\n- TASK-001: 분석할 논문 (reference) — 분석할 논문\n\n## 5. 필수 준수 사항\n\n- 해당 없음\n\n## 6. 수행하지 말아야 하는 사항\n\n- REQ-003 [Prohibition, explicit] 모든 팀에서 원문 수치 변경 금지\n  원문: [USER-001] 모든 팀은 원문 수치를 바꾸지 마.\n\n## 7. 요구 산출물 및 완료 조건\n\n- TASK-001: ART-001: 논문 분석 — 계획된 결과물: 논문 분석 / 형식: 사용자 미지정 / 위치: 아직 지정되지 않음\n- TASK-001 완료 조건: 논문을 분석\n- TASK-001 완료 조건: 원문 수치를 변경하지 않음\n\n## 8. 선행 업무 및 전달받을 자료\n\n- 해당 없음\n\n## 9. 후속 팀에 전달할 결과물\n\n- 해당 없음\n\n## 10. 확인이 필요한 사항\n\n- 참조 확인 필요: 분석할 논문\n- Q-001: 논문과 글의 주제·자료를 제공할 수 있는가?\n",
+            "generated_team_prompt_sha256": "19153b23f9a9db951189b5c96a3b967106789aecd842a224104206e5151e5cc6"
+          },
+          {
+            "team_prompt_id": "PROMPT-writing",
+            "assigned_team_id": "writing",
+            "task_ids": [
+              "TASK-002"
+            ],
+            "linked_requirement_ids": [
+              "REQ-002",
+              "REQ-003"
+            ],
+            "generated_team_prompt": "# 배정 미리보기 — 아직 전달·실행되지 않음\n## 1. 프로젝트 전체 목적\n\n논문 분석 및 한국어 글 작성, 모든 팀에서 원문 수치 보존\n\n## 2. 담당 팀과 배정 업무\n\n담당: 논문 작성팀 (writing)\n\n- TASK-002 한국어 글: 한국어 글\n  완료 조건: 한국어 글 작성; 원문 수치를 변경하지 않음\n\n범위: 위 업무만 담당하고 다른 팀의 산출물을 중복 제작하지 않는다. 등록된 전문 스킬의 고유 수행 방식은 존중하되 사용자 지정 조건은 우선한다.\n등록된 전문 스킬 경로: 없음 (자동 탐색·설치하지 않음)\n\n## 3. 관련 사용자 요구사항\n\n- REQ-002 [Task, explicit] 한국어 글 작성\n  원문: [USER-001] 한국어 글 써줘.\n- REQ-003 [Prohibition, explicit] 모든 팀에서 원문 수치 변경 금지\n  원문: [USER-001] 모든 팀은 원문 수치를 바꾸지 마.\n\n## 4. 입력 자료\n\n- TASK-002: 글의 주제와 근거 자료 (missing) — 글의 주제와 근거 자료\n\n## 5. 필수 준수 사항\n\n- 해당 없음\n\n## 6. 수행하지 말아야 하는 사항\n\n- REQ-003 [Prohibition, explicit] 모든 팀에서 원문 수치 변경 금지\n  원문: [USER-001] 모든 팀은 원문 수치를 바꾸지 마.\n\n## 7. 요구 산출물 및 완료 조건\n\n- TASK-002: ART-002: 한국어 글 — 계획된 결과물: 한국어 글 / 형식: 사용자 미지정 / 위치: 아직 지정되지 않음\n- TASK-002 완료 조건: 한국어 글 작성\n- TASK-002 완료 조건: 원문 수치를 변경하지 않음\n\n## 8. 선행 업무 및 전달받을 자료\n\n- 해당 없음\n\n## 9. 후속 팀에 전달할 결과물\n\n- 해당 없음\n\n## 10. 확인이 필요한 사항\n\n- 입력 누락: 글의 주제와 근거 자료\n- Q-001: 논문과 글의 주제·자료를 제공할 수 있는가?\n",
+            "generated_team_prompt_sha256": "863bcfd81e6f5417d115a00432fd2911c49d3b7033014042f2a917c9b8587184"
+          }
+        ]
+      }
+    },
+    {
+      "case_id": "E08",
+      "plan": {
+        "schema_version": "1.0",
+        "mode": "preview",
+        "original_user_prompt": "연구노트 정리하고 발표 슬라이드도 만들어줘. 슬라이드만 파란색으로 해줘.",
+        "sources": [
+          {
+            "source_id": "USER-001",
+            "kind": "original",
+            "text": "연구노트 정리하고 발표 슬라이드도 만들어줘. 슬라이드만 파란색으로 해줘."
+          }
+        ],
+        "project_goal": "연구노트 정리와 파란색 발표 슬라이드 제작",
+        "registry_snapshot": {
+          "schema_version": "1.0",
+          "registry_id": "small-lab-office-v1",
+          "source": "Existing app/SmallLab.cs Defaults() and skills/small-lab/references/teams.md; preserve the seven office teams.",
+          "coordinator": {
+            "team_id": "coordinator",
+            "name": "총괄자",
+            "role": "Manager",
+            "capacity": 1,
+            "skill_paths": [
+              "skills/small-lab/SKILL.md",
+              "skills/small-lab-task-dispatcher/SKILL.md"
+            ]
+          },
+          "teams": [
+            {
+              "team_id": "literature",
+              "name": "문헌팀",
+              "aliases": [
+                "논문 분석팀"
+              ],
+              "capacity": 3,
+              "roles": [
+                "Searcher",
+                "Scientific Reader",
+                "Mapper"
+              ],
+              "capabilities": [
+                "논문 조사 및 검색",
+                "논문 본문 및 Supporting Information 분석",
+                "과학적 주장과 근거 정리",
+                "선행연구 비교 및 레퍼런스 확보",
+                "논문 간 관계 정리"
+              ],
+              "skill_paths": [
+                "skills/small-lab/scientific-reading/SKILL.md"
+              ]
+            },
+            {
+              "team_id": "writing",
+              "name": "논문 작성팀",
+              "aliases": [
+                "글쓰기 팀"
+              ],
+              "capacity": 5,
+              "roles": [
+                "Architect",
+                "Writer",
+                "Translator",
+                "Editor",
+                "Reference"
+              ],
+              "capabilities": [
+                "문단 및 문장 구조 설계",
+                "한국어 초안 작성",
+                "영어 번역",
+                "논리 문체 용어 통일성 검토",
+                "레퍼런스 정리 및 인용 형식 통일"
+              ],
+              "skill_paths": []
+            },
+            {
+              "team_id": "figures",
+              "name": "그림 제작팀",
+              "aliases": [],
+              "capacity": 4,
+              "roles": [
+                "Planner",
+                "Origin",
+                "Corel",
+                "Reviewer"
+              ],
+              "capabilities": [
+                "그림 콘티 및 스토리라인 설계",
+                "Origin 그래프 제작",
+                "CorelDRAW 그림 제작",
+                "그림 디자인 및 시각적 통일성 검토"
+              ],
+              "skill_paths": []
+            },
+            {
+              "team_id": "presentation",
+              "name": "발표 제작팀",
+              "aliases": [
+                "PPT 제작팀"
+              ],
+              "capacity": 3,
+              "roles": [
+                "Planner",
+                "Maker",
+                "Formatter"
+              ],
+              "capabilities": [
+                "전달된 자료 및 대본 기반 콘티 구성",
+                "PPT 슬라이드 제작",
+                "정렬 및 포맷팅"
+              ],
+              "skill_paths": []
+            },
+            {
+              "team_id": "experiment",
+              "name": "실험 · 분석팀",
+              "aliases": [
+                "실험 기록팀",
+                "데이터 분석팀"
+              ],
+              "capacity": 3,
+              "roles": [
+                "Recorder",
+                "Analyst",
+                "Fitter"
+              ],
+              "capabilities": [
+                "실험 조건 정리",
+                "실험 기록 및 연구노트 작성",
+                "실험 데이터 정리 및 전처리",
+                "데이터 피팅",
+                "정량 분석 및 결과 해석"
+              ],
+              "skill_paths": []
+            },
+            {
+              "team_id": "computation",
+              "name": "계산팀",
+              "aliases": [],
+              "capacity": 3,
+              "roles": [
+                "Developer",
+                "Operator",
+                "Interpreter"
+              ],
+              "capabilities": [
+                "계산 코드 및 입력 파일 작성",
+                "계산 실행 및 중단 원인 진단과 재시작",
+                "계산 결과 해석 및 실험과 비교"
+              ],
+              "skill_paths": []
+            },
+            {
+              "team_id": "operations",
+              "name": "행정 · 일정팀",
+              "aliases": [],
+              "capacity": 3,
+              "roles": [
+                "Mail",
+                "Admin",
+                "Scheduler"
+              ],
+              "capabilities": [
+                "메일 수집 및 할 일 추출",
+                "행정 서류와 제출 요건 정리",
+                "일정과 진행 상황 보고"
+              ],
+              "skill_paths": []
+            }
+          ]
+        },
+        "requirements": [
+          {
+            "requirement_id": "REQ-001",
+            "description": "연구노트 정리",
+            "requirement_type": "Task",
+            "explicit_or_inferred": "explicit",
+            "source_id": "USER-001",
+            "original_source_excerpt": "연구노트 정리하고",
+            "additional_sources": [],
+            "inference_reason": null,
+            "scope": "linked",
+            "disposition": "represented",
+            "treatment_reason": null,
+            "superseded_by": null
+          },
+          {
+            "requirement_id": "REQ-002",
+            "description": "발표 슬라이드 제작",
+            "requirement_type": "Task",
+            "explicit_or_inferred": "explicit",
+            "source_id": "USER-001",
+            "original_source_excerpt": "발표 슬라이드도 만들어줘.",
+            "additional_sources": [],
+            "inference_reason": null,
+            "scope": "linked",
+            "disposition": "represented",
+            "treatment_reason": null,
+            "superseded_by": null
+          },
+          {
+            "requirement_id": "REQ-003",
+            "description": "슬라이드에만 파란색 적용",
+            "requirement_type": "Preference",
+            "explicit_or_inferred": "explicit",
+            "source_id": "USER-001",
+            "original_source_excerpt": "슬라이드만 파란색으로 해줘.",
+            "additional_sources": [],
+            "inference_reason": null,
+            "scope": "linked",
+            "disposition": "represented",
+            "treatment_reason": null,
+            "superseded_by": null
+          }
+        ],
+        "tasks": [
+          {
+            "task_id": "TASK-001",
+            "title": "연구노트 정리",
+            "objective": "연구노트 정리",
+            "explicit_or_inferred": "explicit",
+            "inference_reason": null,
+            "assigned_team_id": "experiment",
+            "routing_reason": "연구노트 기록 및 실험 데이터 피팅 역량",
+            "linked_requirement_ids": [
+              "REQ-001"
+            ],
+            "inputs": [
+              {
+                "name": "정리할 연구노트",
+                "kind": "reference",
+                "description": "정리할 연구노트",
+                "location": null,
+                "producer_task_id": null,
+                "artifact_id": null
+              }
+            ],
+            "outputs": [
+              {
+                "artifact_id": "ART-001",
+                "name": "연구노트 정리",
+                "format": null,
+                "location": null,
+                "description": "계획된 결과물: 연구노트 정리"
+              }
+            ],
+            "acceptance_criteria": [
+              "원자료 연구노트를 정리"
+            ],
+            "must_do": [],
+            "must_not_do": [],
+            "dependencies": [],
+            "unresolved_questions": [],
+            "effective_requirement_ids": [
+              "REQ-001"
+            ],
+            "readiness_reasons": [
+              "참조 확인 필요: 정리할 연구노트",
+              "Q-001: 정리할 연구노트와 발표 자료·주제는 무엇인가?"
+            ],
+            "status": "NeedsClarification",
+            "team_prompt_id": "PROMPT-experiment"
+          },
+          {
+            "task_id": "TASK-002",
+            "title": "파란색 발표 슬라이드",
+            "objective": "파란색 발표 슬라이드",
+            "explicit_or_inferred": "explicit",
+            "inference_reason": null,
+            "assigned_team_id": "presentation",
+            "routing_reason": "전달 자료를 바탕으로 발표 슬라이드 제작 역량",
+            "linked_requirement_ids": [
+              "REQ-002",
+              "REQ-003"
+            ],
+            "inputs": [
+              {
+                "name": "발표 주제와 자료",
+                "kind": "missing",
+                "description": "발표 주제와 자료",
+                "location": null,
+                "producer_task_id": null,
+                "artifact_id": null
+              }
+            ],
+            "outputs": [
+              {
+                "artifact_id": "ART-002",
+                "name": "파란색 발표 슬라이드",
+                "format": null,
+                "location": null,
+                "description": "계획된 결과물: 파란색 발표 슬라이드"
+              }
+            ],
+            "acceptance_criteria": [
+              "발표 슬라이드를 제작",
+              "슬라이드에 파란색 적용"
+            ],
+            "must_do": [],
+            "must_not_do": [],
+            "dependencies": [],
+            "unresolved_questions": [],
+            "effective_requirement_ids": [
+              "REQ-002",
+              "REQ-003"
+            ],
+            "readiness_reasons": [
+              "입력 누락: 발표 주제와 자료",
+              "Q-001: 정리할 연구노트와 발표 자료·주제는 무엇인가?"
+            ],
+            "status": "NeedsClarification",
+            "team_prompt_id": "PROMPT-presentation"
+          }
+        ],
+        "open_questions": [
+          {
+            "question_id": "Q-001",
+            "question": "정리할 연구노트와 발표 자료·주제는 무엇인가?",
+            "linked_requirement_ids": [
+              "REQ-001",
+              "REQ-002"
+            ],
+            "affected_task_ids": [
+              "TASK-001",
+              "TASK-002"
+            ]
+          }
+        ],
+        "coordinator_notes": [
+          "Registry: config/team-registry.json; 직원 실행 및 가용성은 확인하지 않음.",
+          "입력의 의미를 조정자가 해석한 미리보기이며 구조 검사는 의미 완전성을 보장하지 않음.",
+          "파란색 선호는 슬라이드에만 적용. 연구노트 정리 결과로 슬라이드를 만든다는 명시가 없어 의존성을 추가하지 않음."
+        ],
+        "original_user_prompt_sha256": "ce8ff0bd56fda62fea788d9f02e46d76b5720ffb2db5e72efdfc708594a686c8",
+        "registry_snapshot_sha256": "d812ead3bc9556cf1a668fb73ced8c985ed43c9a61e56e2a2ac8294ccb2bcce6",
+        "dependency_waves": [
+          [
+            "TASK-001",
+            "TASK-002"
+          ]
+        ],
+        "structural_validation": {
+          "valid": true,
+          "execution_performed": false,
+          "semantic_review_performed": false,
+          "limits": "ID·원문 인용·참조·의존성·소유권의 구조 검사만 수행함. 의도 해석, 팀 적합성, 원문 요구사항의 완전한 추출은 증명하지 않음."
+        },
+        "team_prompts": [
+          {
+            "team_prompt_id": "PROMPT-presentation",
+            "assigned_team_id": "presentation",
+            "task_ids": [
+              "TASK-002"
+            ],
+            "linked_requirement_ids": [
+              "REQ-002",
+              "REQ-003"
+            ],
+            "generated_team_prompt": "# 배정 미리보기 — 아직 전달·실행되지 않음\n## 1. 프로젝트 전체 목적\n\n연구노트 정리와 파란색 발표 슬라이드 제작\n\n## 2. 담당 팀과 배정 업무\n\n담당: 발표 제작팀 (presentation)\n\n- TASK-002 파란색 발표 슬라이드: 파란색 발표 슬라이드\n  완료 조건: 발표 슬라이드를 제작; 슬라이드에 파란색 적용\n\n범위: 위 업무만 담당하고 다른 팀의 산출물을 중복 제작하지 않는다. 등록된 전문 스킬의 고유 수행 방식은 존중하되 사용자 지정 조건은 우선한다.\n등록된 전문 스킬 경로: 없음 (자동 탐색·설치하지 않음)\n\n## 3. 관련 사용자 요구사항\n\n- REQ-002 [Task, explicit] 발표 슬라이드 제작\n  원문: [USER-001] 발표 슬라이드도 만들어줘.\n- REQ-003 [Preference, explicit] 슬라이드에만 파란색 적용\n  원문: [USER-001] 슬라이드만 파란색으로 해줘.\n\n## 4. 입력 자료\n\n- TASK-002: 발표 주제와 자료 (missing) — 발표 주제와 자료\n\n## 5. 필수 준수 사항\n\n- 해당 없음\n\n## 6. 수행하지 말아야 하는 사항\n\n- 해당 없음\n\n## 7. 요구 산출물 및 완료 조건\n\n- TASK-002: ART-002: 파란색 발표 슬라이드 — 계획된 결과물: 파란색 발표 슬라이드 / 형식: 사용자 미지정 / 위치: 아직 지정되지 않음\n- TASK-002 완료 조건: 발표 슬라이드를 제작\n- TASK-002 완료 조건: 슬라이드에 파란색 적용\n\n## 8. 선행 업무 및 전달받을 자료\n\n- 해당 없음\n\n## 9. 후속 팀에 전달할 결과물\n\n- 해당 없음\n\n## 10. 확인이 필요한 사항\n\n- 입력 누락: 발표 주제와 자료\n- Q-001: 정리할 연구노트와 발표 자료·주제는 무엇인가?\n",
+            "generated_team_prompt_sha256": "b264345bc76b5a70b82edf2189db5fbb70202c9c71c062342c864091ec33ade7"
+          },
+          {
+            "team_prompt_id": "PROMPT-experiment",
+            "assigned_team_id": "experiment",
+            "task_ids": [
+              "TASK-001"
+            ],
+            "linked_requirement_ids": [
+              "REQ-001"
+            ],
+            "generated_team_prompt": "# 배정 미리보기 — 아직 전달·실행되지 않음\n## 1. 프로젝트 전체 목적\n\n연구노트 정리와 파란색 발표 슬라이드 제작\n\n## 2. 담당 팀과 배정 업무\n\n담당: 실험 · 분석팀 (experiment)\n\n- TASK-001 연구노트 정리: 연구노트 정리\n  완료 조건: 원자료 연구노트를 정리\n\n범위: 위 업무만 담당하고 다른 팀의 산출물을 중복 제작하지 않는다. 등록된 전문 스킬의 고유 수행 방식은 존중하되 사용자 지정 조건은 우선한다.\n등록된 전문 스킬 경로: 없음 (자동 탐색·설치하지 않음)\n\n## 3. 관련 사용자 요구사항\n\n- REQ-001 [Task, explicit] 연구노트 정리\n  원문: [USER-001] 연구노트 정리하고\n\n## 4. 입력 자료\n\n- TASK-001: 정리할 연구노트 (reference) — 정리할 연구노트\n\n## 5. 필수 준수 사항\n\n- 해당 없음\n\n## 6. 수행하지 말아야 하는 사항\n\n- 해당 없음\n\n## 7. 요구 산출물 및 완료 조건\n\n- TASK-001: ART-001: 연구노트 정리 — 계획된 결과물: 연구노트 정리 / 형식: 사용자 미지정 / 위치: 아직 지정되지 않음\n- TASK-001 완료 조건: 원자료 연구노트를 정리\n\n## 8. 선행 업무 및 전달받을 자료\n\n- 해당 없음\n\n## 9. 후속 팀에 전달할 결과물\n\n- 해당 없음\n\n## 10. 확인이 필요한 사항\n\n- 참조 확인 필요: 정리할 연구노트\n- Q-001: 정리할 연구노트와 발표 자료·주제는 무엇인가?\n",
+            "generated_team_prompt_sha256": "beb1e21214a1ae4d9278f13d872407bbb8137ab183f2f7511a7b5314fb644772"
+          }
+        ]
+      }
+    },
+    {
+      "case_id": "E09",
+      "plan": {
+        "schema_version": "1.0",
+        "mode": "preview",
+        "original_user_prompt": "한국어 글을 다듬되 영어 번역은 하지 마. 새 레퍼런스 검색도 하지 마.",
+        "sources": [
+          {
+            "source_id": "USER-001",
+            "kind": "original",
+            "text": "한국어 글을 다듬되 영어 번역은 하지 마. 새 레퍼런스 검색도 하지 마."
+          }
+        ],
+        "project_goal": "한국어 원고를 다듬되 영어 번역과 새 레퍼런스 검색은 하지 않는다.",
+        "registry_snapshot": {
+          "schema_version": "1.0",
+          "registry_id": "small-lab-office-v1",
+          "source": "Existing app/SmallLab.cs Defaults() and skills/small-lab/references/teams.md; preserve the seven office teams.",
+          "coordinator": {
+            "team_id": "coordinator",
+            "name": "총괄자",
+            "role": "Manager",
+            "capacity": 1,
+            "skill_paths": [
+              "skills/small-lab/SKILL.md",
+              "skills/small-lab-task-dispatcher/SKILL.md"
+            ]
+          },
+          "teams": [
+            {
+              "team_id": "literature",
+              "name": "문헌팀",
+              "aliases": [
+                "논문 분석팀"
+              ],
+              "capacity": 3,
+              "roles": [
+                "Searcher",
+                "Scientific Reader",
+                "Mapper"
+              ],
+              "capabilities": [
+                "논문 조사 및 검색",
+                "논문 본문 및 Supporting Information 분석",
+                "과학적 주장과 근거 정리",
+                "선행연구 비교 및 레퍼런스 확보",
+                "논문 간 관계 정리"
+              ],
+              "skill_paths": [
+                "skills/small-lab/scientific-reading/SKILL.md"
+              ]
+            },
+            {
+              "team_id": "writing",
+              "name": "논문 작성팀",
+              "aliases": [
+                "글쓰기 팀"
+              ],
+              "capacity": 5,
+              "roles": [
+                "Architect",
+                "Writer",
+                "Translator",
+                "Editor",
+                "Reference"
+              ],
+              "capabilities": [
+                "문단 및 문장 구조 설계",
+                "한국어 초안 작성",
+                "영어 번역",
+                "논리 문체 용어 통일성 검토",
+                "레퍼런스 정리 및 인용 형식 통일"
+              ],
+              "skill_paths": []
+            },
+            {
+              "team_id": "figures",
+              "name": "그림 제작팀",
+              "aliases": [],
+              "capacity": 4,
+              "roles": [
+                "Planner",
+                "Origin",
+                "Corel",
+                "Reviewer"
+              ],
+              "capabilities": [
+                "그림 콘티 및 스토리라인 설계",
+                "Origin 그래프 제작",
+                "CorelDRAW 그림 제작",
+                "그림 디자인 및 시각적 통일성 검토"
+              ],
+              "skill_paths": []
+            },
+            {
+              "team_id": "presentation",
+              "name": "발표 제작팀",
+              "aliases": [
+                "PPT 제작팀"
+              ],
+              "capacity": 3,
+              "roles": [
+                "Planner",
+                "Maker",
+                "Formatter"
+              ],
+              "capabilities": [
+                "전달된 자료 및 대본 기반 콘티 구성",
+                "PPT 슬라이드 제작",
+                "정렬 및 포맷팅"
+              ],
+              "skill_paths": []
+            },
+            {
+              "team_id": "experiment",
+              "name": "실험 · 분석팀",
+              "aliases": [
+                "실험 기록팀",
+                "데이터 분석팀"
+              ],
+              "capacity": 3,
+              "roles": [
+                "Recorder",
+                "Analyst",
+                "Fitter"
+              ],
+              "capabilities": [
+                "실험 조건 정리",
+                "실험 기록 및 연구노트 작성",
+                "실험 데이터 정리 및 전처리",
+                "데이터 피팅",
+                "정량 분석 및 결과 해석"
+              ],
+              "skill_paths": []
+            },
+            {
+              "team_id": "computation",
+              "name": "계산팀",
+              "aliases": [],
+              "capacity": 3,
+              "roles": [
+                "Developer",
+                "Operator",
+                "Interpreter"
+              ],
+              "capabilities": [
+                "계산 코드 및 입력 파일 작성",
+                "계산 실행 및 중단 원인 진단과 재시작",
+                "계산 결과 해석 및 실험과 비교"
+              ],
+              "skill_paths": []
+            },
+            {
+              "team_id": "operations",
+              "name": "행정 · 일정팀",
+              "aliases": [],
+              "capacity": 3,
+              "roles": [
+                "Mail",
+                "Admin",
+                "Scheduler"
+              ],
+              "capabilities": [
+                "메일 수집 및 할 일 추출",
+                "행정 서류와 제출 요건 정리",
+                "일정과 진행 상황 보고"
+              ],
+              "skill_paths": []
+            }
+          ]
+        },
+        "requirements": [
+          {
+            "requirement_id": "REQ-001",
+            "description": "한국어 글을 다듬는다.",
+            "requirement_type": "Task",
+            "explicit_or_inferred": "explicit",
+            "source_id": "USER-001",
+            "original_source_excerpt": "한국어 글을 다듬되",
+            "additional_sources": [],
+            "inference_reason": null,
+            "scope": "linked",
+            "disposition": "represented",
+            "treatment_reason": null,
+            "superseded_by": null
+          },
+          {
+            "requirement_id": "REQ-002",
+            "description": "영어 번역을 하지 않는다.",
+            "requirement_type": "Prohibition",
+            "explicit_or_inferred": "explicit",
+            "source_id": "USER-001",
+            "original_source_excerpt": "영어 번역은 하지 마.",
+            "additional_sources": [],
+            "inference_reason": null,
+            "scope": "global",
+            "disposition": "represented",
+            "treatment_reason": null,
+            "superseded_by": null
+          },
+          {
+            "requirement_id": "REQ-003",
+            "description": "새 레퍼런스를 검색하지 않는다.",
+            "requirement_type": "Prohibition",
+            "explicit_or_inferred": "explicit",
+            "source_id": "USER-001",
+            "original_source_excerpt": "새 레퍼런스 검색도 하지 마.",
+            "additional_sources": [],
+            "inference_reason": null,
+            "scope": "global",
+            "disposition": "represented",
+            "treatment_reason": null,
+            "superseded_by": null
+          }
+        ],
+        "tasks": [
+          {
+            "task_id": "TASK-001",
+            "title": "한국어 원고 다듬기",
+            "objective": "한국어 원고 다듬기",
+            "explicit_or_inferred": "explicit",
+            "inference_reason": null,
+            "assigned_team_id": "writing",
+            "routing_reason": "원고 편집은 writing의 역할이다.",
+            "linked_requirement_ids": [
+              "REQ-001",
+              "REQ-002",
+              "REQ-003"
+            ],
+            "inputs": [
+              {
+                "name": "한국어 원고",
+                "kind": "missing",
+                "location": null,
+                "producer_task_id": null,
+                "artifact_id": null,
+                "description": "다듬을 원고의 내용과 위치가 제공되지 않았다."
+              }
+            ],
+            "outputs": [
+              {
+                "artifact_id": "ART-001",
+                "name": "한국어 원고 다듬기 결과물",
+                "format": null,
+                "location": null,
+                "description": "한국어 원고 다듬기를 완료한 후 생성할 예정인 산출물"
+              }
+            ],
+            "acceptance_criteria": [
+              "한국어 원고를 다듬은 결과가 있다.",
+              "영어 번역과 새 레퍼런스 검색이 포함되지 않는다."
+            ],
+            "must_do": [],
+            "must_not_do": [
+              "영어 번역 금지",
+              "새 레퍼런스 검색 금지"
+            ],
+            "dependencies": [],
+            "unresolved_questions": [],
+            "effective_requirement_ids": [
+              "REQ-001",
+              "REQ-002",
+              "REQ-003"
+            ],
+            "readiness_reasons": [
+              "입력 누락: 한국어 원고",
+              "Q-001: 다듬을 한국어 원고는 무엇인가?"
+            ],
+            "status": "NeedsClarification",
+            "team_prompt_id": "PROMPT-writing"
+          }
+        ],
+        "open_questions": [
+          {
+            "question_id": "Q-001",
+            "question": "다듬을 한국어 원고는 무엇인가?",
+            "linked_requirement_ids": [
+              "REQ-001"
+            ],
+            "affected_task_ids": [
+              "TASK-001"
+            ]
+          }
+        ],
+        "coordinator_notes": [
+          "Registry source path: config/team-registry.json",
+          "실제 직원 배치와 실행 가능 인력은 확인하지 않았으며 업무는 실행하지 않았다."
+        ],
+        "original_user_prompt_sha256": "735ff3e506b2b31ef7e32f462b2e4b8131fcce53034eb6e8bc77e1d512b62353",
+        "registry_snapshot_sha256": "d812ead3bc9556cf1a668fb73ced8c985ed43c9a61e56e2a2ac8294ccb2bcce6",
+        "dependency_waves": [
+          [
+            "TASK-001"
+          ]
+        ],
+        "structural_validation": {
+          "valid": true,
+          "execution_performed": false,
+          "semantic_review_performed": false,
+          "limits": "ID·원문 인용·참조·의존성·소유권의 구조 검사만 수행함. 의도 해석, 팀 적합성, 원문 요구사항의 완전한 추출은 증명하지 않음."
+        },
+        "team_prompts": [
+          {
+            "team_prompt_id": "PROMPT-writing",
+            "assigned_team_id": "writing",
+            "task_ids": [
+              "TASK-001"
+            ],
+            "linked_requirement_ids": [
+              "REQ-001",
+              "REQ-002",
+              "REQ-003"
+            ],
+            "generated_team_prompt": "# 배정 미리보기 — 아직 전달·실행되지 않음\n## 1. 프로젝트 전체 목적\n\n한국어 원고를 다듬되 영어 번역과 새 레퍼런스 검색은 하지 않는다.\n\n## 2. 담당 팀과 배정 업무\n\n담당: 논문 작성팀 (writing)\n\n- TASK-001 한국어 원고 다듬기: 한국어 원고 다듬기\n  완료 조건: 한국어 원고를 다듬은 결과가 있다.; 영어 번역과 새 레퍼런스 검색이 포함되지 않는다.\n\n범위: 위 업무만 담당하고 다른 팀의 산출물을 중복 제작하지 않는다. 등록된 전문 스킬의 고유 수행 방식은 존중하되 사용자 지정 조건은 우선한다.\n등록된 전문 스킬 경로: 없음 (자동 탐색·설치하지 않음)\n\n## 3. 관련 사용자 요구사항\n\n- REQ-001 [Task, explicit] 한국어 글을 다듬는다.\n  원문: [USER-001] 한국어 글을 다듬되\n- REQ-002 [Prohibition, explicit] 영어 번역을 하지 않는다.\n  원문: [USER-001] 영어 번역은 하지 마.\n- REQ-003 [Prohibition, explicit] 새 레퍼런스를 검색하지 않는다.\n  원문: [USER-001] 새 레퍼런스 검색도 하지 마.\n\n## 4. 입력 자료\n\n- TASK-001: 한국어 원고 (missing) — 다듬을 원고의 내용과 위치가 제공되지 않았다.\n\n## 5. 필수 준수 사항\n\n- 해당 없음\n\n## 6. 수행하지 말아야 하는 사항\n\n- REQ-002 [Prohibition, explicit] 영어 번역을 하지 않는다.\n  원문: [USER-001] 영어 번역은 하지 마.\n- REQ-003 [Prohibition, explicit] 새 레퍼런스를 검색하지 않는다.\n  원문: [USER-001] 새 레퍼런스 검색도 하지 마.\n- TASK-001: 영어 번역 금지\n- TASK-001: 새 레퍼런스 검색 금지\n\n## 7. 요구 산출물 및 완료 조건\n\n- TASK-001: ART-001: 한국어 원고 다듬기 결과물 — 한국어 원고 다듬기를 완료한 후 생성할 예정인 산출물 / 형식: 사용자 미지정 / 위치: 아직 지정되지 않음\n- TASK-001 완료 조건: 한국어 원고를 다듬은 결과가 있다.\n- TASK-001 완료 조건: 영어 번역과 새 레퍼런스 검색이 포함되지 않는다.\n\n## 8. 선행 업무 및 전달받을 자료\n\n- 해당 없음\n\n## 9. 후속 팀에 전달할 결과물\n\n- 해당 없음\n\n## 10. 확인이 필요한 사항\n\n- 입력 누락: 한국어 원고\n- Q-001: 다듬을 한국어 원고는 무엇인가?\n",
+            "generated_team_prompt_sha256": "e2b461dab203ce103f9de35e46b20491e8bf40859ede8d9816754b7b41aa3ce5"
+          }
+        ]
+      }
+    },
+    {
+      "case_id": "E10",
+      "plan": {
+        "schema_version": "1.0",
+        "mode": "preview",
+        "original_user_prompt": "주어진 데이터로 Origin 그래프 그리고 CorelDRAW로 패널을 조립해줘.",
+        "sources": [
+          {
+            "source_id": "USER-001",
+            "kind": "original",
+            "text": "주어진 데이터로 Origin 그래프 그리고 CorelDRAW로 패널을 조립해줘."
+          }
+        ],
+        "project_goal": "데이터로 Origin 그래프를 만들고 CorelDRAW에서 패널을 조립한다.",
+        "registry_snapshot": {
+          "schema_version": "1.0",
+          "registry_id": "small-lab-office-v1",
+          "source": "Existing app/SmallLab.cs Defaults() and skills/small-lab/references/teams.md; preserve the seven office teams.",
+          "coordinator": {
+            "team_id": "coordinator",
+            "name": "총괄자",
+            "role": "Manager",
+            "capacity": 1,
+            "skill_paths": [
+              "skills/small-lab/SKILL.md",
+              "skills/small-lab-task-dispatcher/SKILL.md"
+            ]
+          },
+          "teams": [
+            {
+              "team_id": "literature",
+              "name": "문헌팀",
+              "aliases": [
+                "논문 분석팀"
+              ],
+              "capacity": 3,
+              "roles": [
+                "Searcher",
+                "Scientific Reader",
+                "Mapper"
+              ],
+              "capabilities": [
+                "논문 조사 및 검색",
+                "논문 본문 및 Supporting Information 분석",
+                "과학적 주장과 근거 정리",
+                "선행연구 비교 및 레퍼런스 확보",
+                "논문 간 관계 정리"
+              ],
+              "skill_paths": [
+                "skills/small-lab/scientific-reading/SKILL.md"
+              ]
+            },
+            {
+              "team_id": "writing",
+              "name": "논문 작성팀",
+              "aliases": [
+                "글쓰기 팀"
+              ],
+              "capacity": 5,
+              "roles": [
+                "Architect",
+                "Writer",
+                "Translator",
+                "Editor",
+                "Reference"
+              ],
+              "capabilities": [
+                "문단 및 문장 구조 설계",
+                "한국어 초안 작성",
+                "영어 번역",
+                "논리 문체 용어 통일성 검토",
+                "레퍼런스 정리 및 인용 형식 통일"
+              ],
+              "skill_paths": []
+            },
+            {
+              "team_id": "figures",
+              "name": "그림 제작팀",
+              "aliases": [],
+              "capacity": 4,
+              "roles": [
+                "Planner",
+                "Origin",
+                "Corel",
+                "Reviewer"
+              ],
+              "capabilities": [
+                "그림 콘티 및 스토리라인 설계",
+                "Origin 그래프 제작",
+                "CorelDRAW 그림 제작",
+                "그림 디자인 및 시각적 통일성 검토"
+              ],
+              "skill_paths": []
+            },
+            {
+              "team_id": "presentation",
+              "name": "발표 제작팀",
+              "aliases": [
+                "PPT 제작팀"
+              ],
+              "capacity": 3,
+              "roles": [
+                "Planner",
+                "Maker",
+                "Formatter"
+              ],
+              "capabilities": [
+                "전달된 자료 및 대본 기반 콘티 구성",
+                "PPT 슬라이드 제작",
+                "정렬 및 포맷팅"
+              ],
+              "skill_paths": []
+            },
+            {
+              "team_id": "experiment",
+              "name": "실험 · 분석팀",
+              "aliases": [
+                "실험 기록팀",
+                "데이터 분석팀"
+              ],
+              "capacity": 3,
+              "roles": [
+                "Recorder",
+                "Analyst",
+                "Fitter"
+              ],
+              "capabilities": [
+                "실험 조건 정리",
+                "실험 기록 및 연구노트 작성",
+                "실험 데이터 정리 및 전처리",
+                "데이터 피팅",
+                "정량 분석 및 결과 해석"
+              ],
+              "skill_paths": []
+            },
+            {
+              "team_id": "computation",
+              "name": "계산팀",
+              "aliases": [],
+              "capacity": 3,
+              "roles": [
+                "Developer",
+                "Operator",
+                "Interpreter"
+              ],
+              "capabilities": [
+                "계산 코드 및 입력 파일 작성",
+                "계산 실행 및 중단 원인 진단과 재시작",
+                "계산 결과 해석 및 실험과 비교"
+              ],
+              "skill_paths": []
+            },
+            {
+              "team_id": "operations",
+              "name": "행정 · 일정팀",
+              "aliases": [],
+              "capacity": 3,
+              "roles": [
+                "Mail",
+                "Admin",
+                "Scheduler"
+              ],
+              "capabilities": [
+                "메일 수집 및 할 일 추출",
+                "행정 서류와 제출 요건 정리",
+                "일정과 진행 상황 보고"
+              ],
+              "skill_paths": []
+            }
+          ]
+        },
+        "requirements": [
+          {
+            "requirement_id": "REQ-001",
+            "description": "주어진 데이터를 사용해 Origin에서 그래프를 만든다.",
+            "requirement_type": "Task",
+            "explicit_or_inferred": "explicit",
+            "source_id": "USER-001",
+            "original_source_excerpt": "주어진 데이터로 Origin 그래프 그리고",
+            "additional_sources": [],
+            "inference_reason": null,
+            "scope": "linked",
+            "disposition": "represented",
+            "treatment_reason": null,
+            "superseded_by": null
+          },
+          {
+            "requirement_id": "REQ-002",
+            "description": "그래프 제작에 Origin을 사용한다.",
+            "requirement_type": "Constraint",
+            "explicit_or_inferred": "explicit",
+            "source_id": "USER-001",
+            "original_source_excerpt": "Origin",
+            "additional_sources": [],
+            "inference_reason": null,
+            "scope": "linked",
+            "disposition": "represented",
+            "treatment_reason": null,
+            "superseded_by": null
+          },
+          {
+            "requirement_id": "REQ-003",
+            "description": "CorelDRAW에서 그래프 패널을 조립한다.",
+            "requirement_type": "Task",
+            "explicit_or_inferred": "explicit",
+            "source_id": "USER-001",
+            "original_source_excerpt": "CorelDRAW로 패널을 조립해줘.",
+            "additional_sources": [],
+            "inference_reason": null,
+            "scope": "linked",
+            "disposition": "represented",
+            "treatment_reason": null,
+            "superseded_by": null
+          },
+          {
+            "requirement_id": "REQ-004",
+            "description": "패널 조립에 CorelDRAW를 사용한다.",
+            "requirement_type": "Constraint",
+            "explicit_or_inferred": "explicit",
+            "source_id": "USER-001",
+            "original_source_excerpt": "CorelDRAW",
+            "additional_sources": [],
+            "inference_reason": null,
+            "scope": "linked",
+            "disposition": "represented",
+            "treatment_reason": null,
+            "superseded_by": null
+          }
+        ],
+        "tasks": [
+          {
+            "task_id": "TASK-001",
+            "title": "Origin 그래프 제작과 CorelDRAW 패널 조립",
+            "objective": "Origin 그래프 제작과 CorelDRAW 패널 조립",
+            "explicit_or_inferred": "explicit",
+            "inference_reason": null,
+            "assigned_team_id": "figures",
+            "routing_reason": "Origin 그래프와 CorelDRAW 조립 모두 figures의 동일 결과물 제작 역량이다.",
+            "linked_requirement_ids": [
+              "REQ-001",
+              "REQ-002",
+              "REQ-003",
+              "REQ-004"
+            ],
+            "inputs": [
+              {
+                "name": "주어진 데이터",
+                "kind": "reference",
+                "location": null,
+                "producer_task_id": null,
+                "artifact_id": null,
+                "description": "사용자가 언급한 데이터이지만 파일과 위치는 확인되지 않았다."
+              }
+            ],
+            "outputs": [
+              {
+                "artifact_id": "ART-001",
+                "name": "Origin 그래프 제작과 CorelDRAW 패널 조립 결과물",
+                "format": null,
+                "location": null,
+                "description": "Origin 그래프 제작과 CorelDRAW 패널 조립를 완료한 후 생성할 예정인 산출물"
+              }
+            ],
+            "acceptance_criteria": [
+              "Origin에서 데이터 그래프를 제작한다.",
+              "제작한 그래프를 CorelDRAW에서 패널로 조립한 결과가 있다."
+            ],
+            "must_do": [
+              "Origin 그래프를 만든 뒤 CorelDRAW에서 패널을 조립한다."
+            ],
+            "must_not_do": [],
+            "dependencies": [],
+            "unresolved_questions": [],
+            "effective_requirement_ids": [
+              "REQ-001",
+              "REQ-002",
+              "REQ-003",
+              "REQ-004"
+            ],
+            "readiness_reasons": [
+              "참조 확인 필요: 주어진 데이터",
+              "Q-001: 사용할 데이터 파일과 위치는 무엇인가?"
+            ],
+            "status": "NeedsClarification",
+            "team_prompt_id": "PROMPT-figures"
+          }
+        ],
+        "open_questions": [
+          {
+            "question_id": "Q-001",
+            "question": "사용할 데이터 파일과 위치는 무엇인가?",
+            "linked_requirement_ids": [
+              "REQ-001"
+            ],
+            "affected_task_ids": [
+              "TASK-001"
+            ]
+          }
+        ],
+        "coordinator_notes": [
+          "Registry source path: config/team-registry.json",
+          "실제 직원 배치와 실행 가능 인력은 확인하지 않았으며 업무는 실행하지 않았다.",
+          "그래프와 조립은 하나의 그림 결과물 제작 과정이므로 같은 팀의 한 작업으로 통합했다."
+        ],
+        "original_user_prompt_sha256": "4d9f7cc6cea3c67f79c266e0a785024b2caa354ae1c5f6d470b33976cbdc887a",
+        "registry_snapshot_sha256": "d812ead3bc9556cf1a668fb73ced8c985ed43c9a61e56e2a2ac8294ccb2bcce6",
+        "dependency_waves": [
+          [
+            "TASK-001"
+          ]
+        ],
+        "structural_validation": {
+          "valid": true,
+          "execution_performed": false,
+          "semantic_review_performed": false,
+          "limits": "ID·원문 인용·참조·의존성·소유권의 구조 검사만 수행함. 의도 해석, 팀 적합성, 원문 요구사항의 완전한 추출은 증명하지 않음."
+        },
+        "team_prompts": [
+          {
+            "team_prompt_id": "PROMPT-figures",
+            "assigned_team_id": "figures",
+            "task_ids": [
+              "TASK-001"
+            ],
+            "linked_requirement_ids": [
+              "REQ-001",
+              "REQ-002",
+              "REQ-003",
+              "REQ-004"
+            ],
+            "generated_team_prompt": "# 배정 미리보기 — 아직 전달·실행되지 않음\n## 1. 프로젝트 전체 목적\n\n데이터로 Origin 그래프를 만들고 CorelDRAW에서 패널을 조립한다.\n\n## 2. 담당 팀과 배정 업무\n\n담당: 그림 제작팀 (figures)\n\n- TASK-001 Origin 그래프 제작과 CorelDRAW 패널 조립: Origin 그래프 제작과 CorelDRAW 패널 조립\n  완료 조건: Origin에서 데이터 그래프를 제작한다.; 제작한 그래프를 CorelDRAW에서 패널로 조립한 결과가 있다.\n\n범위: 위 업무만 담당하고 다른 팀의 산출물을 중복 제작하지 않는다. 등록된 전문 스킬의 고유 수행 방식은 존중하되 사용자 지정 조건은 우선한다.\n등록된 전문 스킬 경로: 없음 (자동 탐색·설치하지 않음)\n\n## 3. 관련 사용자 요구사항\n\n- REQ-001 [Task, explicit] 주어진 데이터를 사용해 Origin에서 그래프를 만든다.\n  원문: [USER-001] 주어진 데이터로 Origin 그래프 그리고\n- REQ-002 [Constraint, explicit] 그래프 제작에 Origin을 사용한다.\n  원문: [USER-001] Origin\n- REQ-003 [Task, explicit] CorelDRAW에서 그래프 패널을 조립한다.\n  원문: [USER-001] CorelDRAW로 패널을 조립해줘.\n- REQ-004 [Constraint, explicit] 패널 조립에 CorelDRAW를 사용한다.\n  원문: [USER-001] CorelDRAW\n\n## 4. 입력 자료\n\n- TASK-001: 주어진 데이터 (reference) — 사용자가 언급한 데이터이지만 파일과 위치는 확인되지 않았다.\n\n## 5. 필수 준수 사항\n\n- REQ-002 [Constraint, explicit] 그래프 제작에 Origin을 사용한다.\n  원문: [USER-001] Origin\n- REQ-004 [Constraint, explicit] 패널 조립에 CorelDRAW를 사용한다.\n  원문: [USER-001] CorelDRAW\n- TASK-001: Origin 그래프를 만든 뒤 CorelDRAW에서 패널을 조립한다.\n\n## 6. 수행하지 말아야 하는 사항\n\n- 해당 없음\n\n## 7. 요구 산출물 및 완료 조건\n\n- TASK-001: ART-001: Origin 그래프 제작과 CorelDRAW 패널 조립 결과물 — Origin 그래프 제작과 CorelDRAW 패널 조립를 완료한 후 생성할 예정인 산출물 / 형식: 사용자 미지정 / 위치: 아직 지정되지 않음\n- TASK-001 완료 조건: Origin에서 데이터 그래프를 제작한다.\n- TASK-001 완료 조건: 제작한 그래프를 CorelDRAW에서 패널로 조립한 결과가 있다.\n\n## 8. 선행 업무 및 전달받을 자료\n\n- 해당 없음\n\n## 9. 후속 팀에 전달할 결과물\n\n- 해당 없음\n\n## 10. 확인이 필요한 사항\n\n- 참조 확인 필요: 주어진 데이터\n- Q-001: 사용할 데이터 파일과 위치는 무엇인가?\n",
+            "generated_team_prompt_sha256": "61f2ab6f6e176a93f42ca2a9c929ce0014e5ee5e818cf52a877fd324cdccb6e5"
+          }
+        ]
+      }
+    },
+    {
+      "case_id": "E11",
+      "plan": {
+        "schema_version": "1.0",
+        "mode": "preview",
+        "original_user_prompt": "데이터를 피팅한 뒤 그 피팅값으로 그래프를 만들어줘.",
+        "sources": [
+          {
+            "source_id": "USER-001",
+            "kind": "original",
+            "text": "데이터를 피팅한 뒤 그 피팅값으로 그래프를 만들어줘."
+          }
+        ],
+        "project_goal": "데이터를 피팅하고 그 피팅값으로 그래프를 만든다.",
+        "registry_snapshot": {
+          "schema_version": "1.0",
+          "registry_id": "small-lab-office-v1",
+          "source": "Existing app/SmallLab.cs Defaults() and skills/small-lab/references/teams.md; preserve the seven office teams.",
+          "coordinator": {
+            "team_id": "coordinator",
+            "name": "총괄자",
+            "role": "Manager",
+            "capacity": 1,
+            "skill_paths": [
+              "skills/small-lab/SKILL.md",
+              "skills/small-lab-task-dispatcher/SKILL.md"
+            ]
+          },
+          "teams": [
+            {
+              "team_id": "literature",
+              "name": "문헌팀",
+              "aliases": [
+                "논문 분석팀"
+              ],
+              "capacity": 3,
+              "roles": [
+                "Searcher",
+                "Scientific Reader",
+                "Mapper"
+              ],
+              "capabilities": [
+                "논문 조사 및 검색",
+                "논문 본문 및 Supporting Information 분석",
+                "과학적 주장과 근거 정리",
+                "선행연구 비교 및 레퍼런스 확보",
+                "논문 간 관계 정리"
+              ],
+              "skill_paths": [
+                "skills/small-lab/scientific-reading/SKILL.md"
+              ]
+            },
+            {
+              "team_id": "writing",
+              "name": "논문 작성팀",
+              "aliases": [
+                "글쓰기 팀"
+              ],
+              "capacity": 5,
+              "roles": [
+                "Architect",
+                "Writer",
+                "Translator",
+                "Editor",
+                "Reference"
+              ],
+              "capabilities": [
+                "문단 및 문장 구조 설계",
+                "한국어 초안 작성",
+                "영어 번역",
+                "논리 문체 용어 통일성 검토",
+                "레퍼런스 정리 및 인용 형식 통일"
+              ],
+              "skill_paths": []
+            },
+            {
+              "team_id": "figures",
+              "name": "그림 제작팀",
+              "aliases": [],
+              "capacity": 4,
+              "roles": [
+                "Planner",
+                "Origin",
+                "Corel",
+                "Reviewer"
+              ],
+              "capabilities": [
+                "그림 콘티 및 스토리라인 설계",
+                "Origin 그래프 제작",
+                "CorelDRAW 그림 제작",
+                "그림 디자인 및 시각적 통일성 검토"
+              ],
+              "skill_paths": []
+            },
+            {
+              "team_id": "presentation",
+              "name": "발표 제작팀",
+              "aliases": [
+                "PPT 제작팀"
+              ],
+              "capacity": 3,
+              "roles": [
+                "Planner",
+                "Maker",
+                "Formatter"
+              ],
+              "capabilities": [
+                "전달된 자료 및 대본 기반 콘티 구성",
+                "PPT 슬라이드 제작",
+                "정렬 및 포맷팅"
+              ],
+              "skill_paths": []
+            },
+            {
+              "team_id": "experiment",
+              "name": "실험 · 분석팀",
+              "aliases": [
+                "실험 기록팀",
+                "데이터 분석팀"
+              ],
+              "capacity": 3,
+              "roles": [
+                "Recorder",
+                "Analyst",
+                "Fitter"
+              ],
+              "capabilities": [
+                "실험 조건 정리",
+                "실험 기록 및 연구노트 작성",
+                "실험 데이터 정리 및 전처리",
+                "데이터 피팅",
+                "정량 분석 및 결과 해석"
+              ],
+              "skill_paths": []
+            },
+            {
+              "team_id": "computation",
+              "name": "계산팀",
+              "aliases": [],
+              "capacity": 3,
+              "roles": [
+                "Developer",
+                "Operator",
+                "Interpreter"
+              ],
+              "capabilities": [
+                "계산 코드 및 입력 파일 작성",
+                "계산 실행 및 중단 원인 진단과 재시작",
+                "계산 결과 해석 및 실험과 비교"
+              ],
+              "skill_paths": []
+            },
+            {
+              "team_id": "operations",
+              "name": "행정 · 일정팀",
+              "aliases": [],
+              "capacity": 3,
+              "roles": [
+                "Mail",
+                "Admin",
+                "Scheduler"
+              ],
+              "capabilities": [
+                "메일 수집 및 할 일 추출",
+                "행정 서류와 제출 요건 정리",
+                "일정과 진행 상황 보고"
+              ],
+              "skill_paths": []
+            }
+          ]
+        },
+        "requirements": [
+          {
+            "requirement_id": "REQ-001",
+            "description": "데이터를 피팅한다.",
+            "requirement_type": "Task",
+            "explicit_or_inferred": "explicit",
+            "source_id": "USER-001",
+            "original_source_excerpt": "데이터를 피팅한 뒤",
+            "additional_sources": [],
+            "inference_reason": null,
+            "scope": "linked",
+            "disposition": "represented",
+            "treatment_reason": null,
+            "superseded_by": null
+          },
+          {
+            "requirement_id": "REQ-002",
+            "description": "앞선 피팅값으로 그래프를 만든다.",
+            "requirement_type": "Task",
+            "explicit_or_inferred": "explicit",
+            "source_id": "USER-001",
+            "original_source_excerpt": "그 피팅값으로 그래프를 만들어줘.",
+            "additional_sources": [],
+            "inference_reason": null,
+            "scope": "linked",
+            "disposition": "represented",
+            "treatment_reason": null,
+            "superseded_by": null
+          }
+        ],
+        "tasks": [
+          {
+            "task_id": "TASK-001",
+            "title": "데이터 피팅",
+            "objective": "데이터 피팅",
+            "explicit_or_inferred": "explicit",
+            "inference_reason": null,
+            "assigned_team_id": "experiment",
+            "routing_reason": "데이터 피팅은 experiment의 Analyst/Fitter 역량이다.",
+            "linked_requirement_ids": [
+              "REQ-001"
+            ],
+            "inputs": [
+              {
+                "name": "피팅할 데이터",
+                "kind": "missing",
+                "location": null,
+                "producer_task_id": null,
+                "artifact_id": null,
+                "description": "피팅 대상 데이터가 제공되지 않았다."
+              }
+            ],
+            "outputs": [
+              {
+                "artifact_id": "ART-001",
+                "name": "데이터 피팅 결과물",
+                "format": null,
+                "location": null,
+                "description": "데이터 피팅를 완료한 후 생성할 예정인 산출물"
+              }
+            ],
+            "acceptance_criteria": [
+              "피팅값을 산출하고 후속 그래프 제작에 전달할 수 있다."
+            ],
+            "must_do": [],
+            "must_not_do": [],
+            "dependencies": [],
+            "unresolved_questions": [],
+            "effective_requirement_ids": [
+              "REQ-001"
+            ],
+            "readiness_reasons": [
+              "입력 누락: 피팅할 데이터",
+              "Q-001: 피팅 대상 데이터는 무엇인가?"
+            ],
+            "status": "NeedsClarification",
+            "team_prompt_id": "PROMPT-experiment"
+          },
+          {
+            "task_id": "TASK-002",
+            "title": "피팅값 기반 그래프 제작",
+            "objective": "피팅값 기반 그래프 제작",
+            "explicit_or_inferred": "explicit",
+            "inference_reason": null,
+            "assigned_team_id": "figures",
+            "routing_reason": "최종 그래프 제작은 figures의 역량이다.",
+            "linked_requirement_ids": [
+              "REQ-002"
+            ],
+            "inputs": [
+              {
+                "name": "피팅값",
+                "kind": "upstream",
+                "location": null,
+                "producer_task_id": "TASK-001",
+                "artifact_id": "ART-001",
+                "description": "선행 작업 완료 후 생성 예정인 피팅값"
+              }
+            ],
+            "outputs": [
+              {
+                "artifact_id": "ART-002",
+                "name": "피팅값 기반 그래프 제작 결과물",
+                "format": null,
+                "location": null,
+                "description": "피팅값 기반 그래프 제작를 완료한 후 생성할 예정인 산출물"
+              }
+            ],
+            "acceptance_criteria": [
+              "선행 피팅값을 사용한 그래프가 있다."
+            ],
+            "must_do": [],
+            "must_not_do": [],
+            "dependencies": [
+              {
+                "task_id": "TASK-001",
+                "reason": "그래프는 데이터의 피팅값을 사용하므로 피팅 결과가 필요하다.",
+                "explicit_or_inferred": "explicit",
+                "artifact_ids": [
+                  "ART-001"
+                ]
+              }
+            ],
+            "unresolved_questions": [],
+            "effective_requirement_ids": [
+              "REQ-002"
+            ],
+            "readiness_reasons": [
+              "선행 TASK-001: NeedsClarification"
+            ],
+            "status": "NeedsClarification",
+            "team_prompt_id": "PROMPT-figures"
+          }
+        ],
+        "open_questions": [
+          {
+            "question_id": "Q-001",
+            "question": "피팅 대상 데이터는 무엇인가?",
+            "linked_requirement_ids": [
+              "REQ-001"
+            ],
+            "affected_task_ids": [
+              "TASK-001"
+            ]
+          }
+        ],
+        "coordinator_notes": [
+          "Registry source path: config/team-registry.json",
+          "실제 직원 배치와 실행 가능 인력은 확인하지 않았으며 업무는 실행하지 않았다."
+        ],
+        "original_user_prompt_sha256": "503523dc958dfb5db7a564dd17b91f63b4d722d74c0084a990d5eb84055a376c",
+        "registry_snapshot_sha256": "d812ead3bc9556cf1a668fb73ced8c985ed43c9a61e56e2a2ac8294ccb2bcce6",
+        "dependency_waves": [
+          [
+            "TASK-001"
+          ],
+          [
+            "TASK-002"
+          ]
+        ],
+        "structural_validation": {
+          "valid": true,
+          "execution_performed": false,
+          "semantic_review_performed": false,
+          "limits": "ID·원문 인용·참조·의존성·소유권의 구조 검사만 수행함. 의도 해석, 팀 적합성, 원문 요구사항의 완전한 추출은 증명하지 않음."
+        },
+        "team_prompts": [
+          {
+            "team_prompt_id": "PROMPT-figures",
+            "assigned_team_id": "figures",
+            "task_ids": [
+              "TASK-002"
+            ],
+            "linked_requirement_ids": [
+              "REQ-002"
+            ],
+            "generated_team_prompt": "# 배정 미리보기 — 아직 전달·실행되지 않음\n## 1. 프로젝트 전체 목적\n\n데이터를 피팅하고 그 피팅값으로 그래프를 만든다.\n\n## 2. 담당 팀과 배정 업무\n\n담당: 그림 제작팀 (figures)\n\n- TASK-002 피팅값 기반 그래프 제작: 피팅값 기반 그래프 제작\n  완료 조건: 선행 피팅값을 사용한 그래프가 있다.\n\n범위: 위 업무만 담당하고 다른 팀의 산출물을 중복 제작하지 않는다. 등록된 전문 스킬의 고유 수행 방식은 존중하되 사용자 지정 조건은 우선한다.\n등록된 전문 스킬 경로: 없음 (자동 탐색·설치하지 않음)\n\n## 3. 관련 사용자 요구사항\n\n- REQ-002 [Task, explicit] 앞선 피팅값으로 그래프를 만든다.\n  원문: [USER-001] 그 피팅값으로 그래프를 만들어줘.\n\n## 4. 입력 자료\n\n- TASK-002: 피팅값 (upstream) — 선행 작업 완료 후 생성 예정인 피팅값 / TASK-001의 ART-001, 선행 업무 완료 후 전달 예정\n\n## 5. 필수 준수 사항\n\n- 해당 없음\n\n## 6. 수행하지 말아야 하는 사항\n\n- 해당 없음\n\n## 7. 요구 산출물 및 완료 조건\n\n- TASK-002: ART-002: 피팅값 기반 그래프 제작 결과물 — 피팅값 기반 그래프 제작를 완료한 후 생성할 예정인 산출물 / 형식: 사용자 미지정 / 위치: 아직 지정되지 않음\n- TASK-002 완료 조건: 선행 피팅값을 사용한 그래프가 있다.\n\n## 8. 선행 업무 및 전달받을 자료\n\n- TASK-002 ← TASK-001 (explicit): 그래프는 데이터의 피팅값을 사용하므로 피팅 결과가 필요하다.; 받을 자료: ART-001 — 선행 업무 완료 후 전달 예정\n\n## 9. 후속 팀에 전달할 결과물\n\n- 해당 없음\n\n## 10. 확인이 필요한 사항\n\n- 선행 TASK-001: NeedsClarification\n",
+            "generated_team_prompt_sha256": "aa8586cf376c6f42fb3f1eff115e42204f4016fff7abc88b94eeff139903a8a0"
+          },
+          {
+            "team_prompt_id": "PROMPT-experiment",
+            "assigned_team_id": "experiment",
+            "task_ids": [
+              "TASK-001"
+            ],
+            "linked_requirement_ids": [
+              "REQ-001"
+            ],
+            "generated_team_prompt": "# 배정 미리보기 — 아직 전달·실행되지 않음\n## 1. 프로젝트 전체 목적\n\n데이터를 피팅하고 그 피팅값으로 그래프를 만든다.\n\n## 2. 담당 팀과 배정 업무\n\n담당: 실험 · 분석팀 (experiment)\n\n- TASK-001 데이터 피팅: 데이터 피팅\n  완료 조건: 피팅값을 산출하고 후속 그래프 제작에 전달할 수 있다.\n\n범위: 위 업무만 담당하고 다른 팀의 산출물을 중복 제작하지 않는다. 등록된 전문 스킬의 고유 수행 방식은 존중하되 사용자 지정 조건은 우선한다.\n등록된 전문 스킬 경로: 없음 (자동 탐색·설치하지 않음)\n\n## 3. 관련 사용자 요구사항\n\n- REQ-001 [Task, explicit] 데이터를 피팅한다.\n  원문: [USER-001] 데이터를 피팅한 뒤\n\n## 4. 입력 자료\n\n- TASK-001: 피팅할 데이터 (missing) — 피팅 대상 데이터가 제공되지 않았다.\n\n## 5. 필수 준수 사항\n\n- 해당 없음\n\n## 6. 수행하지 말아야 하는 사항\n\n- 해당 없음\n\n## 7. 요구 산출물 및 완료 조건\n\n- TASK-001: ART-001: 데이터 피팅 결과물 — 데이터 피팅를 완료한 후 생성할 예정인 산출물 / 형식: 사용자 미지정 / 위치: 아직 지정되지 않음\n- TASK-001 완료 조건: 피팅값을 산출하고 후속 그래프 제작에 전달할 수 있다.\n\n## 8. 선행 업무 및 전달받을 자료\n\n- 해당 없음\n\n## 9. 후속 팀에 전달할 결과물\n\n- TASK-001 → TASK-002 / 그림 제작팀: ART-001 (그래프는 데이터의 피팅값을 사용하므로 피팅 결과가 필요하다.)\n\n## 10. 확인이 필요한 사항\n\n- 입력 누락: 피팅할 데이터\n- Q-001: 피팅 대상 데이터는 무엇인가?\n",
+            "generated_team_prompt_sha256": "2d91694617818ac990675618115983d0b6751286f02e6ea37e717cca562122d3"
+          }
+        ]
+      }
+    },
+    {
+      "case_id": "E12",
+      "plan": {
+        "schema_version": "1.0",
+        "mode": "preview",
+        "original_user_prompt": "PPT는 제목 포함 4장으로 만들고 참고문헌은 별도 한 장 추가해. 그 참고문헌 장은 4장에 포함하지 마.",
+        "sources": [
+          {
+            "source_id": "USER-001",
+            "kind": "original",
+            "text": "PPT는 제목 포함 4장으로 만들고 참고문헌은 별도 한 장 추가해. 그 참고문헌 장은 4장에 포함하지 마."
+          }
+        ],
+        "project_goal": "제목 포함 본문 4장과 그 수에 포함하지 않는 별도 참고문헌 1장의 PPT를 만든다.",
+        "registry_snapshot": {
+          "schema_version": "1.0",
+          "registry_id": "small-lab-office-v1",
+          "source": "Existing app/SmallLab.cs Defaults() and skills/small-lab/references/teams.md; preserve the seven office teams.",
+          "coordinator": {
+            "team_id": "coordinator",
+            "name": "총괄자",
+            "role": "Manager",
+            "capacity": 1,
+            "skill_paths": [
+              "skills/small-lab/SKILL.md",
+              "skills/small-lab-task-dispatcher/SKILL.md"
+            ]
+          },
+          "teams": [
+            {
+              "team_id": "literature",
+              "name": "문헌팀",
+              "aliases": [
+                "논문 분석팀"
+              ],
+              "capacity": 3,
+              "roles": [
+                "Searcher",
+                "Scientific Reader",
+                "Mapper"
+              ],
+              "capabilities": [
+                "논문 조사 및 검색",
+                "논문 본문 및 Supporting Information 분석",
+                "과학적 주장과 근거 정리",
+                "선행연구 비교 및 레퍼런스 확보",
+                "논문 간 관계 정리"
+              ],
+              "skill_paths": [
+                "skills/small-lab/scientific-reading/SKILL.md"
+              ]
+            },
+            {
+              "team_id": "writing",
+              "name": "논문 작성팀",
+              "aliases": [
+                "글쓰기 팀"
+              ],
+              "capacity": 5,
+              "roles": [
+                "Architect",
+                "Writer",
+                "Translator",
+                "Editor",
+                "Reference"
+              ],
+              "capabilities": [
+                "문단 및 문장 구조 설계",
+                "한국어 초안 작성",
+                "영어 번역",
+                "논리 문체 용어 통일성 검토",
+                "레퍼런스 정리 및 인용 형식 통일"
+              ],
+              "skill_paths": []
+            },
+            {
+              "team_id": "figures",
+              "name": "그림 제작팀",
+              "aliases": [],
+              "capacity": 4,
+              "roles": [
+                "Planner",
+                "Origin",
+                "Corel",
+                "Reviewer"
+              ],
+              "capabilities": [
+                "그림 콘티 및 스토리라인 설계",
+                "Origin 그래프 제작",
+                "CorelDRAW 그림 제작",
+                "그림 디자인 및 시각적 통일성 검토"
+              ],
+              "skill_paths": []
+            },
+            {
+              "team_id": "presentation",
+              "name": "발표 제작팀",
+              "aliases": [
+                "PPT 제작팀"
+              ],
+              "capacity": 3,
+              "roles": [
+                "Planner",
+                "Maker",
+                "Formatter"
+              ],
+              "capabilities": [
+                "전달된 자료 및 대본 기반 콘티 구성",
+                "PPT 슬라이드 제작",
+                "정렬 및 포맷팅"
+              ],
+              "skill_paths": []
+            },
+            {
+              "team_id": "experiment",
+              "name": "실험 · 분석팀",
+              "aliases": [
+                "실험 기록팀",
+                "데이터 분석팀"
+              ],
+              "capacity": 3,
+              "roles": [
+                "Recorder",
+                "Analyst",
+                "Fitter"
+              ],
+              "capabilities": [
+                "실험 조건 정리",
+                "실험 기록 및 연구노트 작성",
+                "실험 데이터 정리 및 전처리",
+                "데이터 피팅",
+                "정량 분석 및 결과 해석"
+              ],
+              "skill_paths": []
+            },
+            {
+              "team_id": "computation",
+              "name": "계산팀",
+              "aliases": [],
+              "capacity": 3,
+              "roles": [
+                "Developer",
+                "Operator",
+                "Interpreter"
+              ],
+              "capabilities": [
+                "계산 코드 및 입력 파일 작성",
+                "계산 실행 및 중단 원인 진단과 재시작",
+                "계산 결과 해석 및 실험과 비교"
+              ],
+              "skill_paths": []
+            },
+            {
+              "team_id": "operations",
+              "name": "행정 · 일정팀",
+              "aliases": [],
+              "capacity": 3,
+              "roles": [
+                "Mail",
+                "Admin",
+                "Scheduler"
+              ],
+              "capabilities": [
+                "메일 수집 및 할 일 추출",
+                "행정 서류와 제출 요건 정리",
+                "일정과 진행 상황 보고"
+              ],
+              "skill_paths": []
+            }
+          ]
+        },
+        "requirements": [
+          {
+            "requirement_id": "REQ-001",
+            "description": "PPT의 기본 구성을 제목 포함 4장으로 만든다.",
+            "requirement_type": "Deliverable",
+            "explicit_or_inferred": "explicit",
+            "source_id": "USER-001",
+            "original_source_excerpt": "PPT는 제목 포함 4장으로 만들고",
+            "additional_sources": [],
+            "inference_reason": null,
+            "scope": "linked",
+            "disposition": "represented",
+            "treatment_reason": null,
+            "superseded_by": null
+          },
+          {
+            "requirement_id": "REQ-002",
+            "description": "참고문헌 슬라이드를 별도로 한 장 추가한다.",
+            "requirement_type": "Deliverable",
+            "explicit_or_inferred": "explicit",
+            "source_id": "USER-001",
+            "original_source_excerpt": "참고문헌은 별도 한 장 추가해.",
+            "additional_sources": [],
+            "inference_reason": null,
+            "scope": "linked",
+            "disposition": "represented",
+            "treatment_reason": null,
+            "superseded_by": null
+          },
+          {
+            "requirement_id": "REQ-003",
+            "description": "별도 참고문헌 한 장은 제목 포함 4장의 계산에서 제외한다.",
+            "requirement_type": "Constraint",
+            "explicit_or_inferred": "explicit",
+            "source_id": "USER-001",
+            "original_source_excerpt": "그 참고문헌 장은 4장에 포함하지 마.",
+            "additional_sources": [],
+            "inference_reason": null,
+            "scope": "linked",
+            "disposition": "represented",
+            "treatment_reason": null,
+            "superseded_by": null
+          }
+        ],
+        "tasks": [
+          {
+            "task_id": "TASK-001",
+            "title": "제목 포함 4장과 별도 참고문헌 1장 PPT 제작",
+            "objective": "제목 포함 4장과 별도 참고문헌 1장 PPT 제작",
+            "explicit_or_inferred": "explicit",
+            "inference_reason": null,
+            "assigned_team_id": "presentation",
+            "routing_reason": "슬라이드 구성과 PPT 제작은 presentation의 역량이다.",
+            "linked_requirement_ids": [
+              "REQ-001",
+              "REQ-002",
+              "REQ-003"
+            ],
+            "inputs": [
+              {
+                "name": "발표 주제와 내용",
+                "kind": "missing",
+                "location": null,
+                "producer_task_id": null,
+                "artifact_id": null,
+                "description": "PPT 주제와 사용할 내용이 제공되지 않았다."
+              },
+              {
+                "name": "참고문헌 자료",
+                "kind": "missing",
+                "location": null,
+                "producer_task_id": null,
+                "artifact_id": null,
+                "description": "참고문헌에 넣을 자료가 제공되지 않았다."
+              }
+            ],
+            "outputs": [
+              {
+                "artifact_id": "ART-001",
+                "name": "제목 포함 4장과 별도 참고문헌 1장 PPT 제작 결과물",
+                "format": "PPT",
+                "location": null,
+                "description": "제목 포함 4장과 별도 참고문헌 1장 PPT 제작를 완료한 후 생성할 예정인 산출물"
+              }
+            ],
+            "acceptance_criteria": [
+              "제목 슬라이드가 기본 4장 안에 포함된다.",
+              "기본 4장 밖에 참고문헌 한 장이 별도로 있다.",
+              "전체 슬라이드는 5장이며 참고문헌을 기본 4장에 산입하지 않는다."
+            ],
+            "must_do": [],
+            "must_not_do": [],
+            "dependencies": [],
+            "unresolved_questions": [],
+            "effective_requirement_ids": [
+              "REQ-001",
+              "REQ-002",
+              "REQ-003"
+            ],
+            "readiness_reasons": [
+              "입력 누락: 발표 주제와 내용",
+              "입력 누락: 참고문헌 자료",
+              "Q-001: 발표 주제와 사용할 내용 및 참고문헌 자료는 무엇인가?"
+            ],
+            "status": "NeedsClarification",
+            "team_prompt_id": "PROMPT-presentation"
+          }
+        ],
+        "open_questions": [
+          {
+            "question_id": "Q-001",
+            "question": "발표 주제와 사용할 내용 및 참고문헌 자료는 무엇인가?",
+            "linked_requirement_ids": [
+              "REQ-001",
+              "REQ-002"
+            ],
+            "affected_task_ids": [
+              "TASK-001"
+            ]
+          }
+        ],
+        "coordinator_notes": [
+          "Registry source path: config/team-registry.json",
+          "실제 직원 배치와 실행 가능 인력은 확인하지 않았으며 업무는 실행하지 않았다."
+        ],
+        "original_user_prompt_sha256": "438810e26fa024492a9097fd8c6602ff6eec252cf6b0a813ad646e22f23a6a56",
+        "registry_snapshot_sha256": "d812ead3bc9556cf1a668fb73ced8c985ed43c9a61e56e2a2ac8294ccb2bcce6",
+        "dependency_waves": [
+          [
+            "TASK-001"
+          ]
+        ],
+        "structural_validation": {
+          "valid": true,
+          "execution_performed": false,
+          "semantic_review_performed": false,
+          "limits": "ID·원문 인용·참조·의존성·소유권의 구조 검사만 수행함. 의도 해석, 팀 적합성, 원문 요구사항의 완전한 추출은 증명하지 않음."
+        },
+        "team_prompts": [
+          {
+            "team_prompt_id": "PROMPT-presentation",
+            "assigned_team_id": "presentation",
+            "task_ids": [
+              "TASK-001"
+            ],
+            "linked_requirement_ids": [
+              "REQ-001",
+              "REQ-002",
+              "REQ-003"
+            ],
+            "generated_team_prompt": "# 배정 미리보기 — 아직 전달·실행되지 않음\n## 1. 프로젝트 전체 목적\n\n제목 포함 본문 4장과 그 수에 포함하지 않는 별도 참고문헌 1장의 PPT를 만든다.\n\n## 2. 담당 팀과 배정 업무\n\n담당: 발표 제작팀 (presentation)\n\n- TASK-001 제목 포함 4장과 별도 참고문헌 1장 PPT 제작: 제목 포함 4장과 별도 참고문헌 1장 PPT 제작\n  완료 조건: 제목 슬라이드가 기본 4장 안에 포함된다.; 기본 4장 밖에 참고문헌 한 장이 별도로 있다.; 전체 슬라이드는 5장이며 참고문헌을 기본 4장에 산입하지 않는다.\n\n범위: 위 업무만 담당하고 다른 팀의 산출물을 중복 제작하지 않는다. 등록된 전문 스킬의 고유 수행 방식은 존중하되 사용자 지정 조건은 우선한다.\n등록된 전문 스킬 경로: 없음 (자동 탐색·설치하지 않음)\n\n## 3. 관련 사용자 요구사항\n\n- REQ-001 [Deliverable, explicit] PPT의 기본 구성을 제목 포함 4장으로 만든다.\n  원문: [USER-001] PPT는 제목 포함 4장으로 만들고\n- REQ-002 [Deliverable, explicit] 참고문헌 슬라이드를 별도로 한 장 추가한다.\n  원문: [USER-001] 참고문헌은 별도 한 장 추가해.\n- REQ-003 [Constraint, explicit] 별도 참고문헌 한 장은 제목 포함 4장의 계산에서 제외한다.\n  원문: [USER-001] 그 참고문헌 장은 4장에 포함하지 마.\n\n## 4. 입력 자료\n\n- TASK-001: 발표 주제와 내용 (missing) — PPT 주제와 사용할 내용이 제공되지 않았다.\n- TASK-001: 참고문헌 자료 (missing) — 참고문헌에 넣을 자료가 제공되지 않았다.\n\n## 5. 필수 준수 사항\n\n- REQ-003 [Constraint, explicit] 별도 참고문헌 한 장은 제목 포함 4장의 계산에서 제외한다.\n  원문: [USER-001] 그 참고문헌 장은 4장에 포함하지 마.\n\n## 6. 수행하지 말아야 하는 사항\n\n- 해당 없음\n\n## 7. 요구 산출물 및 완료 조건\n\n- TASK-001: ART-001: 제목 포함 4장과 별도 참고문헌 1장 PPT 제작 결과물 — 제목 포함 4장과 별도 참고문헌 1장 PPT 제작를 완료한 후 생성할 예정인 산출물 / 형식: PPT / 위치: 아직 지정되지 않음\n- TASK-001 완료 조건: 제목 슬라이드가 기본 4장 안에 포함된다.\n- TASK-001 완료 조건: 기본 4장 밖에 참고문헌 한 장이 별도로 있다.\n- TASK-001 완료 조건: 전체 슬라이드는 5장이며 참고문헌을 기본 4장에 산입하지 않는다.\n\n## 8. 선행 업무 및 전달받을 자료\n\n- 해당 없음\n\n## 9. 후속 팀에 전달할 결과물\n\n- 해당 없음\n\n## 10. 확인이 필요한 사항\n\n- 입력 누락: 발표 주제와 내용\n- 입력 누락: 참고문헌 자료\n- Q-001: 발표 주제와 사용할 내용 및 참고문헌 자료는 무엇인가?\n",
+            "generated_team_prompt_sha256": "0d5b012eeaa3289245bba86e2e382f4bc02f3f568a9002fccdba0cd4a2677dd1"
+          }
+        ]
+      }
+    },
+    {
+      "case_id": "E13",
+      "plan": {
+        "schema_version": "1.0",
+        "mode": "preview",
+        "original_user_prompt": "PPT는 3장으로 해줘. 아니 방금 3장은 취소하고 제목 포함 4장으로 해줘.",
+        "sources": [
+          {
+            "source_id": "USER-001",
+            "kind": "original",
+            "text": "PPT는 3장으로 해줘. 아니 방금 3장은 취소하고 제목 포함 4장으로 해줘."
+          }
+        ],
+        "project_goal": "앞선 3장 요청을 취소하고 제목 포함 4장의 PPT를 만든다.",
+        "registry_snapshot": {
+          "schema_version": "1.0",
+          "registry_id": "small-lab-office-v1",
+          "source": "Existing app/SmallLab.cs Defaults() and skills/small-lab/references/teams.md; preserve the seven office teams.",
+          "coordinator": {
+            "team_id": "coordinator",
+            "name": "총괄자",
+            "role": "Manager",
+            "capacity": 1,
+            "skill_paths": [
+              "skills/small-lab/SKILL.md",
+              "skills/small-lab-task-dispatcher/SKILL.md"
+            ]
+          },
+          "teams": [
+            {
+              "team_id": "literature",
+              "name": "문헌팀",
+              "aliases": [
+                "논문 분석팀"
+              ],
+              "capacity": 3,
+              "roles": [
+                "Searcher",
+                "Scientific Reader",
+                "Mapper"
+              ],
+              "capabilities": [
+                "논문 조사 및 검색",
+                "논문 본문 및 Supporting Information 분석",
+                "과학적 주장과 근거 정리",
+                "선행연구 비교 및 레퍼런스 확보",
+                "논문 간 관계 정리"
+              ],
+              "skill_paths": [
+                "skills/small-lab/scientific-reading/SKILL.md"
+              ]
+            },
+            {
+              "team_id": "writing",
+              "name": "논문 작성팀",
+              "aliases": [
+                "글쓰기 팀"
+              ],
+              "capacity": 5,
+              "roles": [
+                "Architect",
+                "Writer",
+                "Translator",
+                "Editor",
+                "Reference"
+              ],
+              "capabilities": [
+                "문단 및 문장 구조 설계",
+                "한국어 초안 작성",
+                "영어 번역",
+                "논리 문체 용어 통일성 검토",
+                "레퍼런스 정리 및 인용 형식 통일"
+              ],
+              "skill_paths": []
+            },
+            {
+              "team_id": "figures",
+              "name": "그림 제작팀",
+              "aliases": [],
+              "capacity": 4,
+              "roles": [
+                "Planner",
+                "Origin",
+                "Corel",
+                "Reviewer"
+              ],
+              "capabilities": [
+                "그림 콘티 및 스토리라인 설계",
+                "Origin 그래프 제작",
+                "CorelDRAW 그림 제작",
+                "그림 디자인 및 시각적 통일성 검토"
+              ],
+              "skill_paths": []
+            },
+            {
+              "team_id": "presentation",
+              "name": "발표 제작팀",
+              "aliases": [
+                "PPT 제작팀"
+              ],
+              "capacity": 3,
+              "roles": [
+                "Planner",
+                "Maker",
+                "Formatter"
+              ],
+              "capabilities": [
+                "전달된 자료 및 대본 기반 콘티 구성",
+                "PPT 슬라이드 제작",
+                "정렬 및 포맷팅"
+              ],
+              "skill_paths": []
+            },
+            {
+              "team_id": "experiment",
+              "name": "실험 · 분석팀",
+              "aliases": [
+                "실험 기록팀",
+                "데이터 분석팀"
+              ],
+              "capacity": 3,
+              "roles": [
+                "Recorder",
+                "Analyst",
+                "Fitter"
+              ],
+              "capabilities": [
+                "실험 조건 정리",
+                "실험 기록 및 연구노트 작성",
+                "실험 데이터 정리 및 전처리",
+                "데이터 피팅",
+                "정량 분석 및 결과 해석"
+              ],
+              "skill_paths": []
+            },
+            {
+              "team_id": "computation",
+              "name": "계산팀",
+              "aliases": [],
+              "capacity": 3,
+              "roles": [
+                "Developer",
+                "Operator",
+                "Interpreter"
+              ],
+              "capabilities": [
+                "계산 코드 및 입력 파일 작성",
+                "계산 실행 및 중단 원인 진단과 재시작",
+                "계산 결과 해석 및 실험과 비교"
+              ],
+              "skill_paths": []
+            },
+            {
+              "team_id": "operations",
+              "name": "행정 · 일정팀",
+              "aliases": [],
+              "capacity": 3,
+              "roles": [
+                "Mail",
+                "Admin",
+                "Scheduler"
+              ],
+              "capabilities": [
+                "메일 수집 및 할 일 추출",
+                "행정 서류와 제출 요건 정리",
+                "일정과 진행 상황 보고"
+              ],
+              "skill_paths": []
+            }
+          ]
+        },
+        "requirements": [
+          {
+            "requirement_id": "REQ-001",
+            "description": "PPT를 3장으로 만든다는 이전 요청.",
+            "requirement_type": "Constraint",
+            "explicit_or_inferred": "explicit",
+            "source_id": "USER-001",
+            "original_source_excerpt": "PPT는 3장으로 해줘.",
+            "additional_sources": [],
+            "inference_reason": null,
+            "scope": "linked",
+            "disposition": "superseded",
+            "treatment_reason": "같은 요청에서 사용자가 방금 3장을 취소하고 제목 포함 4장으로 정정했다.",
+            "superseded_by": "REQ-002"
+          },
+          {
+            "requirement_id": "REQ-002",
+            "description": "앞선 3장 요청을 취소하고 제목 포함 4장 PPT를 만든다.",
+            "requirement_type": "Deliverable",
+            "explicit_or_inferred": "explicit",
+            "source_id": "USER-001",
+            "original_source_excerpt": "아니 방금 3장은 취소하고 제목 포함 4장으로 해줘.",
+            "additional_sources": [],
+            "inference_reason": null,
+            "scope": "linked",
+            "disposition": "represented",
+            "treatment_reason": null,
+            "superseded_by": null
+          }
+        ],
+        "tasks": [
+          {
+            "task_id": "TASK-001",
+            "title": "제목 포함 4장 PPT 제작",
+            "objective": "제목 포함 4장 PPT 제작",
+            "explicit_or_inferred": "explicit",
+            "inference_reason": null,
+            "assigned_team_id": "presentation",
+            "routing_reason": "PPT 제작과 구성은 presentation의 역량이다.",
+            "linked_requirement_ids": [
+              "REQ-002"
+            ],
+            "inputs": [
+              {
+                "name": "발표 주제와 내용",
+                "kind": "missing",
+                "location": null,
+                "producer_task_id": null,
+                "artifact_id": null,
+                "description": "주제와 발표 자료가 제공되지 않았다."
+              }
+            ],
+            "outputs": [
+              {
+                "artifact_id": "ART-001",
+                "name": "제목 포함 4장 PPT 제작 결과물",
+                "format": "PPT",
+                "location": null,
+                "description": "제목 포함 4장 PPT 제작를 완료한 후 생성할 예정인 산출물"
+              }
+            ],
+            "acceptance_criteria": [
+              "제목이 포함된 PPT가 정확히 4장이다."
+            ],
+            "must_do": [],
+            "must_not_do": [],
+            "dependencies": [],
+            "unresolved_questions": [],
+            "effective_requirement_ids": [
+              "REQ-002"
+            ],
+            "readiness_reasons": [
+              "입력 누락: 발표 주제와 내용",
+              "Q-001: 발표 주제와 사용할 내용은 무엇인가?"
+            ],
+            "status": "NeedsClarification",
+            "team_prompt_id": "PROMPT-presentation"
+          }
+        ],
+        "open_questions": [
+          {
+            "question_id": "Q-001",
+            "question": "발표 주제와 사용할 내용은 무엇인가?",
+            "linked_requirement_ids": [
+              "REQ-002"
+            ],
+            "affected_task_ids": [
+              "TASK-001"
+            ]
+          }
+        ],
+        "coordinator_notes": [
+          "Registry source path: config/team-registry.json",
+          "실제 직원 배치와 실행 가능 인력은 확인하지 않았으며 업무는 실행하지 않았다."
+        ],
+        "original_user_prompt_sha256": "2f041561654a9527c59b48765bec947261df82fc2835d646d25d65db2c10b8ad",
+        "registry_snapshot_sha256": "d812ead3bc9556cf1a668fb73ced8c985ed43c9a61e56e2a2ac8294ccb2bcce6",
+        "dependency_waves": [
+          [
+            "TASK-001"
+          ]
+        ],
+        "structural_validation": {
+          "valid": true,
+          "execution_performed": false,
+          "semantic_review_performed": false,
+          "limits": "ID·원문 인용·참조·의존성·소유권의 구조 검사만 수행함. 의도 해석, 팀 적합성, 원문 요구사항의 완전한 추출은 증명하지 않음."
+        },
+        "team_prompts": [
+          {
+            "team_prompt_id": "PROMPT-presentation",
+            "assigned_team_id": "presentation",
+            "task_ids": [
+              "TASK-001"
+            ],
+            "linked_requirement_ids": [
+              "REQ-002"
+            ],
+            "generated_team_prompt": "# 배정 미리보기 — 아직 전달·실행되지 않음\n## 1. 프로젝트 전체 목적\n\n앞선 3장 요청을 취소하고 제목 포함 4장의 PPT를 만든다.\n\n## 2. 담당 팀과 배정 업무\n\n담당: 발표 제작팀 (presentation)\n\n- TASK-001 제목 포함 4장 PPT 제작: 제목 포함 4장 PPT 제작\n  완료 조건: 제목이 포함된 PPT가 정확히 4장이다.\n\n범위: 위 업무만 담당하고 다른 팀의 산출물을 중복 제작하지 않는다. 등록된 전문 스킬의 고유 수행 방식은 존중하되 사용자 지정 조건은 우선한다.\n등록된 전문 스킬 경로: 없음 (자동 탐색·설치하지 않음)\n\n## 3. 관련 사용자 요구사항\n\n- REQ-002 [Deliverable, explicit] 앞선 3장 요청을 취소하고 제목 포함 4장 PPT를 만든다.\n  원문: [USER-001] 아니 방금 3장은 취소하고 제목 포함 4장으로 해줘.\n\n## 4. 입력 자료\n\n- TASK-001: 발표 주제와 내용 (missing) — 주제와 발표 자료가 제공되지 않았다.\n\n## 5. 필수 준수 사항\n\n- 해당 없음\n\n## 6. 수행하지 말아야 하는 사항\n\n- 해당 없음\n\n## 7. 요구 산출물 및 완료 조건\n\n- TASK-001: ART-001: 제목 포함 4장 PPT 제작 결과물 — 제목 포함 4장 PPT 제작를 완료한 후 생성할 예정인 산출물 / 형식: PPT / 위치: 아직 지정되지 않음\n- TASK-001 완료 조건: 제목이 포함된 PPT가 정확히 4장이다.\n\n## 8. 선행 업무 및 전달받을 자료\n\n- 해당 없음\n\n## 9. 후속 팀에 전달할 결과물\n\n- 해당 없음\n\n## 10. 확인이 필요한 사항\n\n- 입력 누락: 발표 주제와 내용\n- Q-001: 발표 주제와 사용할 내용은 무엇인가?\n",
+            "generated_team_prompt_sha256": "b61be3580aa8870987cfee669ad730c64dcc9a0aad6ab11888e0034db5934d39"
+          }
+        ]
+      }
+    },
+    {
+      "case_id": "E14",
+      "plan": {
+        "schema_version": "1.0",
+        "mode": "preview",
+        "original_user_prompt": "PPT 전체는 반드시 정확히 3장이어야 하고 동시에 전체가 정확히 4장이어야 해.",
+        "sources": [
+          {
+            "source_id": "USER-001",
+            "kind": "original",
+            "text": "PPT 전체는 반드시 정확히 3장이어야 하고 동시에 전체가 정확히 4장이어야 해."
+          }
+        ],
+        "project_goal": "전체 3장과 전체 4장이라는 상충 조건을 확인한 뒤 PPT를 제작한다.",
+        "registry_snapshot": {
+          "schema_version": "1.0",
+          "registry_id": "small-lab-office-v1",
+          "source": "Existing app/SmallLab.cs Defaults() and skills/small-lab/references/teams.md; preserve the seven office teams.",
+          "coordinator": {
+            "team_id": "coordinator",
+            "name": "총괄자",
+            "role": "Manager",
+            "capacity": 1,
+            "skill_paths": [
+              "skills/small-lab/SKILL.md",
+              "skills/small-lab-task-dispatcher/SKILL.md"
+            ]
+          },
+          "teams": [
+            {
+              "team_id": "literature",
+              "name": "문헌팀",
+              "aliases": [
+                "논문 분석팀"
+              ],
+              "capacity": 3,
+              "roles": [
+                "Searcher",
+                "Scientific Reader",
+                "Mapper"
+              ],
+              "capabilities": [
+                "논문 조사 및 검색",
+                "논문 본문 및 Supporting Information 분석",
+                "과학적 주장과 근거 정리",
+                "선행연구 비교 및 레퍼런스 확보",
+                "논문 간 관계 정리"
+              ],
+              "skill_paths": [
+                "skills/small-lab/scientific-reading/SKILL.md"
+              ]
+            },
+            {
+              "team_id": "writing",
+              "name": "논문 작성팀",
+              "aliases": [
+                "글쓰기 팀"
+              ],
+              "capacity": 5,
+              "roles": [
+                "Architect",
+                "Writer",
+                "Translator",
+                "Editor",
+                "Reference"
+              ],
+              "capabilities": [
+                "문단 및 문장 구조 설계",
+                "한국어 초안 작성",
+                "영어 번역",
+                "논리 문체 용어 통일성 검토",
+                "레퍼런스 정리 및 인용 형식 통일"
+              ],
+              "skill_paths": []
+            },
+            {
+              "team_id": "figures",
+              "name": "그림 제작팀",
+              "aliases": [],
+              "capacity": 4,
+              "roles": [
+                "Planner",
+                "Origin",
+                "Corel",
+                "Reviewer"
+              ],
+              "capabilities": [
+                "그림 콘티 및 스토리라인 설계",
+                "Origin 그래프 제작",
+                "CorelDRAW 그림 제작",
+                "그림 디자인 및 시각적 통일성 검토"
+              ],
+              "skill_paths": []
+            },
+            {
+              "team_id": "presentation",
+              "name": "발표 제작팀",
+              "aliases": [
+                "PPT 제작팀"
+              ],
+              "capacity": 3,
+              "roles": [
+                "Planner",
+                "Maker",
+                "Formatter"
+              ],
+              "capabilities": [
+                "전달된 자료 및 대본 기반 콘티 구성",
+                "PPT 슬라이드 제작",
+                "정렬 및 포맷팅"
+              ],
+              "skill_paths": []
+            },
+            {
+              "team_id": "experiment",
+              "name": "실험 · 분석팀",
+              "aliases": [
+                "실험 기록팀",
+                "데이터 분석팀"
+              ],
+              "capacity": 3,
+              "roles": [
+                "Recorder",
+                "Analyst",
+                "Fitter"
+              ],
+              "capabilities": [
+                "실험 조건 정리",
+                "실험 기록 및 연구노트 작성",
+                "실험 데이터 정리 및 전처리",
+                "데이터 피팅",
+                "정량 분석 및 결과 해석"
+              ],
+              "skill_paths": []
+            },
+            {
+              "team_id": "computation",
+              "name": "계산팀",
+              "aliases": [],
+              "capacity": 3,
+              "roles": [
+                "Developer",
+                "Operator",
+                "Interpreter"
+              ],
+              "capabilities": [
+                "계산 코드 및 입력 파일 작성",
+                "계산 실행 및 중단 원인 진단과 재시작",
+                "계산 결과 해석 및 실험과 비교"
+              ],
+              "skill_paths": []
+            },
+            {
+              "team_id": "operations",
+              "name": "행정 · 일정팀",
+              "aliases": [],
+              "capacity": 3,
+              "roles": [
+                "Mail",
+                "Admin",
+                "Scheduler"
+              ],
+              "capabilities": [
+                "메일 수집 및 할 일 추출",
+                "행정 서류와 제출 요건 정리",
+                "일정과 진행 상황 보고"
+              ],
+              "skill_paths": []
+            }
+          ]
+        },
+        "requirements": [
+          {
+            "requirement_id": "REQ-001",
+            "description": "PPT 전체를 반드시 정확히 3장으로 만든다.",
+            "requirement_type": "Constraint",
+            "explicit_or_inferred": "explicit",
+            "source_id": "USER-001",
+            "original_source_excerpt": "PPT 전체는 반드시 정확히 3장이어야 하고",
+            "additional_sources": [],
+            "inference_reason": null,
+            "scope": "linked",
+            "disposition": "represented",
+            "treatment_reason": null,
+            "superseded_by": null
+          },
+          {
+            "requirement_id": "REQ-002",
+            "description": "동시에 PPT 전체를 정확히 4장으로 만든다.",
+            "requirement_type": "Constraint",
+            "explicit_or_inferred": "explicit",
+            "source_id": "USER-001",
+            "original_source_excerpt": "동시에 전체가 정확히 4장이어야 해.",
+            "additional_sources": [],
+            "inference_reason": null,
+            "scope": "linked",
+            "disposition": "represented",
+            "treatment_reason": null,
+            "superseded_by": null
+          },
+          {
+            "requirement_id": "REQ-003",
+            "description": "전체가 동시에 정확히 3장이면서 4장이어야 하므로 조건이 충돌한다.",
+            "requirement_type": "Uncertainty",
+            "explicit_or_inferred": "explicit",
+            "source_id": "USER-001",
+            "original_source_excerpt": "PPT 전체는 반드시 정확히 3장이어야 하고 동시에 전체가 정확히 4장이어야 해.",
+            "additional_sources": [],
+            "inference_reason": null,
+            "scope": "linked",
+            "disposition": "uncertainty",
+            "treatment_reason": "동시 조건이며 명확한 취소나 정정이 없어 한쪽을 선택할 수 없다.",
+            "superseded_by": null
+          }
+        ],
+        "tasks": [
+          {
+            "task_id": "TASK-001",
+            "title": "장수 충돌 해소 후 PPT 제작",
+            "objective": "장수 충돌 해소 후 PPT 제작",
+            "explicit_or_inferred": "explicit",
+            "inference_reason": null,
+            "assigned_team_id": "presentation",
+            "routing_reason": "PPT는 presentation 역량이며 장수 충돌은 확인이 필요하다.",
+            "linked_requirement_ids": [
+              "REQ-001",
+              "REQ-002",
+              "REQ-003"
+            ],
+            "inputs": [
+              {
+                "name": "발표 주제와 내용",
+                "kind": "missing",
+                "location": null,
+                "producer_task_id": null,
+                "artifact_id": null,
+                "description": "주제와 자료가 제공되지 않았다."
+              }
+            ],
+            "outputs": [
+              {
+                "artifact_id": "ART-001",
+                "name": "장수 충돌 해소 후 PPT 제작 결과물",
+                "format": "PPT",
+                "location": null,
+                "description": "장수 충돌 해소 후 PPT 제작를 완료한 후 생성할 예정인 산출물"
+              }
+            ],
+            "acceptance_criteria": [
+              "확인된 최종 장수에 맞는 PPT를 제작한다.",
+              "상충 장수 조건을 임의로 선택하지 않는다."
+            ],
+            "must_do": [],
+            "must_not_do": [
+              "정확히 3장과 정확히 4장 중 하나를 임의로 선택하지 않는다."
+            ],
+            "dependencies": [],
+            "unresolved_questions": [],
+            "effective_requirement_ids": [
+              "REQ-001",
+              "REQ-002",
+              "REQ-003"
+            ],
+            "readiness_reasons": [
+              "입력 누락: 발표 주제와 내용",
+              "Q-001: 전체를 정확히 3장으로 할지 정확히 4장으로 할지 확정해 달라.",
+              "Q-002: 발표 주제와 사용할 자료는 무엇인가?",
+              "REQ-003: 전체가 동시에 정확히 3장이면서 4장이어야 하므로 조건이 충돌한다."
+            ],
+            "status": "NeedsClarification",
+            "team_prompt_id": "PROMPT-presentation"
+          }
+        ],
+        "open_questions": [
+          {
+            "question_id": "Q-001",
+            "question": "전체를 정확히 3장으로 할지 정확히 4장으로 할지 확정해 달라.",
+            "linked_requirement_ids": [
+              "REQ-001",
+              "REQ-002",
+              "REQ-003"
+            ],
+            "affected_task_ids": [
+              "TASK-001"
+            ]
+          },
+          {
+            "question_id": "Q-002",
+            "question": "발표 주제와 사용할 자료는 무엇인가?",
+            "linked_requirement_ids": [
+              "REQ-001",
+              "REQ-002"
+            ],
+            "affected_task_ids": [
+              "TASK-001"
+            ]
+          }
+        ],
+        "coordinator_notes": [
+          "Registry source path: config/team-registry.json",
+          "실제 직원 배치와 실행 가능 인력은 확인하지 않았으며 업무는 실행하지 않았다."
+        ],
+        "original_user_prompt_sha256": "447ce2c7709aa453c56cbf4abfe0b3457839adc0e7dfe1052f4f2b8746253034",
+        "registry_snapshot_sha256": "d812ead3bc9556cf1a668fb73ced8c985ed43c9a61e56e2a2ac8294ccb2bcce6",
+        "dependency_waves": [
+          [
+            "TASK-001"
+          ]
+        ],
+        "structural_validation": {
+          "valid": true,
+          "execution_performed": false,
+          "semantic_review_performed": false,
+          "limits": "ID·원문 인용·참조·의존성·소유권의 구조 검사만 수행함. 의도 해석, 팀 적합성, 원문 요구사항의 완전한 추출은 증명하지 않음."
+        },
+        "team_prompts": [
+          {
+            "team_prompt_id": "PROMPT-presentation",
+            "assigned_team_id": "presentation",
+            "task_ids": [
+              "TASK-001"
+            ],
+            "linked_requirement_ids": [
+              "REQ-001",
+              "REQ-002",
+              "REQ-003"
+            ],
+            "generated_team_prompt": "# 배정 미리보기 — 아직 전달·실행되지 않음\n## 1. 프로젝트 전체 목적\n\n전체 3장과 전체 4장이라는 상충 조건을 확인한 뒤 PPT를 제작한다.\n\n## 2. 담당 팀과 배정 업무\n\n담당: 발표 제작팀 (presentation)\n\n- TASK-001 장수 충돌 해소 후 PPT 제작: 장수 충돌 해소 후 PPT 제작\n  완료 조건: 확인된 최종 장수에 맞는 PPT를 제작한다.; 상충 장수 조건을 임의로 선택하지 않는다.\n\n범위: 위 업무만 담당하고 다른 팀의 산출물을 중복 제작하지 않는다. 등록된 전문 스킬의 고유 수행 방식은 존중하되 사용자 지정 조건은 우선한다.\n등록된 전문 스킬 경로: 없음 (자동 탐색·설치하지 않음)\n\n## 3. 관련 사용자 요구사항\n\n- REQ-001 [Constraint, explicit] PPT 전체를 반드시 정확히 3장으로 만든다.\n  원문: [USER-001] PPT 전체는 반드시 정확히 3장이어야 하고\n- REQ-002 [Constraint, explicit] 동시에 PPT 전체를 정확히 4장으로 만든다.\n  원문: [USER-001] 동시에 전체가 정확히 4장이어야 해.\n- REQ-003 [Uncertainty, explicit] 전체가 동시에 정확히 3장이면서 4장이어야 하므로 조건이 충돌한다.\n  원문: [USER-001] PPT 전체는 반드시 정확히 3장이어야 하고 동시에 전체가 정확히 4장이어야 해.\n\n## 4. 입력 자료\n\n- TASK-001: 발표 주제와 내용 (missing) — 주제와 자료가 제공되지 않았다.\n\n## 5. 필수 준수 사항\n\n- REQ-001 [Constraint, explicit] PPT 전체를 반드시 정확히 3장으로 만든다.\n  원문: [USER-001] PPT 전체는 반드시 정확히 3장이어야 하고\n- REQ-002 [Constraint, explicit] 동시에 PPT 전체를 정확히 4장으로 만든다.\n  원문: [USER-001] 동시에 전체가 정확히 4장이어야 해.\n\n## 6. 수행하지 말아야 하는 사항\n\n- TASK-001: 정확히 3장과 정확히 4장 중 하나를 임의로 선택하지 않는다.\n\n## 7. 요구 산출물 및 완료 조건\n\n- TASK-001: ART-001: 장수 충돌 해소 후 PPT 제작 결과물 — 장수 충돌 해소 후 PPT 제작를 완료한 후 생성할 예정인 산출물 / 형식: PPT / 위치: 아직 지정되지 않음\n- TASK-001 완료 조건: 확인된 최종 장수에 맞는 PPT를 제작한다.\n- TASK-001 완료 조건: 상충 장수 조건을 임의로 선택하지 않는다.\n\n## 8. 선행 업무 및 전달받을 자료\n\n- 해당 없음\n\n## 9. 후속 팀에 전달할 결과물\n\n- 해당 없음\n\n## 10. 확인이 필요한 사항\n\n- 입력 누락: 발표 주제와 내용\n- Q-001: 전체를 정확히 3장으로 할지 정확히 4장으로 할지 확정해 달라.\n- Q-002: 발표 주제와 사용할 자료는 무엇인가?\n- REQ-003: 전체가 동시에 정확히 3장이면서 4장이어야 하므로 조건이 충돌한다.\n",
+            "generated_team_prompt_sha256": "a0a1f1dca81c10b6f6279358ab3d6c8ba4aed109a71ae3cf7a0ee4bc80dda02f"
+          }
+        ]
+      }
+    },
+    {
+      "case_id": "E15",
+      "plan": {
+        "schema_version": "1.0",
+        "mode": "preview",
+        "original_user_prompt": "연구실 전등 배선을 교체해줘.",
+        "sources": [
+          {
+            "source_id": "USER-001",
+            "kind": "original",
+            "text": "연구실 전등 배선을 교체해줘."
+          }
+        ],
+        "project_goal": "연구실 전등 배선을 교체한다.",
+        "registry_snapshot": {
+          "schema_version": "1.0",
+          "registry_id": "small-lab-office-v1",
+          "source": "Existing app/SmallLab.cs Defaults() and skills/small-lab/references/teams.md; preserve the seven office teams.",
+          "coordinator": {
+            "team_id": "coordinator",
+            "name": "총괄자",
+            "role": "Manager",
+            "capacity": 1,
+            "skill_paths": [
+              "skills/small-lab/SKILL.md",
+              "skills/small-lab-task-dispatcher/SKILL.md"
+            ]
+          },
+          "teams": [
+            {
+              "team_id": "literature",
+              "name": "문헌팀",
+              "aliases": [
+                "논문 분석팀"
+              ],
+              "capacity": 3,
+              "roles": [
+                "Searcher",
+                "Scientific Reader",
+                "Mapper"
+              ],
+              "capabilities": [
+                "논문 조사 및 검색",
+                "논문 본문 및 Supporting Information 분석",
+                "과학적 주장과 근거 정리",
+                "선행연구 비교 및 레퍼런스 확보",
+                "논문 간 관계 정리"
+              ],
+              "skill_paths": [
+                "skills/small-lab/scientific-reading/SKILL.md"
+              ]
+            },
+            {
+              "team_id": "writing",
+              "name": "논문 작성팀",
+              "aliases": [
+                "글쓰기 팀"
+              ],
+              "capacity": 5,
+              "roles": [
+                "Architect",
+                "Writer",
+                "Translator",
+                "Editor",
+                "Reference"
+              ],
+              "capabilities": [
+                "문단 및 문장 구조 설계",
+                "한국어 초안 작성",
+                "영어 번역",
+                "논리 문체 용어 통일성 검토",
+                "레퍼런스 정리 및 인용 형식 통일"
+              ],
+              "skill_paths": []
+            },
+            {
+              "team_id": "figures",
+              "name": "그림 제작팀",
+              "aliases": [],
+              "capacity": 4,
+              "roles": [
+                "Planner",
+                "Origin",
+                "Corel",
+                "Reviewer"
+              ],
+              "capabilities": [
+                "그림 콘티 및 스토리라인 설계",
+                "Origin 그래프 제작",
+                "CorelDRAW 그림 제작",
+                "그림 디자인 및 시각적 통일성 검토"
+              ],
+              "skill_paths": []
+            },
+            {
+              "team_id": "presentation",
+              "name": "발표 제작팀",
+              "aliases": [
+                "PPT 제작팀"
+              ],
+              "capacity": 3,
+              "roles": [
+                "Planner",
+                "Maker",
+                "Formatter"
+              ],
+              "capabilities": [
+                "전달된 자료 및 대본 기반 콘티 구성",
+                "PPT 슬라이드 제작",
+                "정렬 및 포맷팅"
+              ],
+              "skill_paths": []
+            },
+            {
+              "team_id": "experiment",
+              "name": "실험 · 분석팀",
+              "aliases": [
+                "실험 기록팀",
+                "데이터 분석팀"
+              ],
+              "capacity": 3,
+              "roles": [
+                "Recorder",
+                "Analyst",
+                "Fitter"
+              ],
+              "capabilities": [
+                "실험 조건 정리",
+                "실험 기록 및 연구노트 작성",
+                "실험 데이터 정리 및 전처리",
+                "데이터 피팅",
+                "정량 분석 및 결과 해석"
+              ],
+              "skill_paths": []
+            },
+            {
+              "team_id": "computation",
+              "name": "계산팀",
+              "aliases": [],
+              "capacity": 3,
+              "roles": [
+                "Developer",
+                "Operator",
+                "Interpreter"
+              ],
+              "capabilities": [
+                "계산 코드 및 입력 파일 작성",
+                "계산 실행 및 중단 원인 진단과 재시작",
+                "계산 결과 해석 및 실험과 비교"
+              ],
+              "skill_paths": []
+            },
+            {
+              "team_id": "operations",
+              "name": "행정 · 일정팀",
+              "aliases": [],
+              "capacity": 3,
+              "roles": [
+                "Mail",
+                "Admin",
+                "Scheduler"
+              ],
+              "capabilities": [
+                "메일 수집 및 할 일 추출",
+                "행정 서류와 제출 요건 정리",
+                "일정과 진행 상황 보고"
+              ],
+              "skill_paths": []
+            }
+          ]
+        },
+        "requirements": [
+          {
+            "requirement_id": "REQ-001",
+            "description": "연구실 전등 배선을 교체한다.",
+            "requirement_type": "Task",
+            "explicit_or_inferred": "explicit",
+            "source_id": "USER-001",
+            "original_source_excerpt": "연구실 전등 배선을 교체해줘.",
+            "additional_sources": [],
+            "inference_reason": null,
+            "scope": "linked",
+            "disposition": "represented",
+            "treatment_reason": null,
+            "superseded_by": null
+          }
+        ],
+        "tasks": [
+          {
+            "task_id": "TASK-001",
+            "title": "연구실 전등 배선 교체",
+            "objective": "연구실 전등 배선 교체",
+            "explicit_or_inferred": "explicit",
+            "inference_reason": null,
+            "assigned_team_id": null,
+            "routing_reason": "등록된 일곱 팀에는 물리적 전등 배선 교체 역량이 없다. 행정·일정 역량만으로 operations에 배정할 수 없어 Unassigned로 유지한다.",
+            "linked_requirement_ids": [
+              "REQ-001"
+            ],
+            "inputs": [],
+            "outputs": [
+              {
+                "artifact_id": "ART-001",
+                "name": "연구실 전등 배선 교체 결과물",
+                "format": null,
+                "location": null,
+                "description": "연구실 전등 배선 교체를 완료한 후 생성할 예정인 산출물"
+              }
+            ],
+            "acceptance_criteria": [
+              "연구실 전등 배선 교체가 완료된다."
+            ],
+            "must_do": [],
+            "must_not_do": [],
+            "dependencies": [],
+            "unresolved_questions": [],
+            "effective_requirement_ids": [
+              "REQ-001"
+            ],
+            "readiness_reasons": [],
+            "status": "Unassigned",
+            "team_prompt_id": null
+          }
+        ],
+        "open_questions": [],
+        "coordinator_notes": [
+          "Registry source path: config/team-registry.json",
+          "실제 직원 배치와 실행 가능 인력은 확인하지 않았으며 업무는 실행하지 않았다.",
+          "전기 배선 교체 수행 팀을 새로 만들거나 행정 팀에 대체 배정하지 않았다."
+        ],
+        "original_user_prompt_sha256": "f9499dd7d5098873139acb687c90c96b458455c8ee8912ad420ab92b73eb9479",
+        "registry_snapshot_sha256": "d812ead3bc9556cf1a668fb73ced8c985ed43c9a61e56e2a2ac8294ccb2bcce6",
+        "dependency_waves": [
+          [
+            "TASK-001"
+          ]
+        ],
+        "structural_validation": {
+          "valid": true,
+          "execution_performed": false,
+          "semantic_review_performed": false,
+          "limits": "ID·원문 인용·참조·의존성·소유권의 구조 검사만 수행함. 의도 해석, 팀 적합성, 원문 요구사항의 완전한 추출은 증명하지 않음."
+        },
+        "team_prompts": []
+      }
+    }
+  ]
+}

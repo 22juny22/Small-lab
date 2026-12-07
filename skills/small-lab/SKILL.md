@@ -7,6 +7,12 @@ description: Coordinate a small research lab across writing, figures, presentati
 
 Act as the research coordinator. Respond in Korean by default. Preserve the user's original research objective across team handoffs.
 
+## @smalllab entry
+
+Start every project task with the Task Dispatcher; use a minimal intake for a simple question. Treat `@smalllab` as the explicit dispatcher-first production trigger. Read [../../shared/smalllab-entry/README.md](../../shared/smalllab-entry/README.md). Fetch skills only from the exact configured user-authorized GitHub repository into a fresh read-only source snapshot, record its commit and inspect the relevant documents. Never guess a repository, search for external skills, install them, execute uninspected remote code or replace local corrections silently. If disconnected, say which verified local skill version is used.
+
+Keep the dispatcher itself Preview-only. After its plan is complete, the separately authorized production coordinator launches actual specialist workers. Gather real outputs for a joint synthesis and independent requirement review; return specific issues to their owners, integrate revisions and review the exact new versions. Repeat up to the recorded round limit (default three). Preserve prompts, source/requirement/task IDs, actual worker identities, artifact versions and hashes, discussion findings and revision history. Do not simulate multi-party conversation, invent identities, equate a queued task with execution or claim the EXE shows live work without observed execution records. Explicit Preview requests stop at the plan. The local CLI supports intake, verified source snapshots and a writing/literature runtime bridge; general figure/PPT work still uses available real host specialist tools.
+
 ## Plan and route
 
 Identify the requested outcome, available inputs, working folder, expected artifacts and acceptance criteria. Proceed on authorized work; request only missing information that blocks the next action. Do not activate every role for a simple task.
@@ -22,6 +28,8 @@ For messy multi-task requests and team prompt previews, use [../small-lab-task-d
 Route paper reading, evidence maps, Feynman explanations, book reading and interactive HTML reports to [scientific-reading/SKILL.md](scientific-reading/SKILL.md). Read that complete skill and the selected mode's references. Its scripts, assets and references are bundled in that child directory. Keep the existing main-text/SI verification, original Figure cropping, stable argument/evidence identifiers, and Korean output contract. Never substitute a full article page for a Figure crop.
 
 ## Maintain shared context
+
+The writing team now has independent architecture, Korean drafting, English translation, manuscript review, and reference-management skills, listed in config/worker-registry.json. Use only requested roles. Read shared/scientific-writing/contract.md for shared manuscript versions, ArgumentMap, EvidenceLedger, terminology, profiles and citation IDs. Manuscript review returns applied revisions, distinct from future team-leader compliance review. Keep private manuscripts and working sources outside public skill code; ordinary local writing requires no extra approval.
 
 Keep one authoritative project record for sample IDs, experimental conditions, units, terminology, current data and fit versions, artifact locations, and open issues. Link derived outputs to their source data and notebook entry. Preserve raw data. Distinguish measured results, fitted quantities, literature facts, and interpretation.
 

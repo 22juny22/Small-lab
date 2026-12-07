@@ -1,0 +1,4 @@
+interface:
+  display_name: "과학 원고 검토"
+  short_description: "원고의 논리와 표현을 검토하고 수정한 전체 본문을 반환합니다."
+  default_prompt: "Use $small-lab-manuscript-reviewer to complete the requested reviewer task while preserving scientific evidence and original meaning."

@@ -1,0 +1,3 @@
+# measurement runs
+
+Every measured condition set receives an immutable run_id and condition_snapshot. Real changes create a new run; previous_run_id optionally inherits a verified continuation snapshot. Planned runs have status planned and must not be reported as measured. Preserve raw units and uncertain values such as “20 um?”; do not fill missing voltage or repetition from an instrument default. Run input source and receipt time remain attached. Entry/run/file ownership must match experiment ID. The GUI displays a union-of-condition-fields comparison with missing cells labeled unrecorded and clickable provenance.
