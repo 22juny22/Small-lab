@@ -32,13 +32,22 @@ Chat에서 이 명령은 호스트가 GitHub의 정확한 최신 ref와 Architec
 
 [Architect v2 계약](skills/small-lab-writing-architect/references/architecture-v2.md) · 구조 검사: `node --test skills/small-lab-writing-architect/tests/architecture.test.mjs`
 
+## Reference Manager v2 — 직접 호출
+
+`@small-writing-reference survey Al 박막의 초고속 EELS 온도 측정에 관한 선행연구를 조사해줘.`
+
+모드: survey(연구 현황), deep(주장별 검색·검증), novelty(유사·반박 연구), quick(특정 주장), audit(인용 검수), format(서지 정리). Chat에서 실제 사용 가능한 검색을 수행하고 출처·근거 위치·검색 한계를 표시합니다. 새 Introduction의 권장 절차는 survey → Architect → deep/novelty → Architect 수정 → Writer입니다. 직접 명령은 해당 역할만 수행하며 실제 독립 실행이나 자동 문헌 검색을 보장하지 않습니다.
+
+Reference Manager는 논리적 배정상 문헌팀(4명)으로 이동했고 논문 작성팀은 4명입니다. 기존 직원 ID writing-4와 Windows EXE 좌석 표시는 호환성을 위해 네이티브 마이그레이션 전까지 유지합니다. [Reference v2 계약](skills/small-lab-reference-manager/references/reference-v2.md)
+
 ## 실제 협업과 오피스
 
 - `AGENTS.md`: 프로젝트의 업무 분배·실제 위임·검토 원칙
 - `skills/small-lab/SKILL.md`: 총괄자
 - `skills/small-lab-task-dispatcher/`: 원문 추적과 팀 배정, Preview
 - `skills/small-lab/scientific-reading/`: 논문 읽기와 근거 정리
-- `skills/small-lab-*-writer/`, `skills/small-lab-writing-architect/`, 번역·검토·인용 관련 스킬: 글쓰기 팀
+- `skills/small-lab-*-writer/`, `skills/small-lab-writing-architect/`, 번역·검토 관련 스킬: 글쓰기 팀
+- `skills/small-lab-reference-manager/`: 문헌팀의 주장별 검색·근거 검증·인용 관리
 - `skills/scientific-ppt-builder/`: 사용자 발표 양식과 PPT 제작·검증
 - `shared/collaboration/`: 실제 작업자·산출물·검토·수정 기록
 - `shared/smalllab-entry/`: 명시적인 대화 진입과 설정된 원격 스킬 확인
