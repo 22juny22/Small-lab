@@ -101,4 +101,11 @@ class FormattingQA(unittest.TestCase):
    for i in [1,2]:Image.new('RGB',(800,600),'white').save(imdir/f'slide-{i}.png')
    v={'source_sha256':'wrong','reviewer_agent_id':'observed-reviewer','inspected_slide_numbers':[1,2],'status':'PASS'};report=qa.audit(p,base/'audit',PROFILE,render_dir=imdir,visual_review=v);self.assertFalse(report['verification']['独立 시각 검수'] if '独立 시각 검수' in report['verification'] else report['verification']['독립 시각 검수'])
    self.assertTrue((base/'audit/slide-contact-sheet.png').exists())
+ def test_partially_outside_text_frame_is_not_proven_information_loss(self):
+  with tempfile.TemporaryDirectory() as tmp:
+   p=self.fixture(Path(tmp));d=qa.extract(p,PROFILE);o=d['slides'][0]['objects'][0];o['bounds_pt']=[-20,20,300,40]
+   issues=qa.inspect_alignment(d,PROFILE,qa.THRESH);partial=[i for i in issues if i['shape_id']==o['shape_id'] and i['issue_category']=='alignment.out_of_bounds'];self.assertTrue(partial);self.assertFalse(any(i['severity']=='Critical' for i in partial))
+   o['bounds_pt']=[-400,20,300,40];issues=qa.inspect_alignment(d,PROFILE,qa.THRESH);self.assertTrue(any(i['severity']=='Critical' for i in issues if i['shape_id']==o['shape_id']))
+   empty=copy.deepcopy(o);empty.update(shape_id='empty-fixture',text='',bounds_pt=[.5,1.6,8,1],runs=[],paragraphs=[],is_textbox=True,has_visible_paint=False);d['slides'][0]['objects'].append(empty)
+   issues=qa.inspect_spacing(d,PROFILE,qa.THRESH);self.assertFalse(any(i['shape_id']=='empty-fixture' or i['comparison_target']=='empty-fixture' for i in issues))
 if __name__=='__main__':unittest.main(verbosity=2)

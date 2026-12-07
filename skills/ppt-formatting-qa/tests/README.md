@@ -6,7 +6,7 @@ Run from the Small Lab project root:
 python -m unittest discover -s skills/ppt-formatting-qa/tests -v
 ```
 
-Nine test methods passed on 2026-12-07. They create actual synthetic PPTX packages; these are not fixture research results or model responses.
+Ten test methods passed on 2026-12-07. They create actual synthetic PPTX packages; these are not fixture research results or model responses.
 
 | Case | Verification |
 | --- | --- |
@@ -27,5 +27,6 @@ Nine test methods passed on 2026-12-07. They create actual synthetic PPTX packag
 | Picture transformation regression | Changed crop or transparent-color effects with identical image bytes fail |
 | Conflicting historical profiles | A/B/A slide-type patterns remain separated, no false global rule |
 | Visual evidence version | Wrong PPTX SHA cannot authorize review; contact sheet generation tested |
+| Geometry risk versus content loss | Partial off-canvas text-frame bounds do not prove Critical information loss; wholly outside content remains Critical and invisible empty text boxes are excluded from overlaps |
 
 These tests do not certify PowerPoint-native TextRange2 bounds, actual font substitution, complex chart/table inheritance, scientific interpretation, or exact raster graph font points. Reports preserve those as NOT VERIFIED and the current adapter's overall outcome is NOT FULLY VERIFIED unless an unresolved Critical/Major issue requires FAIL.

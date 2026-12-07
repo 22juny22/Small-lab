@@ -168,6 +168,8 @@ def extract(source,profile=None):
      # DrawingML defaults: left/right 0.1in, top/bottom 0.05in.
      margins={k:float(bodyprops.get(k,default))/EMU_PT for k,default in [('lIns',91440),('rIns',91440),('tIns',45720),('bIns',45720)]}
      row={'shape_id':shape_id,'shape_name':name,'kind':kind,'role':role,'role_origin':role_origin,'bounds_pt':bounds,'rotation':rotation,'geometry_uncertain':uncertain,'text':text,'paragraphs':[],'runs':[],'margins_pt':margins,'vertical_alignment':bodyprops.get('anchor','t'),'body_properties':bodyprops,'xpath':root.getroottree().getpath(shape),'part':part,'intentional_overlap':bool(override.get('intentional_overlap')) or (not text.strip() and any(t in name.lower() for t in ['mask','box','container','background'])) or 'intentional_overlap' in desc,'override':override}
+     textbox=shape.find('.//p:cNvSpPr',N);row['is_textbox']=textbox is not None and textbox.get('txBox') in ['1','true']
+     paint=shape.find('p:spPr',N);row['has_visible_paint']=bool(paint is not None and (paint.find('a:solidFill',N) is not None or paint.find('a:gradFill',N) is not None or paint.find('a:blipFill',N) is not None or any(ln.find('a:noFill',N) is None for ln in paint.findall('a:ln',N))))
      if kind=='pic':
       blip=shape.find('.//a:blip',N);rid=blip.get('{'+R+'}embed') if blip is not None else None;target=rels(z,part).get(rid,{}).get('target');row['image_part']=target;row['image_sha256']=sha(z.read(target)) if target and target in z.namelist() else None;row['raster_typography']='NOT VERIFIED (visual inspection required)'
       crop=shape.find('p:blipFill/a:srcRect',N);row['image_crop']=dict(crop.attrib) if crop is not None else {}
@@ -365,7 +367,11 @@ def inspect_alignment(deck,profile,thresholds):
   for o in s['objects']:
    b=o['bounds_pt']
    if not b or o['geometry_uncertain']:continue
-   if b[0]<-.5 or b[1]<-.5 or b[0]+b[2]>deck['canvas_pt'][0]+.5 or b[1]+b[3]>deck['canvas_pt'][1]+.5:out.append(issue(s,o,'alignment.out_of_bounds','Critical',deck['canvas_pt'],b,'슬라이드 바깥 객체; 원래 의도한 장식 제외') if o['role']!='Decorative element' else issue(s,o,'alignment.decoration_outside','Suggestion',deck['canvas_pt'],b,'장식의 의도적 바깥 배치는 확인 대상',confidence=.4))
+   if b[0]<-.5 or b[1]<-.5 or b[0]+b[2]>deck['canvas_pt'][0]+.5 or b[1]+b[3]>deck['canvas_pt'][1]+.5:
+    wholly=b[0]+b[2]<=0 or b[1]+b[3]<=0 or b[0]>=deck['canvas_pt'][0] or b[1]>=deck['canvas_pt'][1]
+    important=o['role']!='Decorative element' and (o['text'].strip() or o['kind'] in ['pic','graphicFrame'])
+    severity='Critical' if wholly and important else 'Major' if important else 'Suggestion'
+    out.append(issue(s,o,'alignment.out_of_bounds' if important else 'alignment.decoration_outside',severity,deck['canvas_pt'],b,'완전히 화면 밖의 내용과 일부만 벗어난 텍스트 상자 여백을 구분; 부분 이탈만으로 정보 손실을 확정하지 않음',confidence=.9 if wholly else .6))
    group=o['override'].get('alignment_group')
    if group:groups[(group,o['override'].get('alignment_axis','left'))].append((s,o))
    elif o['role'] in ['Slide title','Page number']:groups[(s['slide_type']+':'+o['role'],'left')].append((s,o))
@@ -392,7 +398,7 @@ def inspect_alignment(deck,profile,thresholds):
 def inspect_spacing(deck,profile,thresholds):
  out=[]
  for s in deck['slides']:
-  objects=[o for o in s['objects'] if o['bounds_pt'] and not o['geometry_uncertain']]
+  objects=[o for o in s['objects'] if o['bounds_pt'] and not o['geometry_uncertain'] and not (o.get('is_textbox') and not o['text'].strip() and not o.get('has_visible_paint'))]
   for i,a in enumerate(objects):
    if a['intentional_overlap'] or a['role']=='Decorative element':continue
    ax,ay,aw,ah=a['bounds_pt']
@@ -543,7 +549,7 @@ def images(deck,renderdir,outdir,issues):
  paths=sorted(renderdir.glob('slide-*.png'),key=lambda p:int(re.search(r'(\d+)\.png$',p.name)[1]));thumbs=[]
  for index,p in enumerate(paths,1):
   im=Image.open(p).convert('RGB');draw=ImageDraw.Draw(im);sx=im.width/deck['canvas_pt'][0];sy=im.height/deck['canvas_pt'][1]
-  relevant=[i for i in issues if i['slide_number']==index]
+  relevant=[i for i in issues if i['slide_number']==index and i['resolution_status']=='open']
   for i in relevant:
    obj=next((o for o in deck['slides'][index-1]['objects'] if o['shape_id']==i['shape_id']),None)
    if obj and obj['bounds_pt']:
@@ -592,6 +598,7 @@ def audit(source,outdir,profile=None,thresholds=None,reference_paths=None,mode='
    if finding and resolution.get('resolution_status') in ['false_positive','intentional','resolved'] and isinstance(resolution.get('evidence'),str) and len(resolution['evidence'].strip())>15:
      if finding['severity']=='Critical':continue
      finding['resolution_status']=resolution['resolution_status'];finding['independent_resolution_evidence']=resolution['evidence'];finding['reviewer_agent_id']=visual['reviewer_agent_id']
+  if selected_render and Path(selected_render).exists():image_info=images(deck,selected_render,out,issues)
  changes={'changes':[]};regression=None
  if mode=='fix':
   if approved_ids is None:raise ValueError('Fix Mode requires explicit approved issue IDs (may be empty)')

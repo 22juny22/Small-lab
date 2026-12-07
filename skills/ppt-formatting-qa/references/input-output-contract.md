@@ -42,6 +42,8 @@ Use the visual evidence object's `issue_resolutions` array only for individually
 
 Safe automatic fixes are narrowly limited to explicitly approved issue IDs and font-family/size/color changes where the correct value is confirmed. Position, bold intent, bibliography and scientific content are not silently rewritten. Regression checks can establish package text/image preservation within their implemented scope, but exact native rendering and meaningful authorization still require independent inspection.
 
+Some renderers display PowerPoint's nonprinting editing guides. Preserve the user's view settings in the delivered deck. If a render-only copy hides guides, record both hashes and verify that only `ppt/viewProps.xml` changed; all slide, layout, master, media and image-effect parts must remain identical. Identify that derivation in the visual-review evidence instead of claiming a native PowerPoint rendering.
+
 ## Independent handoff prompt
 
 ```text
