@@ -1,6 +1,6 @@
 # Scientific Writing Team
 
-Four writing roles and the literature team's Reference Manager share a local manuscript store. Legacy worker identity writing-4 is unchanged for history and native office compatibility. Open the office, select a writing employee, then choose **전문 작업 패널 열기**. Or run:
+Four writing roles and the literature team's Paper Searcher (formerly Reference Manager) share a local manuscript store. Legacy worker identity writing-4 is unchanged for history and native office compatibility. Open the office, select a writing employee, then choose **전문 작업 패널 열기**. Or run:
 
 ```powershell
 powershell -ExecutionPolicy Bypass -File scripts/start-workers.ps1 -Worker reviewer
@@ -32,3 +32,5 @@ For metadata discovery, use `node shared/scientific-writing/cli.mjs discover inp
 Writing Architect v3 supports abstract, introduction, results, discussion, results-discussion, conclusion, manuscript and proposal profiles. New Architect outputs include section_design; the old schema_version 2 ArgumentMap is still readable. The section validator checks declared profile, explicit options, required checks and references, not scientific truth. See `skills/small-lab-writing-architect/references/architecture-v3-sections.md` and run `node --test skills/small-lab-writing-architect/tests/*.test.mjs`.
 
 Bilingual Writer v2 uses shared `bilingual-writer-v2.md` and language-specific guides. Direct commands: `@small-writing-korean` / `@small-writing-english` with draft, revise, compress or style. `style` returns a candidate profile, not approved rules; the existing private profile record mechanism remains explicit. Standalone generate includes `explicit_writer_mode` (null when inferred) and saves a proposal only. Pipeline 6/draft and 8/english keep their original modes and use draft operation. The existing collaboration bridge remains Korean-only; English is supported by standalone translator and the receipt-driven pipeline when actual host specialists are available. Run `node --test shared/scientific-writing/writer-modes.test.mjs` for explicit routing checks; this does not establish semantic writing quality.
+
+Paper Searcher owns all literature search and citation verification. New public command `@small-paper-searcher`; legacy `@small-writing-reference` remains a compatibility alias. Existing references role, skill path, schemas, and writing-4 history are unchanged.
