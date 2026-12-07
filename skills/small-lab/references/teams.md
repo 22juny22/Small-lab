@@ -7,7 +7,7 @@
 | Presentations | 3 | Planner: audience and storyboard; Maker: slides and script; Formatter: layout and consistency |
 | Experiment and analysis | 3 | Recorder: conditions and notebook; Analyst: notebook/data matching and preprocessing; Fitter: models, residuals and uncertainty |
 | Computation | 3 | Developer: code and inputs; Operator: execution and diagnosed restarts; Interpreter: results and experimental comparison |
-| Literature | 3 | Paper Searcher: broad discovery, claim-specific verification and bibliography; Paper Reader: verified reading and interactive HTML; Paper Mapper: cross-paper relationships (planned) |
+| Literature | 3 | Paper Searcher: broad discovery, claim-specific verification and bibliography; Paper Reader: verified reading and interactive HTML; Paper Mapper: standalone cross-paper maps and interactive HTML (native storage deferred) |
 | Operations | 3 | Mail: collect and extract actions; Admin: forms and requirements; Scheduler: deadlines and progress |
 | Coordinator | 1 | Decompose work, route inputs and outputs, track dependencies, consolidate questions |
 
