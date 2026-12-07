@@ -1,9 +1,11 @@
 ---
 name: small-lab-reference-manager
-description: Verify and organize scientific references for 레퍼런스 정리, DOI 검증, 인용 형식, claim evidence, BibTeX/RIS/CSL JSON.
+description: Discover, verify and organize claim-specific scientific evidence in the literature team for 문헌 조사, 독창성 검토, DOI 검증, 인용 형식, BibTeX/RIS/CSL JSON.
 ---
 
 # small-lab-reference-manager
+
+Version 2. Read [claim-first discovery and verification](references/reference-v2.md) in full. Direct Chat command: `@small-writing-reference`. Select survey, deep, novelty, quick, audit or format; distinguish actual search from proposed queries. Use claim-level evidence and send contradictions/limitations back to Architect. Reference Manager is assigned to the literature team; the legacy runtime member ID remains writing-4 for existing history and office compatibility.
 
 Read [role contract](references/contract.md), [common writing guide](references/style-guide.md), [workspace](references/workspace.md), and [source analysis](references/source-analysis.md).
 

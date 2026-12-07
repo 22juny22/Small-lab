@@ -1,7 +1,7 @@
 {
   "schema_version": "1.0",
   "registry_id": "small-lab-office-v1",
-  "source": "Existing app/SmallLab.cs Defaults() and skills/small-lab/references/teams.md; preserve the seven office teams.",
+  "source": "User-approved logical routing: Reference belongs to literature; preserve seven teams and 24 team seats. Legacy EXE seat layout and runtime member ID writing-4 are retained pending native migration.",
   "coordinator": {
     "team_id": "coordinator",
     "name": "총괄자",
@@ -19,21 +19,25 @@
       "aliases": [
         "논문 분석팀"
       ],
-      "capacity": 3,
+      "capacity": 4,
       "roles": [
         "Searcher",
         "Scientific Reader",
-        "Mapper"
+        "Mapper",
+        "Reference"
       ],
       "capabilities": [
         "논문 조사 및 검색",
         "논문 본문 및 Supporting Information 분석",
         "과학적 주장과 근거 정리",
         "선행연구 비교 및 레퍼런스 확보",
-        "논문 간 관계 정리"
+        "논문 간 관계 정리",
+        "주장별 문헌 검색·근거 검증·독창성 검토",
+        "레퍼런스 정리 및 인용 형식 통일"
       ],
       "skill_paths": [
-        "skills/small-lab/scientific-reading/SKILL.md"
+        "skills/small-lab/scientific-reading/SKILL.md",
+        "skills/small-lab-reference-manager/SKILL.md"
       ]
     },
     {
@@ -42,28 +46,25 @@
       "aliases": [
         "글쓰기 팀"
       ],
-      "capacity": 5,
+      "capacity": 4,
       "roles": [
         "Architect",
         "Writer",
         "Translator",
-        "Editor",
-        "Reference"
+        "Editor"
       ],
       "capabilities": [
         "문단 및 문장 구조 설계",
         "한국어 초안 작성",
         "영어 번역",
         "논리 문체 용어 통일성 검토",
-        "레퍼런스 정리 및 인용 형식 통일",
         "Scientific presentation slide text and speaker script writing/review"
       ],
       "skill_paths": [
         "skills/small-lab-writing-architect/SKILL.md",
         "skills/small-lab-korean-scientific-writer/SKILL.md",
         "skills/small-lab-scientific-english-translator/SKILL.md",
-        "skills/small-lab-manuscript-reviewer/SKILL.md",
-        "skills/small-lab-reference-manager/SKILL.md"
+        "skills/small-lab-manuscript-reviewer/SKILL.md"
       ]
     },
     {
