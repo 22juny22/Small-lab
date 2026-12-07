@@ -1,7 +1,7 @@
 {
   "schema_version": "1.0",
   "registry_id": "small-lab-office-v1",
-  "source": "Logical literature team consolidated into three roles: Paper Searcher (former Reference Manager), Paper Reader, Paper Mapper (planned); legacy runtime IDs and native seats preserved until migration. Writing team five roles; seven teams.",
+  "source": "Logical literature team consolidated into three roles: Paper Searcher (former Reference Manager), Paper Reader, Paper Mapper (standalone implemented; native library deferred); legacy runtime IDs and native seats preserved until migration. Writing team five roles; seven teams.",
   "coordinator": {
     "team_id": "coordinator",
     "name": "총괄자",
@@ -36,7 +36,8 @@
       ],
       "skill_paths": [
         "skills/small-lab/scientific-reading/SKILL.md",
-        "skills/small-lab-reference-manager/SKILL.md"
+        "skills/small-lab-reference-manager/SKILL.md",
+        "skills/small-lab-paper-mapper/SKILL.md"
       ]
     },
     {
