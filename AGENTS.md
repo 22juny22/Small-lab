@@ -1,5 +1,9 @@
 # Small Lab execution
 
+## Deferred native EXE storage requirement — SMALLLAB_NATIVE_STORAGE_V1
+
+Before any Windows EXE, installer, app settings/data-root, workspace persistence, credential storage or native migration task, read [docs/future-native-storage.md](docs/future-native-storage.md). This user-requested backlog marker records installable Small Lab with a configurable persistent shared data root for Reader HTML/graphs, research artifacts, mail integration state, research notes and Korean/English writing styles. Separate program files, private data and OS-protected secrets; preserve task-scoped versus approved style, current authorization and existing records. Status: DEFERRED, not permission to install or migrate now. Reopen when native implementation is explicitly requested; do not remove the marker until verified implementation.
+
 ## Direct Architect chat command
 
 A leading `@small-writing-architect` selects only the Writing Architect role. Fetch the exact authorized repository and verified revision, then read the role SKILL.md, architecture-v2 guide, architecture-v3-sections guide, common style, contract and scientific-text-formatting rules. Support abstract, introduction, results, discussion, results-discussion, conclusion, manuscript and proposal profiles; infer the omitted section, and select deep/compact independently. Title and Methods have no dedicated profile. Apply section-specific checks; new runtime outputs include section_design. Respect explicit Preview/no-execution requests. Report actual source retrieval and do not claim native mention registration, independent delegation or local persistence from direct chat application. No automatic changes to the repository from a writing request.
