@@ -21,8 +21,8 @@ Small Lab은 Writing, Literature, Figures, Presentation, Experiment & Analysis, 
 | Member | Role | Modes |
 | --- | --- | --- |
 | [Writing Architect](skills/small-lab-writing-architect/SKILL.md) | 핵심 연구 질문과 문단·문장 논리 설계 | `abstract`, `introduction`, `results`, `discussion`, `results-discussion`, `conclusion`, `manuscript`, `proposal` · 깊이: `compact`, `deep` |
-| [Korean Writer](skills/small-lab-korean-scientific-writer/SKILL.md) | 한국어 과학 원고 작성 | Draft |
-| [English Translator](skills/small-lab-scientific-english-translator/SKILL.md) | 학술 영어 번역 | Translation |
+| [Korean Writer](skills/small-lab-korean-scientific-writer/SKILL.md) | 한국어 과학 원고 작성·교정 | `draft`, `revise`, `compress`, `style` |
+| [English Translator](skills/small-lab-scientific-english-translator/SKILL.md) | 학술 영어 작성·번역·교정 | `draft`, `revise`, `compress`, `style` |
 | [Writing Evaluator](skills/small-lab-writing-evaluator/SKILL.md) | 단계별 산출물 평가 및 수정 지시 | `architecture`, `korean`, `english`, `final` |
 | [Manuscript Reviewer](skills/small-lab-manuscript-reviewer/SKILL.md) | 최종 원고 검수 및 교정 (선택) | Review |
 
@@ -31,4 +31,7 @@ Small Lab은 Writing, Literature, Figures, Presentation, Experiment & Analysis, 
 | [Reference Manager](skills/small-lab-reference-manager/SKILL.md) · Literature Team | 문헌 조사, 독창성 및 근거 검증, 인용 정리 | `survey`, `novelty`, `deep`, `quick`, `audit`, `format` |
 | [Writing Pipeline](skills/small-lab-writing-pipeline/SKILL.md) · System | 평가 검증, 단계 진행, 재평가 및 복귀 관리 | Production · 내부 Evaluation Audit |
 
-*Draft, Translation, Review는 기본 작업 유형이며 별도로 정의된 호출 모드는 아닙니다. Pipeline은 팀원이 아닌 협업 관리 시스템입니다.*
+*Review는 기본 작업 유형입니다. Pipeline은 팀원이 아닌 협업 관리 시스템입니다.*
+
+
+한국어·영어 Writer v2 직접 호출: `@small-writing-korean [mode]` / `@small-writing-english [mode]`. 모드 생략 시 자연어 요청으로 선택합니다. `style`은 근거 기반 문체 후보를 제안하며 별도 사용자 승인 없이는 등록하지 않습니다. 기존 Pipeline 6/draft와 8/english 단계는 유지합니다. [공통 작업 지침](shared/scientific-writing/bilingual-writer-v2.md) · [한국어 규칙](skills/small-lab-korean-scientific-writer/references/korean-writing-v2.md) · [영어 규칙](skills/small-lab-scientific-english-translator/references/english-writing-v2.md)
