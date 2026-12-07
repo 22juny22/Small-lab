@@ -116,6 +116,8 @@ export const stages = [
   }
 ];
 
+export const auditCriteria = ["issue_validity","requirement_alignment","root_cause_accuracy","revision_necessity","revision_feasibility","revision_side_effect","evaluation_completeness","consistency"];
+
 function requireThat(condition,message){if(!condition)throw Error(message);}
 
 function nonempty(x){return typeof x==="string"&&x.trim().length>0;}
@@ -124,13 +126,16 @@ export function initPipeline(input){
  requireThat(nonempty(input.run_id)&&nonempty(input.original_user_prompt),"run_id and exact original_user_prompt required");
  requireThat(input.execution_mode==="production","Preview does not create or execute a pipeline");
  const limit=input.max_rollbacks??3;requireThat(Number.isInteger(limit)&&limit>=0&&limit<=10,"max_rollbacks must be 0..10");
- return {schema_version:1,run_id:input.run_id,manuscript_id:input.manuscript_id??null,base_manuscript_version:input.base_manuscript_version??null,original_user_prompt:input.original_user_prompt,source_revision:input.source_revision??null,version:0,status:"ready",current_step:1,max_rollbacks:limit,rollback_count:0,active:{},history:[],feedback:null,blocker:null};
+ const auditLimit=input.max_re_evaluations??2;requireThat(Number.isInteger(auditLimit)&&auditLimit>=0&&auditLimit<=10,"max_re_evaluations must be 0..10");
+ return {schema_version:2,max_re_evaluations:auditLimit,re_evaluation_count:0,pending_evaluation:null,audit_feedback:null,run_id:input.run_id,manuscript_id:input.manuscript_id??null,base_manuscript_version:input.base_manuscript_version??null,original_user_prompt:input.original_user_prompt,source_revision:input.source_revision??null,version:0,status:"ready",current_step:1,max_rollbacks:limit,rollback_count:0,active:{},history:[],feedback:null,blocker:null};
 }
 
 export function nextStage(run){
- if(run.status!=="ready")return {status:run.status,blocker:run.blocker,version:run.version};
- const stage=stages[run.current_step-1];
- return {status:"ready",run_id:run.run_id,expected_version:run.version,stage,original_user_prompt:run.original_user_prompt,source_revision:run.source_revision,manuscript_id:run.manuscript_id,active_inputs:Object.values(run.active).sort((a,b)=>a.step-b.step),feedback:run.feedback,previous_attempts:run.history.filter(x=>x.step===stage.id),instruction:"Launch the actual role via available host tools. Supply exact active inputs, user requirements, and feedback. If unavailable, block; do not simulate. Submit the actual output and observed receipt."};
+ requireThat(run.schema_version===2,"Legacy pipeline: start a new audited run; no automatic migration");
+ if(!["ready","awaiting_audit"].includes(run.status))return {status:run.status,blocker:run.blocker,version:run.version};
+ const gate=stages[run.current_step-1];
+ const stage=run.status==="awaiting_audit"?{id:gate.id,role:"auditor",mode:gate.mode,skill:"small-lab-writing-pipeline",criteria:auditCriteria}:gate;
+ return {status:run.status,gate, pending_evaluation:run.pending_evaluation,audit_feedback:run.audit_feedback,run_id:run.run_id,expected_version:run.version,stage,original_user_prompt:run.original_user_prompt,source_revision:run.source_revision,manuscript_id:run.manuscript_id,active_inputs:Object.values(run.active).sort((a,b)=>a.step-b.step),feedback:run.feedback,previous_attempts:run.history.filter(x=>x.step===stage.id),instruction:run.status==="awaiting_audit"?"Launch a separate Evaluation Auditor; read references/evaluation-audit.md, inspect exact artifacts and the pending evaluation. Submit actual audit receipt; never alter the draft.":"Launch the actual role via available host tools. Supply exact active inputs, user requirements, feedback and any audit rejection. If unavailable, block; do not simulate. Submit actual output and observed receipt."};
 }
 
 function validateEvaluation(stage,run,e,agent){
@@ -161,35 +166,79 @@ function validateEvaluation(stage,run,e,agent){
  return actionable;
 }
 
+function validateAudit(gate,run,a,agent){
+ const e=run.pending_evaluation;
+ requireThat(e&&a&&["accept","reject","request_clarification","request_re_evaluation","escalate"].includes(a.verdict),"Invalid audit verdict");
+ requireThat(a.evaluation_receipt_id===e.receipt_id&&a.evaluation_artifact_hash===e.artifact_hash,"Audit must identify exact pending evaluation receipt and hash");
+ requireThat(agent!==e.agent_id&&!Object.values(run.active).some(x=>x.role!=="evaluator"&&x.agent_id===agent),"Auditor must be independent of evaluator and active producers");
+ const expected=Object.values(run.active).filter(x=>x.role!=="evaluator").map(x=>x.receipt_id).sort();
+ const actual=Array.isArray(a.reviewed_receipt_ids)?[...a.reviewed_receipt_ids].sort():[];
+ requireThat(JSON.stringify(expected)===JSON.stringify(actual),"Audit must identify all active producer receipts");
+ requireThat(Array.isArray(a.checks)&&a.checks.length===auditCriteria.length&&new Set(a.checks.map(x=>x.criterion)).size===auditCriteria.length&&auditCriteria.every(k=>a.checks.some(x=>x.criterion===k)),"Every audit criterion must be checked once");
+ for(const c of a.checks)requireThat(["pass","fail","unverified","not_applicable"].includes(c.status)&&nonempty(c.rationale),"Missing audit criterion rationale");
+ requireThat(Array.isArray(a.issue_decisions),"Audit issue_decisions required");
+ const ids=e.artifact.issues.map(x=>x.issue_id);
+ requireThat(a.issue_decisions.length===ids.length&&new Set(a.issue_decisions.map(x=>x.issue_id)).size===ids.length&&ids.every(k=>a.issue_decisions.some(x=>x.issue_id===k)),"Every evaluator issue must have exactly one audit decision");
+ for(const x of a.issue_decisions)requireThat(["accept","reject","unclear"].includes(x.decision)&&nonempty(x.rationale),"Invalid audit issue decision");
+ requireThat(Array.isArray(a.missing_issues)&&a.missing_issues.every(x=>x&&nonempty(x.location)&&nonempty(x.problem)&&nonempty(x.rationale)),"Missing-issue findings need location, problem and rationale");
+ requireThat(nonempty(a.rationale),"Audit rationale required");
+ if(a.verdict==="accept"){
+  requireThat(!a.checks.some(x=>["fail","unverified"].includes(x.status))&&a.issue_decisions.every(x=>x.decision==="accept")&&!a.missing_issues.length,"Accept cannot hide audit disagreements or omitted issues");
+  const actionable=e.artifact.issues.filter(x=>x.severity!=="Suggestion");
+  if(e.artifact.verdict==="revision_required"&&gate.id!==11)requireThat(actionable.every(x=>x.origin_step===gate.id-1),"Early gate cannot approve revision with upstream origin; request re-evaluation or escalate");
+ }else if(a.verdict==="escalate"){requireThat(nonempty(a.blocker),"Escalation reason required");}
+ else {requireThat(nonempty(a.re_evaluation_instruction),"Rejected audit requires concrete re-evaluation instruction");requireThat(a.checks.some(x=>["fail","unverified"].includes(x.status))||a.issue_decisions.some(x=>x.decision!=="accept")||a.missing_issues.length,"Re-evaluation requires a concrete audit disagreement");}
+}
+
 export function submitStage(run,input){
- requireThat(run.status==="ready","Run is not accepting results");
+ requireThat(run.schema_version===2,"Legacy pipeline: start a new audited run; no automatic migration");
+ requireThat(["ready","awaiting_audit"].includes(run.status),"Run is not accepting results");
  requireThat(input.expected_version===run.version&&input.step===run.current_step,"Stale or out-of-order result");
- const stage=stages[run.current_step-1];
- requireThat(input.role===stage.role&&input.mode===stage.mode,"Wrong role or mode");
+ const stage=stages[run.current_step-1],isAudit=run.status==="awaiting_audit";
+ requireThat(input.role===(isAudit?"auditor":stage.role)&&input.mode===stage.mode,"Wrong role or mode");
  requireThat(nonempty(input.agent_id)&&nonempty(input.receipt_id)&&!run.history.some(x=>x.receipt_id===input.receipt_id),"Actual unique agent and receipt IDs required");
  requireThat(nonempty(input.artifact_hash)&&/^[a-f0-9]{64}$/.test(input.artifact_hash),"Artifact SHA-256 required");
  requireThat(input.artifact&&typeof input.artifact==="object"&&!Array.isArray(input.artifact),"Structured artifact required");
- const record={step:stage.id,role:stage.role,mode:stage.mode,agent_id:input.agent_id,receipt_id:input.receipt_id,artifact_hash:input.artifact_hash,artifact:input.artifact,submitted_at:input.submitted_at??null};
- let action=null;
- if(stage.role==="evaluator")action=validateEvaluation(stage,run,input.artifact,input.agent_id);
+ const record={step:stage.id,role:input.role,mode:stage.mode,agent_id:input.agent_id,receipt_id:input.receipt_id,artifact_hash:input.artifact_hash,artifact:input.artifact,submitted_at:input.submitted_at??null};
+ if(isAudit)validateAudit(stage,run,input.artifact,input.agent_id);
+ else if(stage.role==="evaluator")validateEvaluation(stage,run,input.artifact,input.agent_id);
  else requireThat(nonempty(input.artifact.completed_text),"Actual completed_text required");
  const out={...run,version:run.version+1,active:{...run.active},history:[...run.history,record]};
- if(stage.role==="evaluator"&&input.artifact.verdict==="blocked"){out.status="blocked";out.blocker=input.artifact.blocker;return out;}
- if(stage.role==="evaluator"&&input.artifact.verdict==="revision_required"){
+ if(!isAudit){
+  if(stage.role==="evaluator"){
+   out.pending_evaluation=record;out.status="awaiting_audit";return out;
+  }
+  out.active[stage.id]=record;out.current_step=stage.id+1;return out;
+ }
+ const evaluation=run.pending_evaluation,a=input.artifact,e=evaluation.artifact;
+ out.pending_evaluation=null;
+ if(a.verdict==="escalate"){out.status="blocked";out.blocker=a.blocker;out.audit_feedback={evaluation,audit:record};return out;}
+ if(a.verdict!=="accept"){
+  out.audit_feedback={evaluation,audit:record};
+  if(out.re_evaluation_count>=out.max_re_evaluations){out.status="blocked";out.blocker="Audit re-evaluation limit exhausted; unresolved disagreement retained.";return out;}
+  out.re_evaluation_count++;out.status="ready";return out;
+ }
+ out.audit_feedback=null;out.re_evaluation_count=0;out.status="ready";
+ const approved={...evaluation,audit:{agent_id:record.agent_id,receipt_id:record.receipt_id,artifact_hash:record.artifact_hash,artifact:record.artifact}};
+ if(e.verdict==="blocked"){out.status="blocked";out.blocker=e.blocker;return out;}
+ if(e.verdict==="revision_required"){
+  const action=e.issues.filter(i=>i.severity!=="Suggestion");
   const target=stage.id===11?Math.min(...action.map(i=>i.origin_step)):stage.id-1;
-  out.feedback={gate:stage.id,target_step:target,evaluation_receipt_id:record.receipt_id,issues:action};
+  out.feedback={gate:stage.id,target_step:target,evaluation_receipt_id:evaluation.receipt_id,audit_receipt_id:record.receipt_id,issues:action};
   if(out.rollback_count>=out.max_rollbacks){out.status="blocked";out.blocker="Rollback limit exhausted; unresolved issues retained.";return out;}
   out.rollback_count++;out.current_step=target;
   for(const k of Object.keys(out.active))if(Number(k)>=target)delete out.active[k];
   return out;
  }
- out.active[stage.id]=record;
- if(stage.id===11){out.status="completed";out.current_step=null;out.feedback=null;}else{out.current_step=stage.id+1;}
+ out.active[stage.id]=approved;
+ if(stage.id===11){out.status="completed";out.current_step=null;out.feedback=null;}
+ else {out.current_step=stage.id+1;out.feedback=null;}
  return out;
 }
 
 export function blockPipeline(run,input){
- requireThat(run.status==="ready"&&input.expected_version===run.version,"Stale or terminal run");
+ requireThat(run.schema_version===2,"Legacy pipeline: start a new audited run; no automatic migration");
+ requireThat(["ready","awaiting_audit"].includes(run.status)&&input.expected_version===run.version,"Stale or terminal run");
  requireThat(nonempty(input.reason),"Blocking reason required");
  return {...run,version:run.version+1,status:"blocked",blocker:input.reason};
 }

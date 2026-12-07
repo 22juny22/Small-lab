@@ -33,3 +33,5 @@ The native execution window offers only user-approved ChatGPT plan usage and log
 ## Explicit writing pipeline and evaluator
 
 A leading `@small-writing-pipeline` selects the explicit eleven-stage bilingual workflow in skills/small-lab-writing-pipeline/SKILL.md and shared/scientific-writing/pipeline/README.md; `@small-writing-evaluator` selects only the specified independent evaluation mode in skills/small-lab-writing-evaluator/SKILL.md. Fetch the authorized revision. Keep Preview no-execution, single-role requests single-role, and preserve actual agent receipts; no fake multi-agent runs. The new receipt-driven CLI controls progression/rollback but does not launch specialists. Existing collaboration bridge remains responsible for real agent tracking. Native office integration is not yet established.
+
+Every explicit writing pipeline gate requires a distinct actual Evaluation Auditor under the Pipeline skill before accepting any evaluator verdict. Follow references/evaluation-audit.md; audit rejection returns to the evaluator without writer rollback. Do not impersonate an auditor or bypass missing independent agent tooling.
