@@ -1,4 +1,6 @@
-# Scientific Reading runtime resources
+# Paper Reader runtime resources
+
+Canonical Chat command: `@small-paper-reader`. Existing DeepRead skill identity and resources remain unchanged; `@small-paper-mapper` is reserved for the unimplemented cross-paper role.
 
 The existing project skill remains at `skills/small-lab/scientific-reading/SKILL.md`. Its locally missing renderer, schemas, assets and references were recovered from the installed Scientific Paper Reader / dsh-deepread package, without replacing the existing skill instructions. Source package: `Plugin_8d4666b413488191bd49ad99fa236b8f/dsh-deepread`. The original MIT license and copyright are retained in `resources/LICENSE`.
 
