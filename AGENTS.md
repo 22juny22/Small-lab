@@ -4,6 +4,10 @@
 
 A leading `@small-writing-architect` selects only the Writing Architect role. Fetch the exact authorized repository and verified revision, then read the role SKILL.md, architecture-v2 guide, common style, contract and scientific-text-formatting rules. Respect explicit Preview/no-execution requests. Report actual source retrieval and do not claim native mention registration, independent delegation or local persistence from direct chat application. No automatic changes to the repository from a writing request.
 
+## Direct Reference Manager chat command
+
+A leading `@small-writing-reference` selects only the literature team's Reference Manager. Fetch the exact authorized repository and verified revision; read its SKILL.md, reference-v2 guide, common contract/style and formatting rules. Support survey, deep, novelty, quick, audit, format. Use real available search tools, log actual queries and source-access levels; if unavailable return bounded source requests. Respect Preview and never claim a separate agent or automatic local persistence from direct chat. For a new Introduction prefer survey → Architect → claim-level evidence → Architect refinement; no forced multi-role execution in a direct command. Preserve the legacy `writing-4` runtime identity until native migration.
+
 ## Dispatcher-first project entry
 
 For every task request in this project, begin with `skills/small-lab-task-dispatcher/SKILL.md`: preserve the original instruction, extract requirements, route to the configured teams and retain standalone handoffs before production. Do not force unnecessary staff on a simple question. A concise direct answer may follow a minimal intake; complex work requires recorded requirements and task ownership.
