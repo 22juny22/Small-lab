@@ -17,3 +17,6 @@ Read [role contract](references/contract.md), [common writing guide](references/
 
 
 Read `../scientific-text-formatting.md` and enforce its native superscript/subscript formatting rule. Use ordinary characters with actual run formatting, never Unicode script glyphs. Preserve structured script metadata in plain-text handoffs.
+
+
+For manuscript citation and submission-related work read ../../shared/scientific-writing/manuscript-checklist.md (especially MC01 and MC09–MC11). Verify exact official journal instructions and current editorial information when relevant; check actual citation matching, numbering/order, author diacritics, journal abbreviations and title casing. Evaluate scientific support by relevance, rigor and actual evidence, not author nationality or journal label alone; no forced reviewer/influential-author citations. Treat venue filters only as explicit search preferences and disclose scope limits. Never invent or submit reviewer suggestions.

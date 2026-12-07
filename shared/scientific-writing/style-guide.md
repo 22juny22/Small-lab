@@ -1,6 +1,6 @@
 # Small Lab shared writing guide
 
-Contents: output format (§3.1), verbs (§3.2), tense (§3.3), voice (§3.4), non-finite forms (§3.5), abbreviations/terminology (§3.6), numbers/units (§3.7), sentence construction (§3.8), information flow (§3.9), claim strength (§3.10), references/manuals (§3.11), precedence (§3.12).
+Contents: output format (§3.1), verbs (§3.2), tense (§3.3), voice (§3.4), non-finite forms (§3.5), abbreviations/terminology (§3.6), numbers/units (§3.7), sentence construction (§3.8), information flow (§3.9), claim strength (§3.10), references/manuals (§3.11), precedence (§3.12), native scientific notation and manuscript checks (§3.13).
 
 User-specified baseline. Preserve scientific meaning before stylistic edits. Journal-specific overrides require verified official instructions. This guide does not authorize new scientific claims.
 
@@ -28,7 +28,7 @@ User-specified baseline. Preserve scientific meaning before stylistic edits. Jou
 
 문법적 오류나 단순 표현 개선을 문장별로 반복 설명하지 않는다.
 
-최종 검수 담당자가 문제점을 발견하면 개선 방향만 제시하는 것으로 끝내지 않고, 권한 범위 내에서 해당 수정 사항을 반영한 완성된 원고를 함께 제공한다.
+최종 검수에서 문제를 발견하면 Evaluator는 구체적인 수정 지시를 작성하고, 해당 Writer 또는 담당자가 이를 반영한 완성된 원고를 제공한다. 수정본은 다시 평가·감사한다.
 
 다만 원고의 과학적 결론을 변경하거나 사용자가 제공하지 않은 근거를 추가해야 하는 경우에는 임의로 수정하지 않고 확인이 필요한 문제로 분리한다.
 
@@ -357,3 +357,9 @@ To change the flow rate
 글쓰기 규칙을 기계적으로 적용하여 과학적 의미나 가독성을 손상시키지 않는다.
 
 
+
+### 3.13. Native scientific notation and manuscript checks
+
+한국어와 영어에 동일하게 적용한다. 워드, 한글(HWP/HWPX), PPT 등 편집 가능한 형식에서 윗첨자·아랫첨자는 일반 숫자와 문자에 실제 첨자 속성을 적용한다. 유니코드 첨자 글자나 임의의 글자 크기 축소로 대체하지 않는다. 하이픈(-, U+002D), 수학적 마이너스(−, U+2212), en dash(–, U+2013)를 용도에 따라 구분한다. 자세한 형식 및 실제 저장 파일 검증 방법은 [공통 과학 표기 규칙](../../skills/scientific-text-formatting.md)을 따른다.
+
+[Manuscript checklist](manuscript-checklist.md)를 초안 작성·교정·최종 평가 시 필요한 범위에 적용한다. 표기, 약어, 문법, 수치·유효숫자, 그림/표/Scheme 번호·호출, 인용을 검토하고, 투고용 문서인 경우 실제 저널 지침, 제목·저자·소속·교신 이메일, SI·Cover Letter·TOC 등 패키지 간 일치, 분량·페이지·감사의 글·펀딩을 확인한다. 저널별 조건과 제공된 그룹 양식만 적용하며 없는 입력이나 검증을 만들어내지 않는다. 최종 Evaluator는 원고 작성자가 아니라 문제와 수정 담당자를 지정한다. 수정 후 실제 산출물을 재검수한다.

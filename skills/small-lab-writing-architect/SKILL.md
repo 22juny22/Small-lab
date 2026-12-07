@@ -19,3 +19,6 @@ Read [role contract](references/contract.md), [common writing guide](references/
 
 
 Read `../scientific-text-formatting.md` and enforce its native superscript/subscript formatting rule. Use ordinary characters with actual run formatting, never Unicode script glyphs. Preserve structured script metadata in plain-text handoffs.
+
+
+At manuscript or submission-package intake, consult ../../shared/scientific-writing/manuscript-checklist.md (MC01–MC03) to identify applicable required deliverables, official venue constraints, provided group template and cross-document metadata. Do not invent requirements for a report or local section task. Carry the actual constraints and missing inputs into the Writer handoff.
