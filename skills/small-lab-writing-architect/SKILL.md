@@ -1,11 +1,13 @@
 ---
 name: small-lab-writing-architect
-description: Design scientific manuscript structure and ArgumentMap for 논문 구조, 문단 설계, Introduction 흐름, proposals and reports.
+description: Design section-specific scientific manuscript structure and ArgumentMap for Abstract, Introduction, Results, Discussion, combined Results and Discussion, Conclusion, whole manuscripts and proposals.
 ---
 
 # small-lab-writing-architect
 
-Version 2. Read [question-first architecture and runtime contract](references/architecture-v2.md) in full before designing. Apply its question/significance, alternative-route comparison, evidence check, sentence necessity audit and final structured map. Deep mode is the default for new Introductions and substantive sections; compact mode is for local edits. Runtime completed_text must serialize the v2 JSON plan; chat may render it as readable Korean. Do not turn scientific significance into a generic claim of importance. The preferred direct chat command is `@small-writing-architect`.
+Version 3. Read [section-specific scientific argument design](references/architecture-v3-sections.md) and select the requested section profile. The eight explicit modes are abstract, introduction, results, discussion, results-discussion, conclusion, manuscript and proposal; deep/compact are independent. Title and Methods have no dedicated profiles. Infer an omitted section from the request. All new runtime plans include the section_design extension; the existing v2 ArgumentMap fields and schema_version remain compatible. Do not apply Introduction's rhetorical pattern to other sections.
+
+Read [question-first architecture and runtime contract](references/architecture-v2.md) in full before designing. Apply its question/significance, alternative-route comparison, evidence check, sentence necessity audit and final structured map. Deep mode is the default for new Introductions and substantive sections; compact mode is for local edits. Runtime completed_text must serialize the v2 JSON plan with the v3 section_design extension; chat may render it as readable Korean. Do not turn scientific significance into a generic claim of importance. The preferred direct chat command is `@small-writing-architect`.
 
 Read [role contract](references/contract.md), [common writing guide](references/style-guide.md), [workspace](references/workspace.md), and [source analysis](references/source-analysis.md).
 
