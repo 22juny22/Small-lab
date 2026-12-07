@@ -1,0 +1,20 @@
+# Korean scientific writing — realization rules
+
+Use with bilingual-writer-v2.md and the common style guide. Prioritize natural Korean scientific prose, precise meaning and later translation readiness. These are default skill rules, not inferred personal preferences.
+
+## Sentence construction
+- Put the topic and core action in a clear subject–predicate relationship; supply an actor only if supported by source/context. Avoid unclear omitted subjects in long or mixed-action clauses. Make modifier attachment, measurement object, comparison reference and conditions explicit.
+- Prefer direct verbs over unnecessary action nouns: "측정의 수행을 통해" → "측정하여"; "분석을 진행하였다" → "분석하였다"; "확인을 하고자 한다" → "확인하고자 한다". Keep established concept nouns such as 여기, 완화, 재결합, 열팽창, 양성자 전달 when they identify the scientific subject. Do not mechanically delete all nominalization or use active voice everywhere.
+- Avoid stacked 의/에 대한/에 있어/관련하여/것으로 판단되는 expressions when a direct construction preserves meaning. Use particles accurately; avoid long chains of nested modifiers, ambiguous 주어–서술어 correspondence, duplicated causation, double passive and excessive translationese. Split only when necessary; preserve relation and rhythm.
+- Choose concrete terms and stable Korean/English technical terminology according to supplied glossary and approved examples. Do not force translation of defined English terms or invent expansions. Use subject and scope appropriate to each clause; distinguish 자료, 신호, 물리량, 모델 and 해석.
+- Preserve causal vs temporal vs correlational relation; e.g., do not convert "이후" into "때문에". Resolve 이것/이러한/이를 by naming the relevant finding or process where ambiguous; do not mechanically replace clear pronouns.
+- Use precise scientific predicates: 관측하였다 for observed signals, 측정하였다 for measured quantities, 산출/추정하였다 for analysis-derived values, 부합한다 for compatibility, 시사한다/가능성이 있다 for qualified interpretations, 규명/확립하였다 only at supported strength. The vocabulary is contextual, not a fixed strength ladder. A fit and a mechanism are different claims. Do not remove negative results or qualifiers.
+
+## Paragraph and genre
+- Realize the main paragraph function using given-to-new flow, with a substantive final stress rather than generic importance. Reuse established terms when clarity requires repetition; do not replace synonyms solely for variety.
+- Delete filler such as "체계적이고 종합적으로", "다양한 측면에서", "보다 심층적인 이해", "중요한 역할을 수행", "새로운 가능성", "기반을 마련" only where they add no concrete information. Keep actual quantitative or mechanistic significance. Avoid invented applications or follow-up experiments to increase length.
+- Manuscript: coherent declarative prose, precise observed/derived/inferred distinctions and bounded contribution. Proposal: explicit need, hypothesis, objective, method, deliverable, expected not observed result; use the supplied official template and keep approved endings (e.g., ~하고자 함 or ~한다) consistent; no forced ending across genres. Report: distinguish completed, ongoing, planned and blocked. Slide text: compact informative bullets/phrases when appropriate, not a full manuscript; script only if explicitly requested. Notebook-style text: preserve raw facts and route record persistence to Recorder, not Writer.
+- For English-bound Korean, avoid underspecified wording such as "이를 기반으로 특성을 확인하였다" if source provides the actual observable and relationship. Do not make Korean unnatural to mimic English. Keep terminology, agent, temporal order, condition and comparison identifiable. The English translator chooses idiomatic English.
+
+## Self-check
+For each paragraph, test approved purpose coverage, actual connection between sentences, subject/predicate, unnecessary wording, consistent terminology, source and qualifier preservation, and translation readiness. Correct all linguistic issues in the returned text. Do not present the checklist as independent scientific review. For style extraction, keep observed/proposed patterns separate from approved personal rules.
