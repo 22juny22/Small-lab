@@ -1,7 +1,7 @@
 {
   "schema_version": "1.0",
   "registry_id": "small-lab-office-v1",
-  "source": "Logical writing team: five roles, Reviewer merged into Evaluator final; native EXE/runtime compatibility retained pending migration. Seven teams; Reference belongs to literature.",
+  "source": "Logical literature team consolidated into three roles: Paper Searcher (former Reference Manager), Paper Reader, Paper Mapper (planned); legacy runtime IDs and native seats preserved until migration. Writing team five roles; seven teams.",
   "coordinator": {
     "team_id": "coordinator",
     "name": "총괄자",
@@ -19,12 +19,11 @@
       "aliases": [
         "논문 분석팀"
       ],
-      "capacity": 4,
+      "capacity": 3,
       "roles": [
-        "Searcher",
-        "Scientific Reader",
-        "Mapper",
-        "Reference"
+        "Paper Searcher",
+        "Paper Reader",
+        "Paper Mapper"
       ],
       "capabilities": [
         "논문 조사 및 검색",
