@@ -29,8 +29,3 @@ Small Lab은 Writing, Literature, Figures, Presentation, Experiment & Analysis, 
 | Literature Support | Role | Modes |
 | --- | --- | --- |
 | [Reference Manager](skills/small-lab-reference-manager/SKILL.md) · Literature Team | 문헌 조사, 독창성 및 근거 검증, 인용 정리 | `survey`, `novelty`, `deep`, `quick`, `audit`, `format` |
-
-*Writing Pipeline은 팀의 업무 진행과 평가 감독을 담당하며 별도의 작업 모드 없이 전체 흐름을 관리합니다.*
-
-
-한국어·영어 Writer v2 직접 호출: `@small-writing-korean [mode]` / `@small-writing-english [mode]`. 모드 생략 시 자연어 요청으로 선택합니다. `style`은 근거 기반 문체 후보를 제안하며 별도 사용자 승인 없이는 등록하지 않습니다. 기존 Pipeline 6/draft와 8/english 단계는 유지합니다. [공통 작업 지침](shared/scientific-writing/bilingual-writer-v2.md) · [한국어 규칙](skills/small-lab-korean-scientific-writer/references/korean-writing-v2.md) · [영어 규칙](skills/small-lab-scientific-english-translator/references/english-writing-v2.md)
