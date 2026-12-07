@@ -1,0 +1,11 @@
+{
+  "version": "1.0",
+  "priority": ["current_user_instructions", "approved_template", "user_reference_patterns", "same_role_dominance", "generic"],
+  "roles": ["Presentation title", "Slide title", "Section title", "Subheading", "Body text", "Primary bullet", "Secondary bullet", "Key finding", "Figure caption", "Figure panel label", "Graph axis title", "Graph tick label", "Graph legend", "Table header", "Table body", "Reference", "Footer", "Page number", "Decorative element"],
+  "native_scripts_only": true,
+  "duplicate_script_size_reduction": false,
+  "body_font_suggestions_are_not_fixes": true,
+  "scientific_text_changes_auto_allowed": false,
+  "safe_fix_properties": ["font_latin", "font_east_asian", "font_complex_script", "font_size_pt", "color"],
+  "visual_verification_required": true
+}

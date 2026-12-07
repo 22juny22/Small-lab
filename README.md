@@ -1,5 +1,15 @@
 # Small Lab
 
+## PPT Formatting QA
+
+`skills/ppt-formatting-qa/SKILL.md`는 실제 저장된 PPTX를 독립적으로 검사합니다. 기본 Audit Mode는 원본을 변경하지 않습니다. 명시적으로 요청한 Fix Mode에서는 확인된 속성만 새 파일에 적용하고, 수정 전후의 텍스트·첨자·그림·crop·투명 효과를 비교합니다. PPT 제작 완료 메시지는 검수 증거가 아닙니다.
+
+```text
+@smalllab 이 PPT를 ppt-formatting-qa로 검수해줘. 사용자 수정본을 승인된 디자인 기준으로 사용하고, 수정이 필요하면 원본을 보존한 별도 파일로 만들어줘.
+```
+
+확정된 문자별 서체는 영문 Arial, 한글 맑은 고딕, 그리스 문자 Times New Roman입니다. 일반 설명 제목 16 pt, 본문 13 pt, 내용 페이지 표기 10.5 pt를 적용하되 승인된 표지와 템플릿의 역할별 차이를 유지합니다. 측정하지 못한 PowerPoint native text bounds, 실제 글꼴 대체, 이미지 내부 글꼴 속성은 NOT VERIFIED로 남깁니다. 실행법과 범위는 [검수 안내](skills/ppt-formatting-qa/README.md)를 확인하세요.
+
 연구 업무를 팀별로 배정하고, 실제 담당자의 결과를 모아 검토·수정하는 가상 연구실입니다.
 
 ## 대화에서 실행

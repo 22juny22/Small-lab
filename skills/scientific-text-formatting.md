@@ -1,5 +1,11 @@
 # Shared scientific text formatting
 
+## Character-specific typefaces
+
+Apply the latest explicit user mapping to editable scientific text: Latin/English letters and digits use `Arial`; Korean characters use `Malgun Gothic` (`맑은 고딕`); ordinary Greek characters use `Times New Roman`. Split mixed-language strings into native text runs while retaining their content, bold/italic emphasis and native superscript/subscript properties. Set East Asian and complex-script font properties where the output format supports them; do not infer an error just because a direct Latin font property is absent and a valid theme/layout font is inherited. Treat the intentional differences between these character families as correct formatting, not inconsistent typography.
+
+Keep the specified role size unchanged across these typefaces and across scripted digits/signs. Preserve the approved template's special title/decorative treatments unless the user overrides them. Existing bitmap figure lettering cannot be changed by a native text-run font setting: flag its legibility for visual review rather than claiming it was converted. Preserve this character-to-font mapping as structured metadata in plain-text handoffs.
+
 Use ordinary text characters plus true native superscript/subscript formatting in scientific writing and presentations. This user rule applies to drafts, translations, reviews, slide bodies, tables, captions, equations and speaker notes. Do not substitute Unicode script glyphs such as ₂, ³, ⁺, ⁻, ᵢ or ₙ.
 
 Examples: CsPbI followed by ordinary `3` with subscript formatting; Pb followed by ordinary `2+` with superscript formatting; cm followed by ordinary `2` with superscript formatting. Keep Greek letters as ordinary Greek characters where appropriate. The degree sign is a normal unit symbol, not a script substitute.

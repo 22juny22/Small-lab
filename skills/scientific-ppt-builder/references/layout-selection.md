@@ -18,3 +18,11 @@ Check the slide's reading sequence at normal size. Look for a large empty center
 
 ## Palette, hierarchy and variety correction
 Use the source palette deliberately: topic outlines use turquoise `44C1C4`, not unrelated gray. Use black `000000` for ordinary body copy; retain navy/turquoise in the template headers and gray for references. Align the cover subtitle's visible left edge with the cover title's visible left edge, accounting for native text margins. Set major slide titles in Title Case and subtitles/section headings in sentence case. Select native bullets for lists of conditions, results or alternatives; retain short prose for explanation. Vary compositions according to content (overview with paired explanations, evidence with results list, sequential synthesis, large primary plot); never repeat one layout across the whole deck. For figures, target labels only 1–2 pt below body type. Prefer one enlarged relevant panel over several miniature panels, preserve source pixels and scientific evidence, and disclose any remaining tiny original annotations rather than declaring them readable.
+# Latest synthesis and submission corrections
+
+For synthesis slides, show the actual processing sequence with native editable stage boxes, directional arrows and simple process pictograms when the user requests them. Keep chemically distinct routes separate; attach temperatures, times, atmosphere and reagent roles to the correct route. A pictogram is an explanatory schematic, never invented molecular data. Retain source credits and sufficiently readable evidence. Select relevant original figure panels rather than miniaturizing a full multipanel figure.
+
+Balance a readable plot with substantive visible explanation for a deck submitted without narration. Do not maximize image area at the expense of the mechanism, conditions, limitations and practical development discussion. Treat the source-image label-size target as a visual check, not an exact PPTX run-size assertion for raster images.
+
+For editable text, use Arial for Latin letters and digits, Malgun Gothic for Korean, and Times New Roman for Greek glyphs. Split runs at script boundaries while preserving meaningful bold/italic and native baseline formatting. Do not treat this intentional language-specific difference as inconsistent typography.
+

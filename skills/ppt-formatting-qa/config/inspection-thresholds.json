@@ -1,0 +1,12 @@
+{
+  "alignment_pt": 1.0,
+  "severe_alignment_pt": 3.0,
+  "repeated_spacing_pt": 2.0,
+  "repeated_size_pt": 2.0,
+  "repeated_size_ratio": 0.02,
+  "font_size_pt": 0.5,
+  "outer_margin_pt": 10.0,
+  "overlap_fraction": 0.12,
+  "excessive_bold_fraction": 0.75,
+  "overflow_estimate_ratio": 1.25
+}

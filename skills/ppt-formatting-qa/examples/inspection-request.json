@@ -1,0 +1,15 @@
+{
+  "source_pptx": "synthetic/input.pptx",
+  "user_reference_pptx": [],
+  "storyboard": null,
+  "original_user_requirements": [
+    {"requirement_id": "REQ-SYNTHETIC-001", "text": "Audit formatting without changing scientific content."}
+  ],
+  "style_profile": "../config/user-style-profile.json",
+  "inspection_mode": "audit",
+  "output_directory": "synthetic/qa-output",
+  "task_id": "TASK-SYNTHETIC-QA",
+  "linked_requirement_ids": ["REQ-SYNTHETIC-001"],
+  "example_only": true,
+  "note": "These paths are fictional test placeholders, not inspected user files or completed results."
+}

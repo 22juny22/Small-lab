@@ -48,3 +48,7 @@ Treat the EXE as the local visual shell. It does not authenticate ChatGPT or lau
 ## Completion
 
 Deliver clickable artifacts, material findings, validation performed and unresolved blockers. Report GitHub storage separately from installation into a host's skill directory; never claim a skill is installed merely because its files exist in a repository.
+
+## Independent PPT formatting QA
+
+For requested PPT QA, assign the existing presentation team Formatter to [ppt-formatting-qa](../ppt-formatting-qa/SKILL.md) after the builder saves the real PPTX. Pass original requirements, user reference decks, approved storyboard/style profile, source hash and requirement/task IDs. Builder self-check is not independent QA. Send concrete findings to their owners, then inspect the exact new saved version. Preserve Audit as read-only, allow Fix only when requested, and report missing checks as NOT VERIFIED. This capability does not create seats, modify Preview execution boundaries or imply EXE workers were launched.

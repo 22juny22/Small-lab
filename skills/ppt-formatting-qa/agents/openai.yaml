@@ -1,0 +1,4 @@
+interface:
+  display_name: "PPT Formatting QA"
+  short_description: "Audit saved PPTX typography, alignment and scientific formatting independently"
+  default_prompt: "Inspect the actual saved PPTX with ppt-formatting-qa. Preserve the approved design and scientific content, report role-based formatting issues with evidence, and mark unperformed checks NOT VERIFIED."
