@@ -10,24 +10,7 @@ Small Lab은 Writing, Literature, Figures, Presentation, Experiment & Analysis, 
 
 ### Writing Pipeline
 
-```mermaid
-flowchart TD
-    A["1. Research & Architecture<br/>Reference Survey → Architect<br/>→ Reference Novelty → Architect"]
-    B["2. Korean Writing<br/>Korean Writer"]
-    C["3. English Writing<br/>English Translator"]
-    D["4. Reference Verification<br/>Reference Deep"]
-    E(["Final Manuscript"])
-
-    A -->|"Evaluation + Audit"| B
-    B -->|"Evaluation + Audit"| C
-    C -->|"Evaluation + Audit"| D
-    D -->|"Evaluation + Audit"| E
-
-    classDef work fill:#eaf0f8,stroke:#5b789c,color:#20344e;
-    classDef result fill:#e6f2ed,stroke:#527f6b,color:#244638;
-    class A,B,C,D work;
-    class E result;
-```
+![Writing Pipeline — two-row workflow](assets/writing-pipeline.svg)
 
 각 단계의 평가 결과는 Pipeline의 Auditor가 검증합니다. 평가가 반려되면 Evaluator가 재평가하며, 승인된 수정 요청은 해당 작성 단계로 돌아갑니다. 최종 평가에서 수정이 필요하면 문제가 발생한 가장 초기 단계로 복귀합니다.
 
