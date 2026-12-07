@@ -42,6 +42,12 @@ Chat에서 이 명령은 호스트가 GitHub의 정확한 최신 ref와 Architec
 
 Reference Manager는 논리적 배정상 문헌팀(4명)으로 이동했고 논문 작성팀은 4명입니다. 기존 직원 ID writing-4와 Windows EXE 좌석 표시는 호환성을 위해 네이티브 마이그레이션 전까지 유지합니다. [Reference v2 계약](skills/small-lab-reference-manager/references/reference-v2.md)
 
+## Korean / English Writer v2 — 직접 호출
+
+`@small-writing-korean draft` / `@small-writing-english draft`는 각각 한국어 초안 작성 및 영어 초안·번역을 수행합니다. 공통 모드: `draft`, `revise`, `compress`, `style`. 모드 생략 시 요청의 의미로 선택합니다. `style`은 실제 예시의 문체 패턴을 근거와 함께 제안하며 사용자 승인 없이는 개인 규칙으로 등록하지 않습니다. 영어는 기존 공통 Style Guide의 명사화, 동사, 시제, 태, 문장 구성 및 정보 흐름 규칙을 그대로 적용합니다. 기존 Pipeline 6단계 draft와 8단계 english는 유지합니다.
+
+[공통 실행 지침](shared/scientific-writing/bilingual-writer-v2.md) · [한국어 전용 규칙](skills/small-lab-korean-scientific-writer/references/korean-writing-v2.md) · [영어 전용 규칙](skills/small-lab-scientific-english-translator/references/english-writing-v2.md) · 모드 테스트: `node --test shared/scientific-writing/writer-modes.test.mjs`
+
 ## 실제 협업과 오피스
 
 - `AGENTS.md`: 프로젝트의 업무 분배·실제 위임·검토 원칙
