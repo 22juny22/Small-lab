@@ -1,13 +1,13 @@
 # Scientific Writing Team
 
-Five independently selectable roles share a local manuscript store. Open the office, select a writing employee, then choose **전문 작업 패널 열기**. Or run:
+Four writing roles and the literature team's Reference Manager share a local manuscript store. Legacy worker identity writing-4 is unchanged for history and native office compatibility. Open the office, select a writing employee, then choose **전문 작업 패널 열기**. Or run:
 
 ```powershell
 powershell -ExecutionPolicy Bypass -File scripts/start-workers.ps1 -Worker reviewer
 ```
 
 
-`node shared/scientific-writing/cli.mjs --help` lists create/save/show/record/reader-import/generate/doi/citations/export/audit. Each command reads a UTF-8 input JSON; `--state-dir` selects an isolated private directory. Default is SMALL_LAB_DATA_DIR if set, otherwise an existing LOCALAPPDATA/SmallLab/workers database if present, otherwise .small-lab-runs/workers inside this project. No public template writes private manuscripts into skills/. SQLite preserves original sources, manuscript versions and journal of record changes. Copies and backups of the runtime directory must be treated as private too.
+`node shared/scientific-writing/cli.mjs --help` lists create/save/show/record/reader-import/generate/discover/doi/citations/export/audit. Each command reads a UTF-8 input JSON; `--state-dir` selects an isolated private directory. Default is SMALL_LAB_DATA_DIR if set, otherwise an existing LOCALAPPDATA/SmallLab/workers database if present, otherwise .small-lab-runs/workers inside this project. No public template writes private manuscripts into skills/. SQLite preserves original sources, manuscript versions and journal of record changes. Copies and backups of the runtime directory must be treated as private too.
 
 Create example (synthetic):
 
@@ -23,6 +23,8 @@ Save example (use the actual returned manuscript_id):
 
 For exact split/merge lineage use the CLI's previous_paragraph_ids for each paragraph. The simple textarea UI conservatively links each new paragraph to all previous paragraphs and labels this as a whole-text revision, not exact sentence alignment. Role outputs can be imported manually; an imported provenance label is not proof of live generation. The model runner records actual proposal response IDs server-side; model proposals are reviewed/saved separately.
 
-Evidence and argument records are added through `record`. `reader-import` accepts normalized EvidenceLedger JSON, not arbitrary Reader HTML. Recorder experiment/run IDs are validated against the same store. A supplied evidence verification label is a recorded assertion, not an independent source-verification engine. Current UI displays these records but detailed editing/import is via CLI/Codex. Reference manager uses Crossref DOI metadata lookup, stable reference IDs, final-order citation rendering and BibTeX/RIS/CSL JSON exports. Word/Zotero field modification and OpenAlex/Semantic Scholar adapters are not implemented. Journal profiles are explicitly unverified publisher templates until exact official instructions are checked.
+Evidence and argument records are added through `record`. `reader-import` accepts normalized EvidenceLedger JSON, not arbitrary Reader HTML. Recorder experiment/run IDs are validated against the same store. A supplied evidence verification label is a recorded assertion, not an independent source-verification engine. Current UI displays these records but detailed editing/import is via CLI/Codex. Reference manager v2 uses claim-level search instructions, Crossref metadata discovery (discover CLI) and DOI metadata lookup, stable reference IDs, final-order citation rendering and BibTeX/RIS/CSL JSON exports. Word/Zotero field modification and OpenAlex/Semantic Scholar adapters are not implemented. Journal profiles are explicitly unverified publisher templates until exact official instructions are checked.
 
 Read contract.md, style-guide.md and source-analysis.md for boundaries. Preview dispatcher never runs these workers. Writer/reviewer selection does not automatically run all five.
+
+For metadata discovery, use `node shared/scientific-writing/cli.mjs discover input.json` with `{"query":"public search terms","limit":10}`. Never submit private drafts or experimental data as search queries. Results are metadata candidates, not verified scientific evidence. Test with `node --test skills/small-lab-reference-manager/tests/discovery.test.mjs`.
