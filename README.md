@@ -4,7 +4,7 @@
 
 Small Lab은 Writing, Literature, Figures, Presentation, Experiment & Analysis, Computation, Operations의 7개 팀으로 구성됩니다. 각 팀은 전문 연구 업무를 분담하고, 결과를 평가·검증하며 필요한 작업을 반복합니다.
 
-현재는 Writing Team과 Literature Team의 기능을 소개합니다. 다른 팀은 개발 중입니다. 실행 방법은 [사용 안내](shared/smalllab-entry/README.md)를 참고하세요.
+현재는 Writing Team, Literature Team 및 Figures Team의 Origin Plotter 스킬 명세를 소개합니다. 다른 기능은 개발 중입니다. 실행 방법은 [사용 안내](shared/smalllab-entry/README.md)를 참고하세요.
 
 ## 1. Writing Team
 
@@ -53,3 +53,12 @@ flowchart LR
 Paper Reader의 `map` 모드는 개별 논문 분석 기능이며, Paper Mapper의 다중 논문 통합 지도와 구분합니다. Paper Searcher는 Writing Team의 기존 문헌 검색·인용 검증 단계를 그대로 담당합니다. 기존 내부 경로와 역할 ID는 호환성을 위해 유지하며, 이전 호출 명령어는 호환용 별칭으로만 유지합니다. 위 명령어는 Chat의 텍스트 호출 규칙입니다.
 
 향후 EXE 통합: [Reader–Mapper 공통 저장소 요구사항](docs/future-native-storage.md) (`SMALLLAB_NATIVE_STORAGE_V1 / LITERATURE_READER_MAPPER`). 네이티브 좌석 재배치와 자동 저장소 연계는 개발 예정입니다. [Paper Mapper 실행 및 입력 계약](skills/small-lab-paper-mapper/README.md). 자동 군집 배치, 관계 필터, 노드·연결선 상세 정보, Reader HTML 연결을 제공하며 Force 설정 UI는 포함하지 않습니다.
+
+
+## 3. Figures Team
+
+| Member | Role | Command | Status |
+| --- | --- | --- | --- |
+| [Origin Plotter](skills/small-lab-origin-plotter/SKILL.md) | Origin Book 검사, 플롯 설계, 그래프 포맷팅, PPT/Corel용 출력 및 검수 | `@small-origin` | 스킬 명세 v1; 로컬 Origin 실행기 미구현 |
+
+사용자 지시 > 그림/PPT 설계자 요구 > 기본 지침 순으로 적용합니다. 최종 패널 배치와 정렬은 PPT 또는 Corel 담당자의 업무입니다. 실제 OPJU 수정 및 EPS 출력은 지원되는 Origin 실행 환경에서 검증되어야 하며, 이 명세 자체는 실행기를 제공하지 않습니다. 개인 팔레트 및 연구 데이터는 로컬 입력으로 유지합니다.
