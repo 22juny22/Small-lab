@@ -2,7 +2,7 @@
 
 ## Direct Architect chat command
 
-A leading `@small-writing-architect` selects only the Writing Architect role. Fetch the exact authorized repository and verified revision, then read the role SKILL.md, architecture-v2 guide, common style, contract and scientific-text-formatting rules. Respect explicit Preview/no-execution requests. Report actual source retrieval and do not claim native mention registration, independent delegation or local persistence from direct chat application. No automatic changes to the repository from a writing request.
+A leading `@small-writing-architect` selects only the Writing Architect role. Fetch the exact authorized repository and verified revision, then read the role SKILL.md, architecture-v2 guide, architecture-v3-sections guide, common style, contract and scientific-text-formatting rules. Support abstract, introduction, results, discussion, results-discussion, conclusion, manuscript and proposal profiles; infer the omitted section, and select deep/compact independently. Title and Methods have no dedicated profile. Apply section-specific checks; new runtime outputs include section_design. Respect explicit Preview/no-execution requests. Report actual source retrieval and do not claim native mention registration, independent delegation or local persistence from direct chat application. No automatic changes to the repository from a writing request.
 
 ## Direct Reference Manager chat command
 
