@@ -29,3 +29,7 @@ Use shared/collaboration/engine.mjs and CLI to preserve actual worker identity, 
 Keep private sources, manuscript drafts and run logs inside .small-lab-runs/ (excluded from public code). Do not publish them. Specialist scientific assertions require actual paper references, and equipment operation requires official manuals/product documents. If the user points out an error, apply the correction to the artifact and return the corrected result, not just a plan.
 
 The native execution window offers only user-approved ChatGPT plan usage and logged-in Codex. There is no separate API-key billing backend. Persist environment/model/reasoning settings on change. Staff state and location come from execution records, never user-edited status.
+
+## Explicit writing pipeline and evaluator
+
+A leading `@small-writing-pipeline` selects the explicit eleven-stage bilingual workflow in skills/small-lab-writing-pipeline/SKILL.md and shared/scientific-writing/pipeline/README.md; `@small-writing-evaluator` selects only the specified independent evaluation mode in skills/small-lab-writing-evaluator/SKILL.md. Fetch the authorized revision. Keep Preview no-execution, single-role requests single-role, and preserve actual agent receipts; no fake multi-agent runs. The new receipt-driven CLI controls progression/rollback but does not launch specialists. Existing collaboration bridge remains responsible for real agent tracking. Native office integration is not yet established.

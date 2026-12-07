@@ -1,0 +1,42 @@
+# Stage-specific evaluation rubric
+
+Use the criterion IDs exactly as defined in pipeline.mjs. For each check, report status pass/fail/unverified/not_applicable and a concise rationale citing exact paragraph, sentence, argument, evidence or requirement IDs and excerpts from the reviewed artifact. "Good writing" is not sufficient evidence. Scope an N/A to an actually irrelevant criterion (e.g., no translation in an architecture-only direct evaluation). Scientific support must not pass if material evidence is unavailable. At architecture gate assess the defensible scope and explicit evidence plan, not full-text confirmation of every future sentence; unresolved novelty or central premise is material. Later gates must preserve these boundaries; final gate requires claim-level support.
+
+| Gate | Criterion | What to test |
+|---|---|---|
+| 5 | intent | Exact requirements, document purpose, research scope |
+| 5 | central_question | One scientifically meaningful, answerable question |
+| 5 | logic | Each paragraph/sentence advances question; no circularity, missing warrant or duplicated role |
+| 5 | novelty | Closest predecessors and counterexamples; bounded claim based on actual search |
+| 5 | significance | Concrete scientific consequence rather than generic importance |
+| 5 | evidence_scope | Claims within supplied evidence; gaps explicitly scoped, material premises supported |
+| 5 | plan_usability | Stable IDs, sentence roles, evidence needs and writer handoff |
+| 7 | intent | User constraints and document type retained |
+| 7 | plan_fidelity | Approved architecture and claim strength preserved |
+| 7 | logic | No unsupported causal steps or new scientific conclusions |
+| 7 | information_flow | Given-to-new flow, subject continuity, meaningful transitions |
+| 7 | conciseness | No repeated claims, filler or redundant background |
+| 7 | specificity | Concrete scientific subject, action, condition and result |
+| 7 | reader_engagement | Clear research question and tension without hype |
+| 7 | style_fidelity | Explicit approved Korean style; observed/proposed rules not treated as approved |
+| 7 | scientific_fidelity | Values, units, uncertainty, limitations and evidence boundaries preserved |
+| 7 | translation_readiness | Unambiguous actor/action, terms and relations |
+| 9 | intent | Scope and requirements remain intact |
+| 9 | translation_fidelity | Compare Korean/English claim-by-claim, including negation, modality and conditions |
+| 9 | information_flow | Topic/stress, given-to-new, paragraph continuity |
+| 9 | conciseness | Direct verbs and no new redundancy |
+| 9 | academic_english | Tense, voice, parallelism, modifiers, precision and grammar per style guide |
+| 9 | terminology | Stable chemical, physical and instrument terminology |
+| 9 | style_fidelity | Approved English preferences and verified mandatory rules if applicable |
+| 9 | scientific_fidelity | No strengthened or altered claims, values or scope |
+| 11 | intent | Exact final artifact covers all original material requirements |
+| 11 | logic | Claim chain still coherent after citations |
+| 11 | novelty | Survey/novelty claims still defensible after deep audit |
+| 11 | scientific_fidelity | Original data, conditions, planned/observed, uncertainty and mechanisms retained |
+| 11 | evidence_sufficiency | Each material non-textbook claim supported at correct scope; counterevidence and access limits addressed |
+| 11 | citation_accuracy | Exact claim mapping, source locations, bibliographic identity and citation placement |
+| 11 | translation_fidelity | Final English matches approved Korean plus authorized citation-only changes |
+| 11 | terminology | Consistent defined terms, units and notation |
+| 11 | final_artifact | Actual complete English draft with verified citation mapping; no missing section or unresolved material issue |
+
+Causal origin: 1 missing landscape, 2 initial logic choice, 3 inadequate novelty search or miscomparison, 4 defective revised architecture, 6 Korean realization, 8 translation, 10 deep source matching. Cite specific prior artifact to justify origin. Multiple causal problems must remain separate. Critical = scientific/data integrity or invalid central claim; Major = substantive missing logic/evidence/requirement; Minor = actionable localized issue; Suggestion = optional improvement, not a gate blocker. Any actionable issue requires revision or blocked. Do not inflate severity or force cosmetic rewrites. If access or authority prevents a safe fix, block with specific reason. 
