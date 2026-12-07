@@ -17,3 +17,5 @@ Read [role contract](references/contract.md), [common writing guide](references/
 
 
 Read `../scientific-text-formatting.md` and enforce its native superscript/subscript formatting rule. Use ordinary characters with actual run formatting, never Unicode script glyphs. Preserve structured script metadata in plain-text handoffs.
+
+For final editorial corrections, use revise with the exact current manuscript, Evaluator final issue IDs and approved audit instructions when in production. Apply authorized language and verified journal-format changes; route evidence and argument changes to their owners. Return the complete revised artifact for fresh evaluation; do not certify your own output or act as the retired Manuscript Reviewer.

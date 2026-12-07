@@ -1,13 +1,98 @@
 {
   "schema_version": "1.0",
   "registry_id": "small-lab-six-team-fallback",
-  "source": "User-specified initial test teams; use only when no project team configuration exists.",
+  "source": "Logical writing team: five roles, Reviewer merged into Evaluator final; native EXE/runtime compatibility retained pending migration. Fallback registry.",
   "teams": [
-    { "team_id": "paper-analysis", "name": "논문 분석팀", "aliases": [], "capacity": null, "roles": [], "capabilities": ["논문 조사 및 검색", "논문 본문 및 Supporting Information 분석", "과학적 주장과 근거 정리", "선행연구 비교 및 레퍼런스 확보"], "skill_paths": [] },
-    { "team_id": "writing", "name": "글쓰기 팀", "aliases": [], "capacity": null, "roles": [], "capabilities": ["문단 및 문장 구조 설계", "한국어 초안 작성", "영어 번역", "논리 문체 용어 통일성 검토", "레퍼런스 정리 및 인용 형식 통일"], "skill_paths": [] },
-    { "team_id": "figures", "name": "그림 제작팀", "aliases": [], "capacity": null, "roles": [], "capabilities": ["그림 콘티 및 스토리라인 설계", "Origin 그래프 제작", "CorelDRAW 그림 제작", "시각적 통일성 검토"], "skill_paths": [] },
-    { "team_id": "presentation", "name": "PPT 제작팀", "aliases": [], "capacity": null, "roles": [], "capabilities": ["자료와 대본 기반 콘티 구성", "PPT 제작", "정렬 및 포맷팅"], "skill_paths": [] },
-    { "team_id": "experiment-records", "name": "실험 기록팀", "aliases": [], "capacity": null, "roles": [], "capabilities": ["실험 조건 정리", "실험 기록 및 연구노트 작성"], "skill_paths": [] },
-    { "team_id": "data-analysis", "name": "데이터 분석팀", "aliases": [], "capacity": null, "roles": [], "capabilities": ["실험 데이터 정리 및 전처리", "데이터 피팅", "정량 분석 및 결과 해석"], "skill_paths": [] }
+    {
+      "team_id": "paper-analysis",
+      "name": "논문 분석팀",
+      "aliases": [],
+      "capacity": null,
+      "roles": [],
+      "capabilities": [
+        "논문 조사 및 검색",
+        "논문 본문 및 Supporting Information 분석",
+        "과학적 주장과 근거 정리",
+        "선행연구 비교 및 레퍼런스 확보"
+      ],
+      "skill_paths": []
+    },
+    {
+      "team_id": "writing",
+      "name": "글쓰기 팀",
+      "aliases": [],
+      "capacity": 5,
+      "roles": [
+        "Architect",
+        "Writer",
+        "Translator",
+        "Evaluator",
+        "Pipeline"
+      ],
+      "capabilities": [
+        "문단 및 문장 구조 설계",
+        "한국어 초안 작성",
+        "영어 번역",
+        "레퍼런스 정리 및 인용 형식 통일",
+        "단계별 평가 및 최종 원고·저널 규정 검수",
+        "평가 검증·재평가·복귀 및 작업 흐름 관리"
+      ],
+      "skill_paths": [
+        "skills/small-lab-writing-evaluator/SKILL.md",
+        "skills/small-lab-writing-pipeline/SKILL.md"
+      ]
+    },
+    {
+      "team_id": "figures",
+      "name": "그림 제작팀",
+      "aliases": [],
+      "capacity": null,
+      "roles": [],
+      "capabilities": [
+        "그림 콘티 및 스토리라인 설계",
+        "Origin 그래프 제작",
+        "CorelDRAW 그림 제작",
+        "시각적 통일성 검토"
+      ],
+      "skill_paths": []
+    },
+    {
+      "team_id": "presentation",
+      "name": "PPT 제작팀",
+      "aliases": [],
+      "capacity": null,
+      "roles": [],
+      "capabilities": [
+        "자료와 대본 기반 콘티 구성",
+        "PPT 제작",
+        "정렬 및 포맷팅"
+      ],
+      "skill_paths": []
+    },
+    {
+      "team_id": "experiment-records",
+      "name": "실험 기록팀",
+      "aliases": [],
+      "capacity": null,
+      "roles": [],
+      "capabilities": [
+        "실험 조건 정리",
+        "실험 기록 및 연구노트 작성"
+      ],
+      "skill_paths": []
+    },
+    {
+      "team_id": "data-analysis",
+      "name": "데이터 분석팀",
+      "aliases": [],
+      "capacity": null,
+      "roles": [],
+      "capabilities": [
+        "실험 데이터 정리 및 전처리",
+        "데이터 피팅",
+        "정량 분석 및 결과 해석"
+      ],
+      "skill_paths": []
+    }
   ]
 }

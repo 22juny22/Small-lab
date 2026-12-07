@@ -1,7 +1,7 @@
 {
   "schema_version": "1.0",
   "registry_id": "small-lab-office-v1",
-  "source": "User-approved logical routing: Reference belongs to literature; preserve seven teams and 24 team seats. Legacy EXE seat layout and runtime member ID writing-4 are retained pending native migration.",
+  "source": "Logical writing team: five roles, Reviewer merged into Evaluator final; native EXE/runtime compatibility retained pending migration. Seven teams; Reference belongs to literature.",
   "coordinator": {
     "team_id": "coordinator",
     "name": "총괄자",
@@ -46,25 +46,28 @@
       "aliases": [
         "글쓰기 팀"
       ],
-      "capacity": 4,
+      "capacity": 5,
       "roles": [
         "Architect",
         "Writer",
         "Translator",
-        "Editor"
+        "Evaluator",
+        "Pipeline"
       ],
       "capabilities": [
         "문단 및 문장 구조 설계",
         "한국어 초안 작성",
         "영어 번역",
-        "논리 문체 용어 통일성 검토",
-        "Scientific presentation slide text and speaker script writing/review"
+        "Scientific presentation slide text and speaker script writing/review",
+        "단계별 평가 및 최종 원고·저널 규정 검수",
+        "평가 검증·재평가·복귀 및 작업 흐름 관리"
       ],
       "skill_paths": [
         "skills/small-lab-writing-architect/SKILL.md",
         "skills/small-lab-korean-scientific-writer/SKILL.md",
         "skills/small-lab-scientific-english-translator/SKILL.md",
-        "skills/small-lab-manuscript-reviewer/SKILL.md"
+        "skills/small-lab-writing-evaluator/SKILL.md",
+        "skills/small-lab-writing-pipeline/SKILL.md"
       ]
     },
     {

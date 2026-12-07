@@ -111,6 +111,8 @@ export const stages = [
       "citation_accuracy",
       "translation_fidelity",
       "terminology",
+      "academic_english",
+      "journal_compliance",
       "final_artifact"
     ]
   }
@@ -127,11 +129,11 @@ export function initPipeline(input){
  requireThat(input.execution_mode==="production","Preview does not create or execute a pipeline");
  const limit=input.max_rollbacks??3;requireThat(Number.isInteger(limit)&&limit>=0&&limit<=10,"max_rollbacks must be 0..10");
  const auditLimit=input.max_re_evaluations??2;requireThat(Number.isInteger(auditLimit)&&auditLimit>=0&&auditLimit<=10,"max_re_evaluations must be 0..10");
- return {schema_version:2,max_re_evaluations:auditLimit,re_evaluation_count:0,pending_evaluation:null,audit_feedback:null,run_id:input.run_id,manuscript_id:input.manuscript_id??null,base_manuscript_version:input.base_manuscript_version??null,original_user_prompt:input.original_user_prompt,source_revision:input.source_revision??null,version:0,status:"ready",current_step:1,max_rollbacks:limit,rollback_count:0,active:{},history:[],feedback:null,blocker:null};
+ return {schema_version:3,max_re_evaluations:auditLimit,re_evaluation_count:0,pending_evaluation:null,audit_feedback:null,run_id:input.run_id,manuscript_id:input.manuscript_id??null,base_manuscript_version:input.base_manuscript_version??null,original_user_prompt:input.original_user_prompt,source_revision:input.source_revision??null,version:0,status:"ready",current_step:1,max_rollbacks:limit,rollback_count:0,active:{},history:[],feedback:null,blocker:null};
 }
 
 export function nextStage(run){
- requireThat(run.schema_version===2,"Legacy pipeline: start a new audited run; no automatic migration");
+ requireThat(run.schema_version===3,"Legacy pipeline: start a new audited run with expanded final criteria; no automatic migration");
  if(!["ready","awaiting_audit"].includes(run.status))return {status:run.status,blocker:run.blocker,version:run.version};
  const gate=stages[run.current_step-1];
  const stage=run.status==="awaiting_audit"?{id:gate.id,role:"auditor",mode:gate.mode,skill:"small-lab-writing-pipeline",criteria:auditCriteria}:gate;
@@ -191,7 +193,7 @@ function validateAudit(gate,run,a,agent){
 }
 
 export function submitStage(run,input){
- requireThat(run.schema_version===2,"Legacy pipeline: start a new audited run; no automatic migration");
+ requireThat(run.schema_version===3,"Legacy pipeline: start a new audited run with expanded final criteria; no automatic migration");
  requireThat(["ready","awaiting_audit"].includes(run.status),"Run is not accepting results");
  requireThat(input.expected_version===run.version&&input.step===run.current_step,"Stale or out-of-order result");
  const stage=stages[run.current_step-1],isAudit=run.status==="awaiting_audit";
@@ -237,7 +239,7 @@ export function submitStage(run,input){
 }
 
 export function blockPipeline(run,input){
- requireThat(run.schema_version===2,"Legacy pipeline: start a new audited run; no automatic migration");
+ requireThat(run.schema_version===3,"Legacy pipeline: start a new audited run with expanded final criteria; no automatic migration");
  requireThat(["ready","awaiting_audit"].includes(run.status)&&input.expected_version===run.version,"Stale or terminal run");
  requireThat(nonempty(input.reason),"Blocking reason required");
  return {...run,version:run.version+1,status:"blocked",blocker:input.reason};

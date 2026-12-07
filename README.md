@@ -23,15 +23,14 @@ Small Lab은 Writing, Literature, Figures, Presentation, Experiment & Analysis, 
 | [Writing Architect](skills/small-lab-writing-architect/SKILL.md) | 핵심 연구 질문과 문단·문장 논리 설계 | `abstract`, `introduction`, `results`, `discussion`, `results-discussion`, `conclusion`, `manuscript`, `proposal` · 깊이: `compact`, `deep` |
 | [Korean Writer](skills/small-lab-korean-scientific-writer/SKILL.md) | 한국어 과학 원고 작성·교정 | `draft`, `revise`, `compress`, `style` |
 | [English Translator](skills/small-lab-scientific-english-translator/SKILL.md) | 학술 영어 작성·번역·교정 | `draft`, `revise`, `compress`, `style` |
-| [Writing Evaluator](skills/small-lab-writing-evaluator/SKILL.md) | 단계별 산출물 평가 및 수정 지시 | `architecture`, `korean`, `english`, `final` |
-| [Manuscript Reviewer](skills/small-lab-manuscript-reviewer/SKILL.md) | 최종 원고 검수 및 교정 (선택) | Review |
+| [Writing Evaluator](skills/small-lab-writing-evaluator/SKILL.md) | 단계별 품질 평가, 최종 원고·저널 규정 검수 및 수정 지시 | `architecture`, `korean`, `english`, `final` |
 | [Writing Pipeline](skills/small-lab-writing-pipeline/SKILL.md) | 팀 업무 진행·감독, Evaluator 판단 검증, 재평가 및 복귀 관리 | — |
 
 | Literature Support | Role | Modes |
 | --- | --- | --- |
 | [Reference Manager](skills/small-lab-reference-manager/SKILL.md) · Literature Team | 문헌 조사, 독창성 및 근거 검증, 인용 정리 | `survey`, `novelty`, `deep`, `quick`, `audit`, `format` |
 
-*Review는 기본 작업 유형입니다. Writing Pipeline은 팀의 업무 진행과 평가 감독을 담당하며 별도의 작업 모드 없이 전체 흐름을 관리합니다.*
+*Writing Pipeline은 팀의 업무 진행과 평가 감독을 담당하며 별도의 작업 모드 없이 전체 흐름을 관리합니다.*
 
 
 한국어·영어 Writer v2 직접 호출: `@small-writing-korean [mode]` / `@small-writing-english [mode]`. 모드 생략 시 자연어 요청으로 선택합니다. `style`은 근거 기반 문체 후보를 제안하며 별도 사용자 승인 없이는 등록하지 않습니다. 기존 Pipeline 6/draft와 8/english 단계는 유지합니다. [공통 작업 지침](shared/scientific-writing/bilingual-writer-v2.md) · [한국어 규칙](skills/small-lab-korean-scientific-writer/references/korean-writing-v2.md) · [영어 규칙](skills/small-lab-scientific-english-translator/references/english-writing-v2.md)
