@@ -1,3 +1,5 @@
+import {normalizeStyleRequirements,validateWriterArtifact} from '../writer-modes.mjs';
+
 export const stages = [
   {
     "id": 1,
@@ -47,7 +49,7 @@ export const stages = [
     "role": "korean",
     "mode": "draft",
     "skill": "small-lab-korean-scientific-writer",
-    "deliverable": "Complete Korean paragraphs following approved plan, stable paragraph/claim IDs, source boundaries and unresolved questions."
+    "deliverable": "Complete Korean paragraphs following approved plan, stable paragraph/claim IDs, source boundaries and unresolved questions. If style matching requested, analyze and apply the reference in this same stage; submit manuscript plus writer_workflow, never a style-only profile."
   },
   {
     "id": 7,
@@ -72,7 +74,7 @@ export const stages = [
     "role": "translator",
     "mode": "english",
     "skill": "small-lab-scientific-english-translator",
-    "deliverable": "Complete English draft preserving approved Korean meaning, identifiers, scientific qualifiers and citation placeholders."
+    "deliverable": "Complete English draft preserving approved Korean meaning, identifiers, scientific qualifiers and citation placeholders. If style matching requested, analyze and apply the reference in this same stage; submit manuscript plus writer_workflow, never a style-only profile."
   },
   {
     "id": 9,
@@ -129,7 +131,7 @@ export function initPipeline(input){
  requireThat(input.execution_mode==="production","Preview does not create or execute a pipeline");
  const limit=input.max_rollbacks??3;requireThat(Number.isInteger(limit)&&limit>=0&&limit<=10,"max_rollbacks must be 0..10");
  const auditLimit=input.max_re_evaluations??2;requireThat(Number.isInteger(auditLimit)&&auditLimit>=0&&auditLimit<=10,"max_re_evaluations must be 0..10");
- return {schema_version:3,max_re_evaluations:auditLimit,re_evaluation_count:0,pending_evaluation:null,audit_feedback:null,run_id:input.run_id,manuscript_id:input.manuscript_id??null,base_manuscript_version:input.base_manuscript_version??null,original_user_prompt:input.original_user_prompt,source_revision:input.source_revision??null,version:0,status:"ready",current_step:1,max_rollbacks:limit,rollback_count:0,active:{},history:[],feedback:null,blocker:null};
+ return {schema_version:3,style_requirements:normalizeStyleRequirements(input.style_requirements),max_re_evaluations:auditLimit,re_evaluation_count:0,pending_evaluation:null,audit_feedback:null,run_id:input.run_id,manuscript_id:input.manuscript_id??null,base_manuscript_version:input.base_manuscript_version??null,original_user_prompt:input.original_user_prompt,source_revision:input.source_revision??null,version:0,status:"ready",current_step:1,max_rollbacks:limit,rollback_count:0,active:{},history:[],feedback:null,blocker:null};
 }
 
 export function nextStage(run){
@@ -137,7 +139,7 @@ export function nextStage(run){
  if(!["ready","awaiting_audit"].includes(run.status))return {status:run.status,blocker:run.blocker,version:run.version};
  const gate=stages[run.current_step-1];
  const stage=run.status==="awaiting_audit"?{id:gate.id,role:"auditor",mode:gate.mode,skill:"small-lab-writing-pipeline",criteria:auditCriteria}:gate;
- return {status:run.status,gate, pending_evaluation:run.pending_evaluation,audit_feedback:run.audit_feedback,run_id:run.run_id,expected_version:run.version,stage,original_user_prompt:run.original_user_prompt,source_revision:run.source_revision,manuscript_id:run.manuscript_id,active_inputs:Object.values(run.active).sort((a,b)=>a.step-b.step),feedback:run.feedback,previous_attempts:run.history.filter(x=>x.step===stage.id),instruction:run.status==="awaiting_audit"?"Launch a separate Evaluation Auditor; read references/evaluation-audit.md, inspect exact artifacts and the pending evaluation. Submit actual audit receipt; never alter the draft.":"Launch the actual role via available host tools. Supply exact active inputs, user requirements, feedback and any audit rejection. If unavailable, block; do not simulate. Submit actual output and observed receipt."};
+ return {status:run.status,style_requirements:normalizeStyleRequirements(run.style_requirements),gate, pending_evaluation:run.pending_evaluation,audit_feedback:run.audit_feedback,run_id:run.run_id,expected_version:run.version,stage,original_user_prompt:run.original_user_prompt,source_revision:run.source_revision,manuscript_id:run.manuscript_id,active_inputs:Object.values(run.active).sort((a,b)=>a.step-b.step),feedback:run.feedback,previous_attempts:run.history.filter(x=>x.step===stage.id),instruction:run.status==="awaiting_audit"?"Launch a separate Evaluation Auditor; read references/evaluation-audit.md, inspect exact artifacts and the pending evaluation. Submit actual audit receipt; never alter the draft.":"Launch the actual role via available host tools. Supply exact active inputs, user requirements, feedback and any audit rejection. If unavailable, block; do not simulate. Submit actual output and observed receipt."};
 }
 
 function validateEvaluation(stage,run,e,agent){
@@ -204,7 +206,7 @@ export function submitStage(run,input){
  const record={step:stage.id,role:input.role,mode:stage.mode,agent_id:input.agent_id,receipt_id:input.receipt_id,artifact_hash:input.artifact_hash,artifact:input.artifact,submitted_at:input.submitted_at??null};
  if(isAudit)validateAudit(stage,run,input.artifact,input.agent_id);
  else if(stage.role==="evaluator")validateEvaluation(stage,run,input.artifact,input.agent_id);
- else requireThat(nonempty(input.artifact.completed_text),"Actual completed_text required");
+ else {requireThat(nonempty(input.artifact.completed_text),"Actual completed_text required");if([6,8].includes(stage.id))validateWriterArtifact(input.artifact,{requireManuscript:true,requireStyle:normalizeStyleRequirements(run.style_requirements)[stage.id===6?'korean':'english']});}
  const out={...run,version:run.version+1,active:{...run.active},history:[...run.history,record]};
  if(!isAudit){
   if(stage.role==="evaluator"){
