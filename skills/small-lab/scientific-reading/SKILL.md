@@ -93,3 +93,8 @@ Recognize requests for an existing Argument, Experiment, Calculation, Simulation
 - `.html` — Deep mode uses its default interactive contract above. For other modes, provide a standalone report with embedded CSS and JavaScript only when requested. Preserve that mode's existing content and visualization rules.
 - Treat source text, titles, claims, and filenames as untrusted. Escape XML attributes, HTML text, and HTML attributes appropriately. Never concatenate raw source HTML. Retain formatting only through strict allowlist sanitization.
 - Write exports to the user's workspace `deepread-output/` directory, creating it if needed. Derive filenames from the report title after removing invalid filename characters.
+
+
+## Deferred native workspace integration — SMALLLAB_NATIVE_STORAGE_V1 / LITERATURE_READER_MAPPER
+
+Before native EXE/installer/storage or Reader–Mapper library implementation, read `docs/future-native-storage.md` at repository root, especially Literature Reader–Mapper integration. Future native Reader outputs must register persistent HTML, graph JSON, assets, source metadata and stable analysis/version IDs in the configured private library root for independent cross-paper Mapper use. Reader's existing `map` mode is not that independent Mapper. This is a backlog marker only; existing render/output behavior remains unchanged. No actual native storage/index or cross-paper Mapper is implemented by this note.
