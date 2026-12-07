@@ -14,7 +14,7 @@ Small Lab은 Writing, Literature, Figures, Presentation, Experiment & Analysis, 
 
 각 단계의 평가 결과는 Pipeline의 Auditor가 검증합니다. 평가가 반려되면 Evaluator가 재평가하며, 승인된 수정 요청은 해당 작성 단계로 돌아갑니다. 최종 평가에서 수정이 필요하면 문제가 발생한 가장 초기 단계로 복귀합니다.
 
-`@small-writing-pipeline`으로 전체 워크플로우를 요청하거나 아래 스킬을 개별적으로 사용할 수 있습니다. 현재 스킬과 상태 관리 엔진은 구현되어 있으며, 실제 서브에이전트 자동 호출은 지원되는 호스트와의 연동이 필요합니다. [Pipeline 실행 및 상태 관리](shared/scientific-writing/pipeline/README.md)
+`@small-writing`으로 전체 워크플로우를 요청하거나 아래 스킬을 개별적으로 사용할 수 있습니다. 현재 스킬과 상태 관리 엔진은 구현되어 있으며, 실제 서브에이전트 자동 호출은 지원되는 호스트와의 연동이 필요합니다. [Pipeline 실행 및 상태 관리](shared/scientific-writing/pipeline/README.md)
 
 ### Writing Team Members
 
