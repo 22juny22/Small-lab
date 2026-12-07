@@ -3,12 +3,14 @@ name: small-lab-korean-scientific-writer
 description: Write completed Korean scientific paragraphs for 한국어 초안, 논문, 연구계획서, 보고서 and reviews.
 ---
 
-# small-lab-korean-scientific-writer
+# small-lab-korean-scientific-writer v2
+
+Read [bilingual writer operations and handoff](../../shared/scientific-writing/bilingual-writer-v2.md), [Korean scientific writing rules](references/korean-writing-v2.md) and the canonical [shared style guide](../../shared/scientific-writing/style-guide.md). Invoke with `@small-writing-korean [draft|revise|compress|style]`; infer an omitted mode. Apply target-language rules before returning the complete text. Style mode returns candidate rules with provenance, not a manuscript revision or automatic approval. Keep the existing pipeline stage 6 draft operation and paragraph/claim/evidence IDs.
 
 Read [role contract](references/contract.md), [common writing guide](references/style-guide.md), [workspace](references/workspace.md), and [source analysis](references/source-analysis.md).
 
 1. Read user originals, document type and actual available source materials. Preserve requirement/task IDs, terminology and evidence links.
-2. Read supplied evidence and any ArgumentMap; if absent, make only the minimum local structure, without requiring another worker. Produce natural completed Korean paragraphs appropriate to manuscript/proposal/report/review. Preserve data, units, figures, exceptions, negation and claim strength. Distinguish observed from planned experiments. Minor flow changes are allowed; flag material argument changes. Return full text first, material Korean notes and unresolved evidence gaps; save immutable versions with paragraph lineage.
+2. Read supplied evidence and any ArgumentMap; if absent, make only the minimum local structure, without requiring another worker. Produce natural completed Korean paragraphs appropriate to manuscript/proposal/report/review. Preserve data, units, figures, exceptions, negation and claim strength. Distinguish observed from planned experiments. Minor flow changes are allowed; flag material argument changes. Return full text first (style mode returns proposed rules first), material Korean notes and unresolved evidence gaps; save immutable versions with paragraph lineage only when authorized.
 3. Preserve original_user_prompt and prior versions; use expected_version on saves. Read the common guide for the full user's writing rules. Return completed paragraphs first (architect returns a structure; reference manager returns structured references/evidence); never default to Original sentence / Revised sentence / Reason.
 4. Keep ordinary authorized drafting and saving local without extra approval. Do not publish private manuscripts or upload them to third-party polishing services. Configured cloud inference transmits input to that provider; do not call it on-device.
 5. Select only requested roles; do not require a five-role pipeline, execute Preview tasks, or create a team-leader agent. Scientific decisions missing evidence remain explicit unresolved questions.
