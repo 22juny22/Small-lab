@@ -28,3 +28,5 @@ Evidence and argument records are added through `record`. `reader-import` accept
 Read contract.md, style-guide.md and source-analysis.md for boundaries. Preview dispatcher never runs these workers. Writer/reviewer selection does not automatically run all five.
 
 For metadata discovery, use `node shared/scientific-writing/cli.mjs discover input.json` with `{"query":"public search terms","limit":10}`. Never submit private drafts or experimental data as search queries. Results are metadata candidates, not verified scientific evidence. Test with `node --test skills/small-lab-reference-manager/tests/discovery.test.mjs`.
+
+Writing Architect v3 supports abstract, introduction, results, discussion, results-discussion, conclusion, manuscript and proposal profiles. New Architect outputs include section_design; the old schema_version 2 ArgumentMap is still readable. The section validator checks declared profile, explicit options, required checks and references, not scientific truth. See `skills/small-lab-writing-architect/references/architecture-v3-sections.md` and run `node --test skills/small-lab-writing-architect/tests/*.test.mjs`.

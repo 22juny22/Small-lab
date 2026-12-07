@@ -1,4 +1,6 @@
-export function validateArchitecturePlan(plan) {
+import {validateSectionDesign} from './architecture-sections.mjs';
+
+export function validateArchitecturePlan(plan,sectionOptions={}) {
  const errors=[], bad=(p,m)=>errors.push(p+': '+m);
  const obj=v=>v!==null&&typeof v==='object'&&!Array.isArray(v);
  const str=v=>typeof v==='string'&&v.trim().length>0;
@@ -22,9 +24,9 @@ export function validateArchitecturePlan(plan) {
  const unresolved=new Set();
  list(plan.unresolved_issues,'unresolved_issues').forEach((u,i)=>{const p='unresolved_issues['+i+']';if(!obj(u)){bad(p,'object required');return;}req(u.question,p+'.question');refs(u.evidence_ids,p+'.evidence_ids',evidenceIds);for(const x of Array.isArray(u.evidence_ids)?u.evidence_ids:[])unresolved.add(x);});
  for(const x of missingIds)if(!unresolved.has(x))bad('unresolved_issues','missing/unverified evidence not disclosed: '+x);
- strings(plan.revision_notes,'revision_notes');return errors;
+ strings(plan.revision_notes,'revision_notes');errors.push(...validateSectionDesign(plan,sectionOptions));return errors;
 }
 
-export function parseArchitecturePlan(text) {
- const plan=JSON.parse(text); const errors=validateArchitecturePlan(plan); if(errors.length)throw Error('Invalid ArgumentMap v2: '+errors.join('; ')); return plan;
+export function parseArchitecturePlan(text,sectionOptions={}) {
+ const plan=JSON.parse(text); const errors=validateArchitecturePlan(plan,sectionOptions); if(errors.length)throw Error('Invalid ArgumentMap v2: '+errors.join('; ')); return plan;
 }

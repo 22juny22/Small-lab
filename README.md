@@ -24,13 +24,15 @@
 
 자세한 진입 명령과 연결 상태는 [실행 안내](shared/smalllab-entry/README.md)를 참고하세요. 태그가 없어도 이 프로젝트에서는 업무 배정부터 시작하며, 간단한 질의에 불필요한 직원을 늘리지 않습니다.
 
-## Writing Architect v2 — 직접 호출
+## Writing Architect v3 — 섹션별 직접 호출
 
-`@small-writing-architect NM7HQ+와 물 사이 ESPT 논문의 Introduction 논리 구조를 설계해줘.`
+`@small-writing-architect introduction deep NM7HQ+와 물 사이 ESPT 논문의 Introduction 논리 구조를 설계해줘.`
 
-Chat에서 이 명령은 호스트가 GitHub의 정확한 최신 ref와 Architect의 SKILL.md, architecture-v2.md 및 공통 규칙을 읽고 해당 역할만 수행하라는 일반 텍스트 약속입니다. ChatGPT에 등록된 네이티브 멘션은 아닙니다. 결과는 과학적 질문·중요성, 대안 논리 비교, 선택된 문단/문장 구조, 필요 근거와 미해결 문제, 작성자 전달 지침입니다. 새 Introduction은 deep, 짧은 수정은 compact가 기본입니다. 실제 원고 작성/다른 직원 호출은 별도 요청이 필요합니다. 독립 직원 실행이나 로컬 저장은 호스트에서 지원될 때만 수행합니다.
+섹션 모드: `abstract`, `introduction`, `results`, `discussion`, `results-discussion`, `conclusion`, `manuscript`, `proposal`. `deep`/`compact`는 별도 깊이 옵션이며 생략된 옵션은 요청에 따라 해석합니다. Title/Methods 전용 모드는 제외했습니다. Results는 실제 Figure/데이터 및 비교·불확실성, Discussion은 기작의 근거와 대안, Abstract/Conclusion은 확정된 본문의 일치 여부, manuscript는 전체 주장–근거–Figure 구조, proposal은 검증 가능 목표·실현성과 평가 기준을 중심으로 설계합니다. 신규 런타임 출력은 기존 ArgumentMap에 섹션별 체크 결과를 추가합니다.
 
-[Architect v2 계약](skills/small-lab-writing-architect/references/architecture-v2.md) · 구조 검사: `node --test skills/small-lab-writing-architect/tests/architecture.test.mjs`
+Chat에서 이 명령은 호스트가 GitHub의 정확한 최신 ref와 Architect의 SKILL.md, architecture-v2.md, architecture-v3-sections.md 및 공통 규칙을 읽고 해당 역할만 수행하라는 일반 텍스트 약속입니다. ChatGPT에 등록된 네이티브 멘션은 아닙니다. 결과는 과학적 질문·중요성, 대안 논리 비교, 선택된 문단/문장 구조, 필요 근거와 미해결 문제, 작성자 전달 지침입니다. 새 Introduction은 deep, 짧은 수정은 compact가 기본입니다. 실제 원고 작성/다른 직원 호출은 별도 요청이 필요합니다. 독립 직원 실행이나 로컬 저장은 호스트에서 지원될 때만 수행합니다.
+
+[Architect v3 섹션 지침](skills/small-lab-writing-architect/references/architecture-v3-sections.md) · [기존 ArgumentMap 계약](skills/small-lab-writing-architect/references/architecture-v2.md) · 구조 검사: `node --test skills/small-lab-writing-architect/tests/*.test.mjs`
 
 ## Reference Manager v2 — 직접 호출
 
