@@ -16,3 +16,5 @@ The team registry consolidates the separate Searcher into Paper Searcher (former
 Reserve 24 team seats and one separate coordinator seat. Initially activate only `manager` and `literature-1` (Paper Reader). Leave all other seats vacant until assigned.
 
 Do not send messages, submit forms or change external systems without the authorization required by the host. Restart calculations within the user's authorized settings; changing a scientific method is a separate decision from restarting the same job.
+
+The Literature Pipeline (`@small-literature`) coordinates the existing three literature roles; it is not an additional staff seat. See `skills/small-lab-literature-pipeline/SKILL.md`. Native automatic storage and cumulative map integration remain deferred.
