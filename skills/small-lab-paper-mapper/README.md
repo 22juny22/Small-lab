@@ -1,6 +1,6 @@
 # Paper Mapper v1
 
-Standalone offline cross-paper map builder. `@small-paper-mapper` defaults to integrated; citation, similarity, argument select views of the same map. No force settings in UI.
+Standalone offline cross-paper map engine for future installed local Small Lab integration. Production use is local Small Lab only, after actual configured library/index and Mapper integration are verified; web Chat must not execute Mapper or substitute a cross-paper map. The CLI below is a developer/testing interface, not evidence of an installed application. `@small-paper-mapper` defaults to integrated; citation, similarity, argument select views of the same map. No force settings in UI.
 
 ```bash
 node skills/small-lab-paper-mapper/scripts/cli.mjs /private/work/manifest.json /private/work/map-output
