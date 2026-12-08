@@ -32,12 +32,14 @@
         "선행연구 비교 및 레퍼런스 확보",
         "논문 간 관계 정리",
         "주장별 문헌 검색·근거 검증·독창성 검토",
-        "레퍼런스 정리 및 인용 형식 통일"
+        "레퍼런스 정리 및 인용 형식 통일",
+        "문헌 검색 → 논문별 Deep HTML/JSON 분석 → 기존 통합 지도 누적 및 검수"
       ],
       "skill_paths": [
         "skills/small-lab/scientific-reading/SKILL.md",
         "skills/small-lab-reference-manager/SKILL.md",
-        "skills/small-lab-paper-mapper/SKILL.md"
+        "skills/small-lab-paper-mapper/SKILL.md",
+        "skills/small-lab-literature-pipeline/SKILL.md"
       ]
     },
     {
