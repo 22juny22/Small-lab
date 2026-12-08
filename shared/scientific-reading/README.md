@@ -9,3 +9,5 @@ The existing project skill remains at `skills/small-lab/scientific-reading/SKILL
 ## Deferred native library integration
 
 Marker `SMALLLAB_NATIVE_STORAGE_V1 / LITERATURE_READER_MAPPER`: see [future native storage requirements](../../docs/future-native-storage.md). Future installed Small Lab should register persistent Reader HTML and graph JSON with shared analysis IDs and relative paths; the independent Mapper should read those structured graphs and link back to the original HTML. Standalone Mapper now accepts explicitly selected graph JSON/HTML; automatic native indexing and storage remain deferred and are not implemented by the current Reader renderer.
+
+Paper Mapper production use is local Small Lab only. Web Chat retains individual Reader HTML/JSON and bibliography for later local import; it does not execute Mapper. The existing standalone engine is a developer component; automatic local library integration remains deferred.
