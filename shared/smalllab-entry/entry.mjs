@@ -10,7 +10,7 @@ export const defaults={repository:null,ref:'main',max_rounds:3};
 const hash=s=>createHash('sha256').update(s).digest('hex');
 const save=(file,data)=>fs.writeFile(file,JSON.stringify(data,null,2)+'\n',{flag:'wx'});
 export function isTagged(text){return /(^|\s)@smalllab(?=\s|$|[,:;.!?])/iu.test(text);}
-export function entryRoute(text){return /^\s*@small-writing(?:-pipeline)?(?=\s|$|[,:;.!?])/iu.test(text)?'writing-pipeline':'dispatcher';}
+export function entryRoute(text){if(/^\s*@small-literature(?=\s|$|[,:;.!?])/iu.test(text))return 'literature-pipeline';return /^\s*@small-writing(?:-pipeline)?(?=\s|$|[,:;.!?])/iu.test(text)?'writing-pipeline':'dispatcher';}
 export function executionPolicy(text,requestedMode){
  if(requestedMode!==undefined&&!['preview','production'].includes(requestedMode))throw Error('requestedMode must be preview or production');
  const explicitPreview=/\bpreview\b|미리보기|실행\s*(?:하지\s*마|금지|하지\s*않)|do\s+not\s+execute|don['’]t\s+execute/iu.test(text);
@@ -35,7 +35,7 @@ export async function prepare(projectRoot,original,{config={},git=spawnSync,requ
   else{source.status='failed';source.error=result.error?.message||'Configured repository fetch failed; check connection/access.';}
  }
  const registry=JSON.parse(await fs.readFile(path.join(projectRoot,'config','team-registry.json'),'utf8'));
- const intake={schema_version:'1.0',entry_id:id,tagged:isTagged(original)||entryRoute(original)==='writing-pipeline',entry_route:entryRoute(original),original_user_prompt:original,original_sha256:hash(original),...executionPolicy(original,requestedMode),created_at:new Date().toISOString(),source,max_rounds:c.max_rounds,registry_snapshot:registry,status:'awaiting-semantic-dispatch',execution_started:false,notes:['No worker has been launched. Repository code was not executed or copied over local skills.','A coordinator must read the source skill documents, resolve applicable local corrections, then produce a semantically complete dispatch plan.','If fetch fails, disclose local fallback; never claim current GitHub skills were loaded.']};
+ const intake={schema_version:'1.0',entry_id:id,tagged:isTagged(original)||['writing-pipeline','literature-pipeline'].includes(entryRoute(original)),entry_route:entryRoute(original),original_user_prompt:original,original_sha256:hash(original),...executionPolicy(original,requestedMode),created_at:new Date().toISOString(),source,max_rounds:c.max_rounds,registry_snapshot:registry,status:'awaiting-semantic-dispatch',execution_started:false,notes:['No worker has been launched. Repository code was not executed or copied over local skills.','A coordinator must read the source skill documents, resolve applicable local corrections, then produce a semantically complete dispatch plan.','If fetch fails, disclose local fallback; never claim current GitHub skills were loaded.']};
  await save(path.join(dir,'intake.json'),intake);await fs.writeFile(path.join(dir,'original.txt'),original,{flag:'wx'});return {dir,intake};
 }
 export async function attachPlan(entryDir,plan){
@@ -49,6 +49,7 @@ export async function createWritingBridge(projectRoot,entryDir,{source_paths=[],
  if(previewOnly)throw Error('Preview never creates a production run');
  const intake=JSON.parse(await fs.readFile(path.join(entryDir,'intake.json'),'utf8'));requireProduction(intake);
  if(intake.entry_route==='writing-pipeline'||entryRoute(intake.original_user_prompt??'')==='writing-pipeline')throw Error('Use explicit Writing Pipeline, not the generic writing bridge');
+ if(intake.entry_route==='literature-pipeline'||entryRoute(intake.original_user_prompt??'')==='literature-pipeline')throw Error('Use explicit Literature Pipeline, not the generic writing bridge');
  const plan=JSON.parse(await fs.readFile(path.join(entryDir,'dispatch-plan.json'),'utf8'));
  if(plan.tasks.some(t=>!['writing','literature'].includes(t.assigned_team_id)))throw Error('This adapter supports writing/literature only. Use real host specialist tools for other registered teams; no silent reassignment.');
  if(plan.tasks.some(t=>t.status==='NeedsClarification'||t.assigned_team_id===null)||plan.open_questions.length)throw Error('Resolve dispatch blockers before execution');

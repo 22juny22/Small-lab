@@ -29,18 +29,26 @@ Small Lab은 Writing, Literature, Figures, Presentation, Experiment & Analysis, 
 
 ## 2. Literature Team
 
-### Literature Workflow
+### Literature Pipeline
+
+`@small-literature`로 문헌 조사팀 전체를 호출합니다. 별도의 인원 추가 없이 스킬을 순차 실행합니다. 웹 Chat에서는 Searcher와 Reader만 실행하며, Paper Mapper는 설치·구성된 로컬 Small Lab에서만 사용합니다.
 
 ```mermaid
 flowchart LR
-    A["Paper Searcher<br/>문헌 발굴·근거 검증"] --> B["Paper Reader<br/>논문별 심층 분석"]
-    B -. "향후 EXE 저장소 연계" .-> C[("Local Literature Library<br/>HTML + Graph JSON")]
-    C -. "향후 EXE 연계" .-> D["Paper Mapper<br/>논문 간 관계 시각화"]
-    A --> E["Writing Team"]
-    B -. "분석 근거 재사용" .-> A
+    A["Paper Searcher<br/>논문 검색 및 선정"] --> B["Paper Reader · Deep<br/>논문별 HTML + JSON"]
+    B --> C["Paper Searcher<br/>인용·참고문헌 검증"]
+    C --> W["웹 Chat 결과<br/>개별 Deep HTML + JSON · 문헌 정보"]
+    C -. "설치형 로컬 Small Lab에서만" .-> D["Paper Mapper · Integrated<br/>기존 지도에 신규 논문 추가"]
+    E[("기존 지도 및 Reader 분석")] --> D
+    D --> F["Pipeline Review<br/>산출물 및 연결 근거 검수"]
+    F --> G["Individual HTMLs + Updated Map"]
+    B -. "향후 EXE 자동 등록" .-> H[("Local Literature Library")]
+    H -. "향후 EXE 자동 조회" .-> E
 ```
 
-기존 Searcher의 업무는 Reference Manager에 통합하고, Paper Searcher로 명칭을 통일합니다. Paper Reader는 논문별 주장·실험·근거를 분석하여 interactive HTML을 생성합니다. 향후 EXE의 공통 저장소에 HTML 및 graph JSON을 등록하면 Paper Mapper가 여러 논문의 관계를 시각화하고 원본 분석 HTML로 연결합니다. 점선은 향후 개발할 연계입니다. Paper Mapper의 독립 스킬 및 오프라인 HTML 생성기는 구현되어 있으며, 현재는 실제 Reader JSON과 참조 정보·관계 평가를 명시적으로 입력받습니다. 독립적인 Literature Pipeline 및 EXE 자동 저장소 연계는 아직 구현되지 않았습니다.
+별도 수량 지정이 없으면 관련성이 높은 신규 논문 3–5편을 유연하게 선정하고, 각 논문을 Deep 모드로 분석하여 개별 HTML과 graph JSON을 생성합니다. 기존 분석은 실제 파일과 버전이 확인되면 재사용합니다. 로컬 Small Lab의 Mapper는 접근 가능한 기존 지도의 노드와 관계를 유지하면서 신규 분석을 추가하고 새 지도 버전을 생성합니다. 기존 지도에 접근할 수 없다면 이를 명시하고 가능한 범위에서 별도의 지도를 생성합니다. 원문을 확인하지 못한 논문을 Deep 분석 완료로 처리하지 않습니다.
+
+현재 웹 Chat에서는 동일 AI가 실제 도구를 사용해 Searcher와 Reader를 순차 적용하고 개별 분석 결과를 제공합니다. Paper Mapper는 웹 Chat에서 실행하지 않습니다. 설치형 EXE의 자동 저장·조회·누적 및 Mapper 연동과 독립 실행은 추후 구현합니다. [Literature Pipeline 실행 지침](skills/small-lab-literature-pipeline/SKILL.md).
 
 ### Literature Team Members
 
@@ -48,11 +56,11 @@ flowchart LR
 | --- | --- | --- | --- | --- |
 | [Paper Searcher](skills/small-lab-reference-manager/SKILL.md) | 논문 발굴, 독창성 검토, 주장별 근거 및 인용 검증 | `survey`, `novelty`, `deep`, `quick`, `audit`, `format` | `@small-paper-searcher` | 구현 |
 | [Paper Reader](skills/small-lab/scientific-reading/SKILL.md) | 논문 본문·SI 심층 분석 및 HTML 생성 | `quick`, `deep`, `map`, `feynman`, `book` | `@small-paper-reader` | 구현 |
-| [Paper Mapper](skills/small-lab-paper-mapper/SKILL.md) | 논문 간 인용·유사도·과학적 주장 관계 및 통합 지도 | `citation`, `similarity`, `argument`, `integrated` | `@small-paper-mapper` | 독립 스킬·오프라인 HTML 구현 |
+| [Paper Mapper](skills/small-lab-paper-mapper/SKILL.md) | 논문 간 인용·유사도·과학적 주장 관계 및 통합 지도 | `citation`, `similarity`, `argument`, `integrated` | `@small-paper-mapper` | 엔진 구현 · 로컬 Small Lab 전용 (통합 예정) |
 
 Paper Reader의 `map` 모드는 개별 논문 분석 기능이며, Paper Mapper의 다중 논문 통합 지도와 구분합니다. Paper Searcher는 Writing Team의 기존 문헌 검색·인용 검증 단계를 그대로 담당합니다. 기존 내부 경로와 역할 ID는 호환성을 위해 유지하며, 이전 호출 명령어는 호환용 별칭으로만 유지합니다. 위 명령어는 Chat의 텍스트 호출 규칙입니다.
 
-향후 EXE 통합: [Reader–Mapper 공통 저장소 요구사항](docs/future-native-storage.md) (`SMALLLAB_NATIVE_STORAGE_V1 / LITERATURE_READER_MAPPER`). 네이티브 좌석 재배치와 자동 저장소 연계는 개발 예정입니다. [Paper Mapper 실행 및 입력 계약](skills/small-lab-paper-mapper/README.md). 자동 군집 배치, 관계 필터, 노드·연결선 상세 정보, Reader HTML 연결을 제공하며 Force 설정 UI는 포함하지 않습니다.
+향후 EXE 통합: [Reader–Mapper 공통 저장소 요구사항](docs/future-native-storage.md) (`SMALLLAB_NATIVE_STORAGE_V1 / LITERATURE_READER_MAPPER`). 네이티브 좌석 재배치와 자동 저장소 연계 및 누적은 개발 예정입니다. [Paper Mapper 실행 및 입력 계약](skills/small-lab-paper-mapper/README.md). 자동 군집 배치, 관계 필터, 노드·연결선 상세 정보, Reader HTML 연결을 제공하며 Force 설정 UI는 포함하지 않습니다.
 
 
 ## 3. Figures Team
