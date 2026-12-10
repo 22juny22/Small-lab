@@ -47,14 +47,15 @@ public class Office : Control {
  using(var p=new Pen(Color.FromArgb(245,250,249),3))g.DrawLine(p,q.Right-41,q.Y+16,q.Right-41,q.Y+41);
  using(var b=new SolidBrush(Color.FromArgb(172,135,105)))g.FillRectangle(b,q.Right-28,q.Bottom-27,12,14);
  using(var b=new SolidBrush(Color.FromArgb(104,145,115))){g.FillEllipse(b,q.Right-34,q.Bottom-46,17,25);g.FillEllipse(b,q.Right-23,q.Bottom-42,15,20);}
- if(r.Capacity==0){using(var b=new SolidBrush(Color.FromArgb(174,151,122)))g.FillEllipse(b,q.X+72,q.Y+78,164,83);for(int k=0;k<4;k++){using(var b=new SolidBrush(Color.FromArgb(125,149,151)))g.FillRectangle(b,q.X+85+k*38,q.Y+174,24,13);}Text(g,"여러 담당자의 공동 검토",q.X+65,q.Bottom-28,9,Color.FromArgb(140,145,139));continue;}
- var members=Host.Data.Members.Where(a=>a.Team==r.Name).ToList();
+ if(r.Capacity==0){using(var b=new SolidBrush(Color.FromArgb(174,151,122)))g.FillEllipse(b,q.X+72,q.Y+78,164,83);for(int k=0;k<4;k++){using(var b=new SolidBrush(Color.FromArgb(125,149,151)))g.FillRectangle(b,q.X+85+k*38,q.Y+174,24,13);}Decor.Draw(g,q,r.Name,false,Tick);Text(g,"여러 담당자의 공동 검토",q.X+65,q.Bottom-28,9,Color.FromArgb(140,145,139));continue;}
+ var members=Host.Data.Members.Where(a=>a.Team==r.Name).ToList();Decor.Draw(g,q,r.Name,members.Any(a=>a.Active&&a.Status=="working"),Tick);
  for(int i=0;i<members.Count;i++){Member m=members[i];float x=q.X+19+(i%3)*94,y=q.Y+70+(i/3)*76;RectangleF hit=new RectangleF(x-4,y-5,90,75);Seats[m.Id]=hit;
  if(Host.Selected==m.Id){using(var b=new SolidBrush(Color.FromArgb(31,r.Color)))g.FillRectangle(b,hit);using(var p=new Pen(r.Color,2))g.DrawRectangle(p,hit.X,hit.Y,hit.Width,hit.Height);}
  using(var b=new SolidBrush(Color.FromArgb(200,184,159)))g.FillRectangle(b,x,y,77,28);
+ if(r.Name=="발표 제작팀")Decor.Laptop(g,x,y,m.Active&&m.Status=="working");else{
  using(var b=new SolidBrush(Color.FromArgb(50,68,73)))g.FillRectangle(b,x+22,y-7,31,20);
  using(var b=new SolidBrush(m.Active?Color.FromArgb(164,211,206):Color.FromArgb(199,211,208)))g.FillRectangle(b,x+25,y-4,25,14);
- using(var b=new SolidBrush(Color.FromArgb(80,93,93)))g.FillRectangle(b,x+33,y+13,10,4);
+ using(var b=new SolidBrush(Color.FromArgb(80,93,93)))g.FillRectangle(b,x+33,y+13,10,4);}
  using(var b=new SolidBrush(Color.FromArgb(156,170,168)))g.FillRectangle(b,x+25,y+35,28,12);
  if(m.Active&&m.Location=="desk")Person(g,x+39,y+39,r.Color,m.Status=="working");
  Text(g,m.Active?(m.Id=="literature-1"?"Reader":m.Name):m.Role,x-1,y+57,7.2f,m.Active?Color.FromArgb(49,80,77):Color.FromArgb(149,156,151),m.Active);
