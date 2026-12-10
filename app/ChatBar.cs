@@ -9,9 +9,10 @@ namespace SmallLab {
 // 실제 실행은 업무 실행 창과 같은 backend(shared/execution)를 쓰며, 담당자별 AI·모델은 직원별 실행 모드 설정을 따른다.
 public class ChatBar : Panel {
  readonly Func<string> Root;readonly RichTextBox Log;readonly TextBox Input;readonly Button Send,Details,Fold;
+ TableLayoutPanel Grid;[System.Runtime.InteropServices.DllImport("user32.dll",CharSet=System.Runtime.InteropServices.CharSet.Unicode)] static extern IntPtr SendMessage(IntPtr h,int msg,IntPtr w,string l);
  ExecutionWindow Current;bool Busy,Expanded=true;string LastProgress="",LastHtml="";
  static readonly Color Ink=Color.FromArgb(38,52,47),Soft=Color.FromArgb(122,135,127),Green=Color.FromArgb(46,111,90),Boss=Color.FromArgb(151,113,59);
- const int OpenHeight=210,ClosedHeight=86;
+ const int OpenHeight=220,ClosedHeight=96;
 
  public ChatBar(Func<string> root){
   Root=root;Dock=DockStyle.Bottom;Height=OpenHeight;BackColor=Color.FromArgb(244,247,243);Padding=new Padding(12,6,12,8);
@@ -21,17 +22,23 @@ public class ChatBar : Panel {
   Fold=new Button{Text="접기",Width=70,Height=28,Top=2,ForeColor=Ink,Anchor=AnchorStyles.Top|AnchorStyles.Right,FlatStyle=FlatStyle.Flat,BackColor=Color.White};Fold.Click+=(s,e)=>SetExpanded(!Expanded);
   Details=new Button{Text="실행 창 열기",Width=110,Height=28,Top=2,ForeColor=Ink,Anchor=AnchorStyles.Top|AnchorStyles.Right,FlatStyle=FlatStyle.Flat,BackColor=Color.White,Enabled=false};Details.Click+=(s,e)=>OpenDetails();
   head.Controls.Add(Fold);head.Controls.Add(Details);head.Resize+=(s,e)=>{Fold.Left=head.Width-Fold.Width;Details.Left=Fold.Left-Details.Width-6;hint.Width=Math.Max(50,Details.Left-hint.Left-10);};Fold.BringToFront();Details.BringToFront();
-  var row=new Panel{Dock=DockStyle.Bottom,Height=40,Padding=new Padding(0,6,0,0)};
+  // 입력칸이 화면 배율과 상관없이 항상 보이도록 표 레이아웃으로 고정한다: 머리줄 / 대화 기록 / 입력줄.
+  var row=new Panel{Dock=DockStyle.Fill,Margin=new Padding(0),Padding=new Padding(0,6,0,0)};
   Send=new Button{Text="보내기",Dock=DockStyle.Right,Width=96,FlatStyle=FlatStyle.Flat,BackColor=Green,ForeColor=Color.White};Send.Click+=(s,e)=>Submit();
-  Input=new TextBox{Dock=DockStyle.Fill,Multiline=true,Font=new Font("Malgun Gothic",10),BorderStyle=BorderStyle.FixedSingle};
-  Input.KeyDown+=(s,e)=>{if(e.KeyCode==Keys.Enter&&!e.Shift){e.SuppressKeyPress=true;Submit();}};
+  Input=new TextBox{Dock=DockStyle.Fill,Font=new Font("Malgun Gothic",11),BorderStyle=BorderStyle.FixedSingle};
+  Input.KeyDown+=(s,e)=>{if(e.KeyCode==Keys.Enter){e.SuppressKeyPress=true;Submit();}};
+  Input.HandleCreated+=(s,e)=>{try{SendMessage(Input.Handle,0x1501,(IntPtr)1,"여기에 지시를 입력하고 Enter (예: 이 데이터로 발표 3장 만들어 줘)");}catch{}};
   row.Controls.Add(Input);row.Controls.Add(new Panel{Dock=DockStyle.Right,Width=8});row.Controls.Add(Send);
-  Log=new RichTextBox{Dock=DockStyle.Fill,ReadOnly=true,BorderStyle=BorderStyle.None,BackColor=Color.White,Font=new Font("Malgun Gothic",9.5f),DetectUrls=false};
-  Log.LinkClicked+=(s,e)=>{};
-  Controls.Add(Log);Controls.Add(row);Controls.Add(head);Log.BringToFront();
-  Say("총괄자","무엇을 맡길까요? 예) \"이 실험 데이터로 그림 2장과 발표 3장 만들어 줘\"  ·  Enter 보내기, Shift+Enter 줄바꿈",Boss);
+  Log=new RichTextBox{Dock=DockStyle.Fill,ReadOnly=true,BorderStyle=BorderStyle.None,BackColor=Color.FromArgb(250,251,248),Font=new Font("Malgun Gothic",9.5f),DetectUrls=false,Margin=new Padding(0),Cursor=Cursors.IBeam};
+  Log.Click+=(s,e)=>{if(Log.SelectionLength==0)Input.Focus();};
+  head.Dock=DockStyle.Fill;head.Margin=new Padding(0);
+  Grid=new TableLayoutPanel{Dock=DockStyle.Fill,ColumnCount=1,RowCount=3,Margin=new Padding(0),Padding=new Padding(0)};
+  Grid.ColumnStyles.Add(new ColumnStyle(SizeType.Percent,100));
+  Grid.RowStyles.Add(new RowStyle(SizeType.Absolute,34));Grid.RowStyles.Add(new RowStyle(SizeType.Percent,100));Grid.RowStyles.Add(new RowStyle(SizeType.Absolute,46));
+  Grid.Controls.Add(head,0,0);Grid.Controls.Add(Log,0,1);Grid.Controls.Add(row,0,2);Controls.Add(Grid);
+  Say("총괄자","무엇을 맡길까요? 아래 입력칸에 적고 Enter를 누르세요. 예) \"이 실험 데이터로 그림 2장과 발표 3장 만들어 줘\"",Boss);
  }
- void SetExpanded(bool v){Expanded=v;Log.Visible=v;Height=v?OpenHeight:ClosedHeight;Fold.Text=v?"접기":"펼치기";}
+ void SetExpanded(bool v){Expanded=v;Log.Visible=v;Grid.RowStyles[1]=v?new RowStyle(SizeType.Percent,100):new RowStyle(SizeType.Absolute,0);Height=v?OpenHeight:ClosedHeight;Fold.Text=v?"접기":"펼치기";}
  void Say(string who,string text,Color color){
   Log.SelectionStart=Log.TextLength;Log.SelectionLength=0;
   if(Log.TextLength>0)Log.AppendText("\n");
