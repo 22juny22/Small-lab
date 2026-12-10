@@ -28,6 +28,7 @@ export function createWorkersServer({stateDir,env=process.env,transport=fetch,mo
    if(req.method==='GET'&&u.pathname==='/api/collaboration'){const run=u.searchParams.get('run');if(run&&!/^[A-Za-z0-9_-]+$/.test(run))return reply(400,{error:'Invalid run id'});return reply(200,run?readRun(collaborationDir,run):{csrf:token,runs:listRuns(collaborationDir),model:{configured:false,message:'실행은 EXE의 업무 지시 창을 사용하세요.'}});}
    if(req.method==='GET'&&u.pathname==='/api/state')return reply(200,{csrf:token,model:modelStatus(env),kst_today:kstDate(),state:snapshot(),report:report(store)});
    if(req.method==='GET'&&u.pathname==='/api/papers')return reply(200,{csrf:token,...await paperScheduler.status()});
+   if(req.method==='GET'&&u.pathname==='/api/papers/models')return reply(200,await paperScheduler.models());
    if(req.method==='GET'&&u.pathname==='/api/notebook')return reply(200,{markdown:notebook(store,u.searchParams.get('experiment'))});
    if(req.method==='GET'&&u.pathname==='/api/writing')return reply(200,u.searchParams.has('manuscript')?getWorkspace(store,u.searchParams.get('manuscript')):{csrf:token,model:modelStatus(env),manuscripts:store.all('manuscript'),inbox:await inbox(),usage:usageSummary(store)});
    if(req.method==='POST'){
@@ -38,6 +39,7 @@ export function createWorkersServer({stateDir,env=process.env,transport=fetch,mo
     }
     if(u.pathname==='/api/writing/create')return reply(200,createManuscript(store,data));
     if(u.pathname==='/api/papers/enabled')return reply(200,await paperScheduler.setEnabled(data.enabled));
+    if(u.pathname==='/api/papers/model')return reply(200,await paperScheduler.setModel(data));
     if(u.pathname==='/api/writing/save')return reply(200,saveVersion(store,data));
     if(u.pathname==='/api/writing/record')return reply(200,addRecord(store,data.manuscript_id,data.kind,data.record));
     if(u.pathname==='/api/writing/generate')return reply(200,await generate(store,data,{env,transport,completion:modelCompletion}));
