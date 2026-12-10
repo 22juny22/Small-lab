@@ -27,7 +27,7 @@ if ($args -contains '-Installer') {
     if (-not $makensis) { foreach ($p in @("${env:ProgramFiles(x86)}\NSIS\makensis.exe", "$env:ProgramFiles\NSIS\makensis.exe")) { if (Test-Path -LiteralPath $p) { $makensis = $p } } }
     if (-not $makensis) { throw 'NSIS (makensis.exe) not found. Install NSIS 3.' }
     $out = Join-Path $dist ("SmallLab-Setup-$version.exe")
-    & $makensis /V2 "/DVERSION=$version" "/DSRC=$dist" "/DOUTFILE=$out" (Join-Path $projectRoot 'installer\SmallLab.nsi')
+    & $makensis /V2 /INPUTCHARSET UTF8 "/DVERSION=$version" "/DSRC=$dist" "/DOUTFILE=$out" (Join-Path $projectRoot 'installer\SmallLab.nsi')
     if ($LASTEXITCODE -ne 0) { throw 'Installer build failed.' }
     Write-Output "Installer: $out"
 }
