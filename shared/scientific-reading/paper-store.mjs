@@ -2,9 +2,14 @@ import fs from 'node:fs/promises';
 import path from 'node:path';
 import {fileURLToPath,pathToFileURL} from 'node:url';
 const root=fileURLToPath(new URL('../../',import.meta.url));
+// Reader HTML belongs to the managed Literature Library (install folder\Library\Papers), which the office's
+// Literature room lists. PPT/Word deliverables use the separate output folder; they are not stored here.
+export async function libraryRoot(){
+ try{const ini=await fs.readFile(path.join(root,'config','settings.ini'),'utf8');const m=ini.match(/^\s*LibraryRoot\s*=\s*(.+?)\s*$/mi);if(m&&m[1])return m[1];}catch(e){if(e.code!=='ENOENT')throw e;}
+ return path.join(root,'Library');
+}
 export async function paperDirectory(){
- let settings={};try{settings=JSON.parse(await fs.readFile(path.join(root,'.small-lab-runs/preferences/locations.json'),'utf8'));}catch(e){if(e.code!=='ENOENT')throw e;}
- const directory=path.join(settings.output||path.join(root,'Workspace'),'Paper');await fs.mkdir(directory,{recursive:true});return directory;
+ const directory=path.join(await libraryRoot(),'Papers');await fs.mkdir(directory,{recursive:true});return directory;
 }
 export async function savePaper(record,{html,kind='reader'}={}){
  if(!record?.title)throw Error('Paper title required');
