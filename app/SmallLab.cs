@@ -14,14 +14,34 @@ public class State { public int Version=1; public List<Member> Members=new List<
 public class Room { public string Name,Sub; public int Capacity; public RectangleF Rect; public Color Color; public Room(string n,string s,int c,int x,int y,Color color){Name=n;Sub=s;Capacity=c;Rect=new RectangleF(x,y,310,224);Color=color;} }
 public class Office : Control {
  public Main Host; public List<Room> Rooms=new List<Room>(); public Dictionary<string,RectangleF> Seats=new Dictionary<string,RectangleF>(); public new float Scale=1; public float OX,OY; public int Tick;
- public Office(Main h){Host=h;DoubleBuffered=true;BackColor=Color.FromArgb(230,235,233);Dock=DockStyle.Fill;Cursor=Cursors.Hand;
- string[] names={"논문 작성팀","그림 제작팀","발표 제작팀","실험 · 분석팀","계산팀","문헌팀","행정 · 일정팀","총괄자실","공동 검토실"};
- string[] subs={"WRITING / 5 SEATS","FIGURES / 4 SEATS","PRESENTATION / 3 SEATS","EXPERIMENT / 3 SEATS","COMPUTATION / 3 SEATS","LITERATURE / 3 SEATS","OPERATIONS / 3 SEATS","DIRECTOR / 1 SEAT","MEETING ROOM"};
- int[] caps={5,4,3,3,3,3,3,1,0};Color[] colors={Color.FromArgb(96,133,175),Color.FromArgb(163,122,99),Color.FromArgb(151,132,172),Color.FromArgb(93,151,143),Color.FromArgb(111,132,162),Color.FromArgb(174,146,76),Color.FromArgb(127,145,112),Color.FromArgb(58,111,104),Color.FromArgb(121,133,139)};
- for(int i=0;i<9;i++)Rooms.Add(new Room(names[i],subs[i],caps[i],28+(i%3)*338,30+(i/3)*260,colors[i]));
- MouseClick+=(s,e)=>{PointF p=new PointF((e.X-OX)/Scale,(e.Y-OY)/Scale);foreach(var seat in Seats)if(seat.Value.Contains(p)){Host.ShowMemberEditor();Host.SelectMember(seat.Key);return;}foreach(var r in Rooms)if(r.Rect.Contains(p)&&r.Name=="문헌팀"){Host.ShowLiterature();return;}};
- MouseMove+=(s,e)=>{PointF p=new PointF((e.X-OX)/Scale,(e.Y-OY)/Scale);bool hot=Seats.Values.Any(v=>v.Contains(p))||Rooms.Any(r=>r.Name=="문헌팀"&&r.Rect.Contains(p));Cursor=hot?Cursors.Hand:Cursors.Default;};
+ // Building layout: 3 x 3 rooms with wide corridors between them; the meeting room sits in the middle.
+ public const float RoomW=310,RoomH=224,Edge=64,Corridor=116;
+ public static readonly float WorldW=Edge*2+RoomW*3+Corridor*2,WorldH=Edge*2+RoomH*3+Corridor*2;
+ bool viewReady,dragging,mouseDown;Point downAt;float downOX,downOY;
+ public Office(Main h){Host=h;DoubleBuffered=true;SetStyle(ControlStyles.Selectable,true);TabStop=true;BackColor=Color.FromArgb(196,207,200);Dock=DockStyle.Fill;Cursor=Cursors.Default;
+ string[] names={"논문 작성팀","그림 제작팀","발표 제작팀","문헌팀","공동 검토실","실험 · 분석팀","행정 · 일정팀","총괄자실","계산팀"};
+ var subs=new Dictionary<string,string>{{"논문 작성팀","WRITING / 5 SEATS"},{"그림 제작팀","FIGURES / 4 SEATS"},{"발표 제작팀","PRESENTATION / 3 SEATS"},{"실험 · 분석팀","EXPERIMENT / 3 SEATS"},{"계산팀","COMPUTATION / 3 SEATS"},{"문헌팀","LITERATURE / 3 SEATS"},{"행정 · 일정팀","OPERATIONS / 3 SEATS"},{"총괄자실","DIRECTOR / 1 SEAT"},{"공동 검토실","MEETING ROOM"}};
+ var caps=new Dictionary<string,int>{{"논문 작성팀",5},{"그림 제작팀",4},{"발표 제작팀",3},{"실험 · 분석팀",3},{"계산팀",3},{"문헌팀",3},{"행정 · 일정팀",3},{"총괄자실",1},{"공동 검토실",0}};
+ var colors=new Dictionary<string,Color>{{"논문 작성팀",Color.FromArgb(96,133,175)},{"그림 제작팀",Color.FromArgb(163,122,99)},{"발표 제작팀",Color.FromArgb(151,132,172)},{"실험 · 분석팀",Color.FromArgb(93,151,143)},{"계산팀",Color.FromArgb(111,132,162)},{"문헌팀",Color.FromArgb(174,146,76)},{"행정 · 일정팀",Color.FromArgb(127,145,112)},{"총괄자실",Color.FromArgb(58,111,104)},{"공동 검토실",Color.FromArgb(121,133,139)}};
+ for(int i=0;i<9;i++){string n=names[i];Rooms.Add(new Room(n,subs[n],caps[n],(int)(Edge+(i%3)*(RoomW+Corridor)),(int)(Edge+(i/3)*(RoomH+Corridor)),colors[n]));}
+ // Drag to pan, wheel to zoom, click (without dragging) on a seat or the Literature room.
+ MouseDown+=(s,e)=>{if(e.Button!=MouseButtons.Left)return;Focus();mouseDown=true;dragging=false;downAt=e.Location;downOX=OX;downOY=OY;};
+ MouseMove+=(s,e)=>{
+  if(mouseDown&&(dragging||Math.Abs(e.X-downAt.X)+Math.Abs(e.Y-downAt.Y)>5)){dragging=true;OX=downOX+e.X-downAt.X;OY=downOY+e.Y-downAt.Y;ClampView();Cursor=Cursors.SizeAll;Invalidate();return;}
+  PointF p=ToWorld(e.Location);bool hot=Seats.Values.Any(v=>v.Contains(p))||Rooms.Any(r=>r.Name=="문헌팀"&&r.Rect.Contains(p));Cursor=hot?Cursors.Hand:Cursors.Default;};
+ MouseUp+=(s,e)=>{if(e.Button!=MouseButtons.Left||!mouseDown)return;mouseDown=false;bool wasDrag=dragging;dragging=false;Cursor=Cursors.Default;if(wasDrag)return;
+  PointF p=ToWorld(e.Location);foreach(var seat in Seats)if(seat.Value.Contains(p)){Host.ShowMemberEditor();Host.SelectMember(seat.Key);return;}foreach(var r in Rooms)if(r.Rect.Contains(p)&&r.Name=="문헌팀"){Host.ShowLiterature();return;}};
+ MouseWheel+=(s,e)=>{float f=e.Delta>0?1.15f:1/1.15f;ZoomAt(e.Location,f);};
+ MouseDoubleClick+=(s,e)=>{PointF p=ToWorld(e.Location);if(!Rooms.Any(r=>r.Rect.Contains(p))){viewReady=false;Invalidate();}};
+ Resize+=(s,e)=>{if(viewReady)ClampView();Invalidate();};
  }
+ public PointF ToWorld(Point c){return new PointF((c.X-OX)/Scale,(c.Y-OY)/Scale);}
+ float Fit(){return Math.Max(0.05f,Math.Min(ClientSize.Width/WorldW,ClientSize.Height/WorldH));}
+ public void ResetView(){float fit=Fit();Scale=Math.Min(fit*1.35f,1.1f);if(Scale<fit)Scale=fit;var c=Rooms.First(r=>r.Name=="공동 검토실").Rect;OX=ClientSize.Width/2f-(c.X+c.Width/2)*Scale;OY=ClientSize.Height/2f-(c.Y+c.Height/2)*Scale;ClampView();viewReady=true;}
+ public void ZoomAt(Point at,float factor){if(!viewReady)ResetView();float fit=Fit();float ns=Math.Max(fit*0.9f,Math.Min(2.4f,Scale*factor));PointF w=ToWorld(at);Scale=ns;OX=at.X-w.X*Scale;OY=at.Y-w.Y*Scale;ClampView();Invalidate();}
+ void ClampView(){float w=WorldW*Scale,h=WorldH*Scale;
+  if(w<=ClientSize.Width)OX=(ClientSize.Width-w)/2;else OX=Math.Min(40,Math.Max(ClientSize.Width-w-40,OX));
+  if(h<=ClientSize.Height)OY=(ClientSize.Height-h)/2;else OY=Math.Min(40,Math.Max(ClientSize.Height-h-40,OY));}
  void Box(Graphics g,Brush b,float x,float y,float w,float h){g.FillRectangle(b,x,y,w,h);}
  new void Text(Graphics g,string text,float x,float y,float size,Color col,bool bold=false){using(var f=new Font("Malgun Gothic",size,bold?FontStyle.Bold:FontStyle.Regular))using(var b=new SolidBrush(col))g.DrawString(text,f,b,x,y);}
  public void Person(Graphics g,float x,float y,Color shirt,bool busy){
@@ -34,13 +54,15 @@ public class Office : Control {
  if(busy){using(var b=new SolidBrush(Color.FromArgb(54,156,126)))g.FillEllipse(b,x+14,y-24,7,7);}
  }
  protected override void OnPaint(PaintEventArgs e){base.OnPaint(e);var g=e.Graphics;g.SmoothingMode=SmoothingMode.AntiAlias;
- Scale=Math.Min(ClientSize.Width/1042f,ClientSize.Height/830f);OX=(ClientSize.Width-1042*Scale)/2;OY=(ClientSize.Height-830*Scale)/2;g.TranslateTransform(OX,OY);g.ScaleTransform(Scale,Scale);
- using(var b=new SolidBrush(Color.FromArgb(218,227,222)))g.FillRectangle(b,10,10,1020,810);
- using(var p=new Pen(Color.FromArgb(210,219,214),1))for(int y=10;y<820;y+=22)g.DrawLine(p,10,y,1030,y);
+ if(!viewReady)ResetView();
+ using(var p=new Pen(Color.FromArgb(188,200,192),1))for(int y=0;y<ClientSize.Height;y+=18)g.DrawLine(p,0,y,ClientSize.Width,y);
+ g.TranslateTransform(OX,OY);g.ScaleTransform(Scale,Scale);
+ Building.Floor(g,this);
  Seats.Clear();foreach(Room r in Rooms){var q=r.Rect;
  using(var b=new SolidBrush(Color.FromArgb(192,204,200)))g.FillRectangle(b,q.X+4,q.Y+6,q.Width,q.Height);
  using(var b=new SolidBrush(Color.FromArgb(247,246,239)))g.FillRectangle(b,q);
  using(var b=new SolidBrush(r.Color))g.FillRectangle(b,q.X,q.Y,q.Width,5);
+ Building.Walls(g,this,r);
  Text(g,r.Name,q.X+14,q.Y+13,12,Color.FromArgb(46,64,66),true);if(r.Name=="문헌팀"){Text(g,"결과물 보기 ›",q.Right-150,q.Y+16,7.5f,Host.ShowingLiterature?Color.FromArgb(43,111,98):Color.FromArgb(150,140,110),Host.ShowingLiterature);if(Host.ShowingLiterature)using(var hp=new Pen(r.Color,3))g.DrawRectangle(hp,q.X-2,q.Y-2,q.Width+4,q.Height+4);}Text(g,r.Sub,q.X+14,q.Y+36,7,Color.FromArgb(126,140,139));
  // Window and small indoor plant.
  using(var b=new SolidBrush(Color.FromArgb(204,225,226)))g.FillRectangle(b,q.Right-65,q.Y+16,48,25);
@@ -61,8 +83,9 @@ public class Office : Control {
  Text(g,m.Active?(m.Id=="literature-1"?"Reader":m.Name):m.Role,x-1,y+57,7.2f,m.Active?Color.FromArgb(49,80,77):Color.FromArgb(149,156,151),m.Active);
  }
  }
- foreach(Member m in Host.Data.Members.Where(a=>a.Active&&a.Location!="desk")){float x=0,y=0;Room target=Rooms[8];if(m.Location=="approval")target=Rooms[7];if(m.Location=="handoff"){x=520+(float)Math.Sin(Tick*.04)*120;y=274;}else{x=target.Rect.X+120+(m.Id=="manager"?0:66);y=target.Rect.Y+135;}Person(g,x,y,Color.FromArgb(61,129,118),m.Status=="working");Text(g,m.Name,x-27,y+29,8,Color.FromArgb(43,77,70));}
- Text(g,"SMALL LAB   /   7 TEAMS · 24 TEAM SEATS + DIRECTOR",30,804,8,Color.FromArgb(92,116,108),true);
+ foreach(Member m in Host.Data.Members.Where(a=>a.Active&&a.Location!="desk")){float x=0,y=0;Room target=Rooms.First(a=>a.Name=="공동 검토실");if(m.Location=="approval")target=Rooms.First(a=>a.Name=="총괄자실");if(m.Location=="handoff"){x=WorldW/2+(float)Math.Sin(Tick*.02)*(WorldW/2-140);y=Edge+RoomH+Corridor/2-14;}else{x=target.Rect.X+120+(m.Id=="manager"?0:66);y=target.Rect.Y+135;}Person(g,x,y,Color.FromArgb(61,129,118),m.Status=="working");Text(g,m.Name,x-27,y+29,8,Color.FromArgb(43,77,70));}
+ Text(g,"SMALL LAB   /   7 TEAMS · 24 TEAM SEATS + DIRECTOR",Edge+6,WorldH-Edge+20,8,Color.FromArgb(92,116,108),true);
+ g.ResetTransform();using(var hb=new SolidBrush(Color.FromArgb(150,250,251,248)))g.FillRectangle(hb,10,10,262,24);Text(g,"드래그: 이동   ·   휠: 확대/축소   ·   복도 더블클릭: 처음 화면",16,14,8,Color.FromArgb(70,90,86));
  }
 }
 public class Main:Form {
