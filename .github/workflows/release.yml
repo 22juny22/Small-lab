@@ -34,8 +34,8 @@ jobs:
           if (-not (Test-Path "${env:ProgramFiles(x86)}\NSIS\makensis.exe")) { choco install nsis -y --no-progress }
           "${env:ProgramFiles(x86)}\NSIS" >> $env:GITHUB_PATH
 
-      - name: Paper Mapper tests
-        run: node --test skills/small-lab-paper-mapper/tests/mapper.test.mjs
+      - name: Node tests (Paper Mapper, execution providers incl. Claude, workers, writing)
+        run: node --test skills/small-lab-paper-mapper/tests/mapper.test.mjs tests/execution-claude.test.mjs tests/execution-connections.test.mjs tests/chatgpt-plan.test.mjs tests/collaboration.test.mjs tests/paper-scheduler.test.mjs tests/writing.test.mjs tests/workers/core.test.mjs shared/scientific-writing/pipeline/pipeline.test.mjs
 
       - name: Build EXE and installer
         shell: pwsh
@@ -47,7 +47,7 @@ jobs:
           $setup = "dist\SmallLab-Setup-${{ steps.v.outputs.version }}.exe"
           $dir = Join-Path $env:RUNNER_TEMP 'SmallLabInstall'
           Start-Process $setup -ArgumentList '/S', "/D=$dir" -Wait
-          foreach ($f in 'SmallLab.exe','mapper\cli.mjs','config\settings.ini','Library\Papers','Library\Maps','Library\Unread paper','Uninstall.exe') {
+          foreach ($f in 'SmallLab.exe','mapper\cli.mjs','config\settings.ini','config\team-registry.json','shared\execution\cli.mjs','shared\execution\claude-completion.mjs','skills\small-lab\SKILL.md','scripts\start-workers.ps1','Library\Papers','Library\Maps','Library\Unread paper','Uninstall.exe') {
             if (-not (Test-Path (Join-Path $dir $f))) { throw "Missing after install: $f" }
           }
           $p = Start-Process (Join-Path $dir 'SmallLab.exe') -ArgumentList '--library-test' -Wait -PassThru
@@ -57,6 +57,7 @@ jobs:
           New-Item -ItemType File -Path (Join-Path $dir 'Library\Papers\keep.json') -Force | Out-Null
           Start-Process (Join-Path $dir 'Uninstall.exe') -ArgumentList '/S', "_?=$dir" -Wait
           if (Test-Path (Join-Path $dir 'SmallLab.exe')) { throw 'Uninstall left the program' }
+          if (Test-Path (Join-Path $dir 'shared')) { throw 'Uninstall left the backend' }
           if (-not (Test-Path (Join-Path $dir 'Library\Papers\keep.json'))) { throw 'Uninstall removed the library' }
 
       - uses: actions/upload-artifact@v4
