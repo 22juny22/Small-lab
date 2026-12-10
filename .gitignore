@@ -10,3 +10,7 @@ dist/library-test.txt
 dist/office-preview.png
 dist/mapper/
 dist/SmallLab-Setup-*.exe
+dist/skills/
+dist/shared/
+dist/config/
+dist/scripts/
