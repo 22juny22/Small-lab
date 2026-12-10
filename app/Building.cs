@@ -24,10 +24,9 @@ public static class Building {
   // Carpet runners along the corridors
   for(int i=0;i<3;i++){float y=RowGap(i);R(g,RunnerC,inset+20,y-20,W-2*inset-40,40);using(var p=new Pen(RunnerEdge,2)){g.DrawLine(p,inset+20,y-16,W-inset-20,y-16);g.DrawLine(p,inset+20,y+16,W-inset-20,y+16);}}
   for(int i=0;i<2;i++){float x=ColGap(i);R(g,RunnerC,x-20,inset+20,40,H-2*inset-20);using(var p=new Pen(RunnerEdge,2)){g.DrawLine(p,x-16,inset+20,x-16,H-inset);g.DrawLine(p,x+16,inset+20,x+16,H-inset);}}
-  // Outer wall with the entrance at the bottom centre
+  // Outer wall
   float ex=W/2,ew=84;
-  using(var p=new Pen(WallC,10)){g.DrawLine(p,inset,inset,W-inset,inset);g.DrawLine(p,inset,inset,inset,H-inset);g.DrawLine(p,W-inset,inset,W-inset,H-inset);g.DrawLine(p,inset-5,H-inset,ex-ew/2,H-inset);g.DrawLine(p,ex+ew/2,H-inset,W-inset+5,H-inset);}
-  R(g,Color.FromArgb(150,130,110),ex-ew/2+6,H-inset-14,ew-12,22);Txt(g,"ENTRANCE",ex-27,H-inset-11,7.5f,Color.FromArgb(246,240,228),true);
+  using(var p=new Pen(WallC,10)){g.DrawLine(p,inset,inset,W-inset,inset);g.DrawLine(p,inset,inset,inset,H-inset);g.DrawLine(p,W-inset,inset,W-inset,H-inset);g.DrawLine(p,inset-5,H-inset,W-inset+5,H-inset);}
   // Glass panels on the outer wall
   using(var p=new Pen(Color.FromArgb(180,214,222),4)){for(int i=0;i<3;i++){float x=Office.Edge+i*(Office.RoomW+Office.Corridor)+Office.RoomW/2;g.DrawLine(p,x-60,inset,x+60,inset);}}
   // Planters where corridors cross

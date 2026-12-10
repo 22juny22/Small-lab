@@ -14,7 +14,7 @@ namespace SmallLab {
 // 로그인은 Claude Code가 브라우저에서 처리한다. Small Lab은 비밀번호·토큰을 보거나 저장하지 않는다.
 public class ClaudeAccountWindow : Form {
  readonly string root;
- Label Status,Detail,Foot;Button Login,ConsoleLogin,Logout,Refresh,Install,Guide,Usage,OpenModes;Process InstallProcess;
+ Label Status,Detail,Foot;UsageGauge Gauge;Button Login,ConsoleLogin,Logout,Refresh,Install,Guide,Usage,OpenModes;Process InstallProcess;
  string Exe;string[] Prefix=new string[0];bool Busy;Process LoginProcess;Timer Watch;
  static readonly Color Ink=Color.FromArgb(38,52,47),Green=Color.FromArgb(46,111,90),Soft=Color.FromArgb(122,135,127);
 
@@ -30,10 +30,10 @@ public class ClaudeAccountWindow : Form {
   Login=Btn("Claude 구독으로 로그인",20,222,275,36,true);Login.Click+=(s,e)=>StartLogin("--claudeai");
   ConsoleLogin=Btn("API 콘솔 계정으로 로그인 (종량제)",310,222,275,36,false);ConsoleLogin.Click+=(s,e)=>StartLogin("--console");
   Logout=Btn("로그아웃",310,222,275,36,false);Logout.Click+=(s,e)=>DoLogout();
-  Usage=Btn("Claude 사용량 보기",20,268,275,32,false);Usage.Click+=(s,e)=>OpenUrl("https://claude.ai/settings/usage");
+  Usage=Btn("claude.ai에서 사용량 자세히 보기",20,268,275,32,false);Usage.Click+=(s,e)=>OpenUrl("https://claude.ai/settings/usage");
   OpenModes=Btn("담당자 AI를 Claude로 바꾸기…",310,268,275,32,true);OpenModes.Click+=(s,e)=>{var o=Owner;Close();var w=new ExecutionWindow(root,"modes");if(o!=null)w.Show(o);else w.Show();};
   Refresh=Btn("상태 다시 확인",310,272,275,32,false);Refresh.Click+=(s,e)=>Check();
-  Foot=new Label{Left=20,Top=352,Width=570,Height=34,ForeColor=Soft,Font=new Font("Malgun Gothic",8)};Add(Foot);
+  Foot=new Label{Left=20,Top=352,Width=570,Height=34,ForeColor=Soft,Font=new Font("Malgun Gothic",8)};Add(Foot);Gauge=new UsageGauge{Left=310,Top=312,Width=290,Dark=false,Visible=false};Add(Gauge);
   Arrange("checking");
   Watch=new Timer{Interval=1500};Watch.Tick+=(s,e)=>{if(LoginProcess!=null&&LoginProcess.HasExited){LoginProcess=null;Watch.Stop();Check();}if(InstallProcess!=null&&InstallProcess.HasExited){InstallProcess=null;Watch.Stop();Check();}};
   Shown+=(s,e)=>Check();
@@ -56,6 +56,7 @@ public class ClaudeAccountWindow : Form {
   string node=LibraryIndex.FindNode();
   if(node!=null)foreach(var npm in new[]{Path.Combine(app??"","npm","node_modules"),Path.Combine(home,".npm-global","lib","node_modules"),"/usr/local/lib/node_modules","/usr/lib/node_modules"}){string cli=Path.Combine(npm,"@anthropic-ai","claude-code","cli.js");yield return Tuple.Create(node,new[]{cli});}
  }
+ static string Ps(string a){return "'"+a.Replace("'","''")+"'";}
  static string Quote(string a){return a.Length>0&&a.IndexOfAny(new[]{' ','"','\t'})<0?a:"\""+a.Replace("\"","\\\"")+"\"";}
  static Tuple<int,string> Run(string exe,IEnumerable<string> args,int ms){
   var psi=new ProcessStartInfo(exe,string.Join(" ",args.Select(Quote))){UseShellExecute=false,CreateNoWindow=true,RedirectStandardOutput=true,RedirectStandardError=true,StandardOutputEncoding=Encoding.UTF8,StandardErrorEncoding=Encoding.UTF8};
@@ -78,21 +79,24 @@ public class ClaudeAccountWindow : Form {
  void SetBusy(bool b){Busy=b;foreach(var x in new[]{Login,ConsoleLogin,Logout,Refresh,Install})x.Enabled=!b;}
  // 상태마다 지금 누를 수 있는 버튼만 보여 준다(누를 수 없는 버튼을 회색으로 늘어놓지 않는다).
  void Arrange(string state){
-  foreach(var b in new[]{Install,Guide,Login,ConsoleLogin,Logout,Usage,OpenModes,Refresh})b.Visible=false;
+  foreach(var b in new[]{Install,Guide,Login,ConsoleLogin,Logout,Usage,OpenModes,Refresh})b.Visible=false;Guide.SetBounds(20,272,275,32);
   if(state=="missing"){Install.Visible=Guide.Visible=Refresh.Visible=true;Refresh.SetBounds(310,272,275,32);
-   Foot.Text="'Claude Code 설치하기'를 누르면 PowerShell 창에서 Anthropic 공식 설치 명령이 실행됩니다. 관리자 권한은 필요 없습니다. 설치가 끝나면 이 창이 자동으로 다시 확인합니다.";}
+   Foot.Text="'Claude Code 설치하기'를 누르면 파란 PowerShell 창에서 Anthropic 공식 설치 명령이 실행됩니다(관리자 권한 불필요). 설치가 끝난 뒤 그 창을 닫으면 여기서 자동으로 확인합니다.";}
   else if(state=="login"){Login.Text="Claude 구독으로 로그인";Login.BackColor=Green;Login.ForeColor=Color.White;Login.Visible=ConsoleLogin.Visible=Refresh.Visible=true;Refresh.SetBounds(20,268,275,32);
-   Foot.Text="로그인을 누르면 검은 창이 열리고 브라우저에 Claude 로그인 페이지가 뜹니다. 로그인을 마친 뒤 검은 창에서 아무 키나 누르면(또는 창을 닫으면) 이 창이 상태를 다시 확인합니다.";}
+   Foot.Text="로그인을 누르면 파란 PowerShell 창이 열리고 할 일이 1·2·3 순서로 나옵니다. 그 창이 시키는 대로만 하면 됩니다.";}
   else if(state=="ok"){Login.Text="다른 Claude 계정으로 로그인";Login.BackColor=Color.FromArgb(237,242,235);Login.ForeColor=Ink;Login.Visible=Logout.Visible=Usage.Visible=OpenModes.Visible=Refresh.Visible=true;Refresh.SetBounds(20,310,275,32);
    Foot.Text="연결됐습니다. '담당자 AI를 Claude로 바꾸기'에서 담당자별 모델(Haiku·Sonnet·Opus)을 고를 수 있습니다.";Foot.Top=352;}
+  else if(state=="busy"){Refresh.Visible=Guide.Visible=true;Refresh.SetBounds(20,222,275,32);Guide.SetBounds(310,222,275,32);Foot.Text="";}
   else{Refresh.Visible=true;Refresh.SetBounds(20,222,275,32);Foot.Text="";}
+  Gauge.Visible=state=="ok";Foot.Visible=state!="ok";if(state=="ok"){Gauge.Load(root);}
  }
  void StartInstall(){
   if(!Win){OpenUrl("https://code.claude.com/docs/en/setup");return;}
   if(InstallProcess!=null&&!InstallProcess.HasExited){MessageBox.Show(this,"설치 창이 이미 열려 있습니다.","Claude 계정 연결");return;}
-  if(MessageBox.Show(this,"PowerShell 창을 열어 Anthropic 공식 설치 명령을 실행합니다.\n\n  irm https://claude.ai/install.ps1 | iex\n\n설치가 끝나면 창 안내에 따라 창을 닫아 주세요. 계속할까요?","Claude Code 설치",MessageBoxButtons.OKCancel,MessageBoxIcon.Information)!=DialogResult.OK)return;
-  try{InstallProcess=Process.Start(new ProcessStartInfo("powershell.exe","-NoProfile -ExecutionPolicy Bypass -Command \"irm https://claude.ai/install.ps1 | iex; Write-Host ''; Write-Host 'Done. Close this window or press Enter.'; Read-Host\""){UseShellExecute=true});
-   Status.Text="설치 중…";Status.ForeColor=Ink;Detail.Text="열린 PowerShell 창에서 설치가 진행됩니다. 설치 중에는 진행 표시가 없을 수 있어요.\n끝나면 그 창을 닫으면 이 창이 자동으로 다시 확인합니다.";Watch.Start();}
+  if(MessageBox.Show(this,"파란 PowerShell 창을 열어 Anthropic 공식 설치 명령을 실행합니다.\n\n  irm https://claude.ai/install.ps1 | iex\n\n설치는 몇 분 걸릴 수 있고, 그동안 화면에 진행 표시가 없어도 정상입니다.\n설치가 끝나면 PowerShell 창이 안내하는 대로 창을 닫아 주세요. 계속할까요?","Claude Code 설치",MessageBoxButtons.OKCancel,MessageBoxIcon.Information)!=DialogResult.OK)return;
+  try{string script="$Host.UI.RawUI.WindowTitle='Claude Code 설치'; Write-Host 'Claude Code를 설치하고 있습니다. 몇 분 걸릴 수 있어요. 창을 닫지 말고 기다려 주세요...' -ForegroundColor Cyan; irm https://claude.ai/install.ps1 | iex; Write-Host ''; Write-Host '설치가 끝났습니다.' -ForegroundColor Green; Write-Host '이제 이 창을 닫아 주세요. (아무 키나 누르면 닫힙니다)' -ForegroundColor Green; Write-Host '창을 닫으면 Small Lab이 설치를 자동으로 확인합니다. 바뀌지 않으면 Small Lab에서 [상태 다시 확인]을 누르세요.'; [void][Console]::ReadKey($true)";
+   InstallProcess=Process.Start(new ProcessStartInfo("powershell.exe","-NoProfile -ExecutionPolicy Bypass -Command \""+script.Replace("\"","\\\"")+"\""){UseShellExecute=true});
+   Status.Text="설치 중…";Status.ForeColor=Ink;Detail.Text="파란 PowerShell 창에서 설치가 진행되고 있습니다. 진행 표시가 없어도 기다려 주세요.\n설치가 끝난 뒤 그 창을 닫으면 여기서 자동으로 확인합니다. 화면이 바뀌지 않으면 '상태 다시 확인'을 눌러 주세요.";Arrange("busy");Watch.Start();}
   catch(Exception ex){MessageBox.Show(this,"설치 창을 열지 못했습니다.\n"+ex.Message,"Claude Code 설치");}
  }
  public void Check(){
@@ -118,10 +122,12 @@ public class ClaudeAccountWindow : Form {
 
  void StartLogin(string mode){
   if(Exe==null){Check();return;}if(LoginProcess!=null&&!LoginProcess.HasExited){MessageBox.Show(this,"로그인 창이 이미 열려 있습니다.","Claude 계정 연결");return;}
-  try{var args=Prefix.Concat(new[]{"auth","login",mode}).Select(Quote);
-   // 콘솔 창을 보이게 띄워 Claude Code가 브라우저 로그인과 안내를 직접 처리하도록 한다.
-   var psi=Win?new ProcessStartInfo("cmd.exe","/c \"\""+Exe+"\" "+string.Join(" ",args)+" & echo. & echo 로그인 창을 닫아도 됩니다. & pause\""){UseShellExecute=true}:new ProcessStartInfo(Exe,string.Join(" ",args)){UseShellExecute=false};
-   LoginProcess=Process.Start(psi);Status.Text="로그인 진행 중…";Status.ForeColor=Ink;Detail.Text="열린 검은 창과 브라우저에서 Claude 로그인을 마쳐 주세요.\n끝나면 이 창이 자동으로 상태를 다시 확인합니다.";Watch.Start();}
+  try{
+   string call="& "+Ps(Exe)+" "+string.Join(" ",Prefix.Concat(new[]{"auth","login",mode}).Select(Ps));
+   if(!Win){LoginProcess=Process.Start(new ProcessStartInfo(Exe,string.Join(" ",Prefix.Concat(new[]{"auth","login",mode}).Select(Quote))){UseShellExecute=false});}
+   else{string script="$Host.UI.RawUI.WindowTitle='Claude 로그인'; Write-Host '=== Claude 로그인 ===' -ForegroundColor Cyan; Write-Host '1. 잠시 뒤 브라우저에 Claude 로그인 페이지가 열립니다.'; Write-Host '   열리지 않으면 아래에 나오는 https:// 로 시작하는 링크를 Ctrl 키를 누른 채 클릭하세요.'; Write-Host '2. 브라우저에서 Claude 계정으로 로그인하고 [승인]을 누르세요.'; Write-Host '3. 브라우저에 코드가 보이고 이 창이 코드를 물으면, 코드를 복사해 이 창에 붙여 넣고 Enter를 누르세요.'; Write-Host ''; "+call+"; Write-Host ''; Write-Host '로그인이 끝났습니다. 이 창을 닫아 주세요. (아무 키나 누르면 닫힙니다)' -ForegroundColor Green; Write-Host '창을 닫으면 Small Lab이 로그인을 자동으로 확인합니다.'; [void][Console]::ReadKey($true)";
+    LoginProcess=Process.Start(new ProcessStartInfo("powershell.exe","-NoProfile -ExecutionPolicy Bypass -Command \""+script.Replace("\"","\\\"")+"\""){UseShellExecute=true});}
+   Status.Text="로그인 진행 중…";Status.ForeColor=Ink;Detail.Text="파란 PowerShell 창이 열렸습니다. 그 창에 나오는 1 → 2 → 3 순서대로만 하시면 됩니다.\n로그인을 마치고 그 창을 닫으면 여기서 자동으로 확인합니다. 바뀌지 않으면 '상태 다시 확인'을 눌러 주세요.";Arrange("busy");Watch.Start();}
   catch(Exception ex){MessageBox.Show(this,"로그인 창을 열지 못했습니다.\n"+ex.Message,"Claude 계정 연결");}
  }
  void DoLogout(){

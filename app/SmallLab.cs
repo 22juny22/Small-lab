@@ -23,6 +23,10 @@ public class Office : Control {
  public static readonly float WorldW=Edge*2+RoomW*3+Corridor*2,WorldH=Edge*2+RoomH*3+Corridor*3+LoungeH;
  readonly Random WanderRandom=new Random();readonly Dictionary<string,PointF> Wander=new Dictionary<string,PointF>(),WanderTargets=new Dictionary<string,PointF>();
  bool viewReady,dragging,mouseDown;Point downAt;float downOX,downOY;
+ // 사원 잡아 옮기기: 누르고 끌면 버둥거리며 따라오고, 놓으면 잠시 뒤 제자리로 걸어 돌아간다.
+ readonly Dictionary<string,RectangleF> PersonHits=new Dictionary<string,RectangleF>();readonly Dictionary<string,PointF> Dropped=new Dictionary<string,PointF>();readonly Dictionary<string,int> DropTick=new Dictionary<string,int>();
+ readonly Dictionary<string,int> NextMove=new Dictionary<string,int>();readonly Dictionary<string,float> Pace=new Dictionary<string,float>();
+ string CarryId;PointF CarryPos;Point CarryFrom;
  public Office(Main h){Host=h;DoubleBuffered=true;SetStyle(ControlStyles.Selectable,true);TabStop=true;BackColor=Color.FromArgb(196,207,200);Dock=DockStyle.Fill;Cursor=Cursors.Default;
  string[] names={"논문 작성팀","그림 제작팀","발표 제작팀","문헌팀","공동 검토실","실험 · 분석팀","행정 · 일정팀","총괄자실","계산팀"};
  var subs=new Dictionary<string,string>{{"논문 작성팀","WRITING / 5 SEATS"},{"그림 제작팀","FIGURES / 4 SEATS"},{"발표 제작팀","PRESENTATION / 3 SEATS"},{"실험 · 분석팀","EXPERIMENT / 3 SEATS"},{"계산팀","COMPUTATION / 3 SEATS"},{"문헌팀","LITERATURE / 3 SEATS"},{"행정 · 일정팀","OPERATIONS / 3 SEATS"},{"총괄자실","DIRECTOR / 1 SEAT"},{"공동 검토실","MEETING ROOM"}};
@@ -31,11 +35,12 @@ public class Office : Control {
  for(int i=0;i<9;i++){string n=names[i];Rooms.Add(new Room(n,subs[n],caps[n],(int)(Edge+(i%3)*(RoomW+Corridor)),(int)(Edge+(i/3)*(RoomH+Corridor)),colors[n]));}
  var lounge=new Room("휴게실","LOUNGE / 쉬어 가는 곳",0,(int)Edge,(int)(Edge+3*(RoomH+Corridor)),Color.FromArgb(136,155,118));lounge.Rect=new RectangleF(Edge,Edge+3*(RoomH+Corridor),RoomW*3+Corridor*2,LoungeH);Rooms.Add(lounge);
  // Drag to pan, wheel to zoom, click (without dragging) on a seat or the Literature room.
- MouseDown+=(s,e)=>{if(e.Button!=MouseButtons.Left)return;Focus();mouseDown=true;dragging=false;downAt=e.Location;downOX=OX;downOY=OY;};
+ MouseDown+=(s,e)=>{if(e.Button!=MouseButtons.Left)return;Focus();PointF wp=ToWorld(e.Location);foreach(var ph in PersonHits)if(ph.Value.Contains(wp)){CarryId=ph.Key;CarryPos=wp;CarryFrom=e.Location;Dropped.Remove(ph.Key);Cursor=Cursors.Hand;Invalidate();return;}mouseDown=true;dragging=false;downAt=e.Location;downOX=OX;downOY=OY;};
  MouseMove+=(s,e)=>{
+  if(CarryId!=null){CarryPos=ToWorld(e.Location);Invalidate();return;}
   if(mouseDown&&(dragging||Math.Abs(e.X-downAt.X)+Math.Abs(e.Y-downAt.Y)>5)){dragging=true;OX=downOX+e.X-downAt.X;OY=downOY+e.Y-downAt.Y;ClampView();Cursor=Cursors.SizeAll;Invalidate();return;}
-  PointF p=ToWorld(e.Location);bool hot=Seats.Values.Any(v=>v.Contains(p))||Rooms.Any(r=>r.Name=="문헌팀"&&r.Rect.Contains(p));Cursor=hot?Cursors.Hand:Cursors.Default;};
- MouseUp+=(s,e)=>{if(e.Button!=MouseButtons.Left||!mouseDown)return;mouseDown=false;bool wasDrag=dragging;dragging=false;Cursor=Cursors.Default;if(wasDrag)return;
+  PointF p=ToWorld(e.Location);bool hot=PersonHits.Values.Any(v=>v.Contains(p))||Seats.Values.Any(v=>v.Contains(p))||Rooms.Any(r=>r.Name=="문헌팀"&&r.Rect.Contains(p));Cursor=hot?Cursors.Hand:Cursors.Default;};
+ MouseUp+=(s,e)=>{if(e.Button==MouseButtons.Left&&CarryId!=null&&Math.Abs(e.X-CarryFrom.X)+Math.Abs(e.Y-CarryFrom.Y)<6){string id=CarryId;CarryId=null;Cursor=Cursors.Default;Invalidate();if(id!=null&&Seats.ContainsKey(id)){Host.ShowMemberEditor();Host.SelectMember(id);}return;}if(e.Button==MouseButtons.Left&&CarryId!=null){Dropped[CarryId]=CarryPos;DropTick[CarryId]=Tick;CarryId=null;Cursor=Cursors.Default;Invalidate();return;}if(e.Button!=MouseButtons.Left||!mouseDown)return;mouseDown=false;bool wasDrag=dragging;dragging=false;Cursor=Cursors.Default;if(wasDrag)return;
   PointF p=ToWorld(e.Location);foreach(var seat in Seats)if(seat.Value.Contains(p)){Host.ShowMemberEditor();Host.SelectMember(seat.Key);return;}foreach(var r in Rooms)if(r.Rect.Contains(p)&&r.Name=="문헌팀"){Host.ShowLiterature();return;}};
  MouseWheel+=(s,e)=>{float f=e.Delta>0?1.15f:1/1.15f;ZoomAt(e.Location,f);};
  MouseDoubleClick+=(s,e)=>{PointF p=ToWorld(e.Location);if(!Rooms.Any(r=>r.Rect.Contains(p))){viewReady=false;Invalidate();}};
@@ -56,11 +61,35 @@ public class Office : Control {
    if(busy){Wander.Remove(member.Id);WanderTargets.Remove(member.Id);continue;}
    PointF current;if(!Wander.TryGetValue(member.Id,out current))current=new PointF(0,0);
    PointF target;if(!WanderTargets.TryGetValue(member.Id,out target))target=current;
-   if(Tick%100==0){int direction=WanderRandom.Next(4),distance=WanderRandom.Next(1,4)*12;target=new PointF(Math.Max(-28,Math.Min(28,current.X+(direction==0?-distance:direction==1?distance:0))),Math.Max(-18,Math.Min(18,current.Y+(direction==2?-distance:direction==3?distance:0))));WanderTargets[member.Id]=target;}
-   current.X+=Math.Sign(target.X-current.X)*Math.Min(2,Math.Abs(target.X-current.X));current.Y+=Math.Sign(target.Y-current.Y)*Math.Min(2,Math.Abs(target.Y-current.Y));Wander[member.Id]=current;
+   int due;if(!NextMove.TryGetValue(member.Id,out due)){due=Tick+WanderRandom.Next(5,160);NextMove[member.Id]=due;Pace[member.Id]=0.8f+(float)WanderRandom.NextDouble()*1.7f;}
+   if(Tick>=due){NextMove[member.Id]=Tick+WanderRandom.Next(30,260);if(WanderRandom.Next(4)==0)continue;int direction=WanderRandom.Next(4),distance=WanderRandom.Next(1,4)*12;target=new PointF(Math.Max(-28,Math.Min(28,current.X+(direction==0?-distance:direction==1?distance:0))),Math.Max(-18,Math.Min(18,current.Y+(direction==2?-distance:direction==3?distance:0))));WanderTargets[member.Id]=target;}
+   float pace=Pace.ContainsKey(member.Id)?Pace[member.Id]:2;current.X+=Math.Sign(target.X-current.X)*Math.Min(pace,Math.Abs(target.X-current.X));current.Y+=Math.Sign(target.Y-current.Y)*Math.Min(pace,Math.Abs(target.Y-current.Y));Wander[member.Id]=current;
   }
  }
  PointF WanderOffset(Member member){PointF result;return Wander.TryGetValue(member.Id,out result)?result:new PointF(0,0);}
+ void Member(Graphics g,Member m,float x,float y,Color shirt,bool busy,bool tired){
+  if(CarryId==m.Id){CarriedPerson(g,CarryPos.X,CarryPos.Y+26,shirt);PersonHits[m.Id]=new RectangleF(CarryPos.X-18,CarryPos.Y-10,36,52);return;}
+  PointF at;if(Dropped.TryGetValue(m.Id,out at)){int since=Tick-DropTick[m.Id];
+   if(since>25){float dx=x-at.X,dy=y-at.Y,d=(float)Math.Sqrt(dx*dx+dy*dy);if(d<3){Dropped.Remove(m.Id);}else{at=new PointF(at.X+dx/d*Math.Min(3,d),at.Y+dy/d*Math.Min(3,d));Dropped[m.Id]=at;}}
+   if(Dropped.ContainsKey(m.Id)){x=at.X;y=at.Y;if(since<25)Dizzy(g,x,y);}}
+  Person(g,x,y,shirt,busy,tired);PersonHits[m.Id]=new RectangleF(x-16,y-24,34,50);
+ }
+ void Dizzy(Graphics g,float x,float y){using(var p=new Pen(Color.FromArgb(200,170,60),2)){for(int i=0;i<3;i++){double a=Tick*0.35+i*2.1;g.DrawEllipse(p,x+(float)Math.Cos(a)*14-2,y-30+(float)Math.Sin(a)*4,4,4);}}}
+ // 들려 있는 모습: 팔은 위로, 다리는 버둥버둥, 땀방울이 튀고 눈이 동그래진다.
+ void CarriedPerson(Graphics g,float x,float y,Color shirt){
+  float sway=(float)Math.Sin(Tick*0.9)*3;bool kick=Tick%4<2;
+  using(var sh=new SolidBrush(Color.FromArgb(22,20,35,40)))g.FillEllipse(sh,x-12,y+44,26,9);
+  using(var b=new SolidBrush(shirt)){Box(g,b,x-16+sway,y-26,5,16);Box(g,b,x+12+sway,y-26,5,16);}
+  using(var b=new SolidBrush(Color.FromArgb(234,191,151))){Box(g,b,x-16+sway,y-31,5,5);Box(g,b,x+12+sway,y-31,5,5);}
+  using(var p=new Pen(Color.FromArgb(44,57,65),5)){g.DrawLine(p,x-4+sway,y+12,x-4+sway+(kick?-8:5),y+26);g.DrawLine(p,x+5+sway,y+12,x+5+sway+(kick?6:-8),y+26);}
+  using(var b=new SolidBrush(shirt))Box(g,b,x-11+sway,y-6,23,19);
+  using(var b=new SolidBrush(Color.FromArgb(234,191,151)))Box(g,b,x-8+sway,y-23,17,18);
+  using(var b=new SolidBrush(Color.FromArgb(50,45,47))){Box(g,b,x-9+sway,y-26,19,7);Box(g,b,x-9+sway,y-21,4,7);}
+  using(var b=new SolidBrush(Color.White)){g.FillEllipse(b,x-6+sway,y-17,6,6);g.FillEllipse(b,x+2+sway,y-17,6,6);}
+  using(var b=new SolidBrush(Color.FromArgb(45,49,51))){g.FillEllipse(b,x-4+sway,y-15,2.5f,2.5f);g.FillEllipse(b,x+4+sway,y-15,2.5f,2.5f);g.FillEllipse(b,x-1+sway,y-9,4,4);}
+  using(var b=new SolidBrush(Color.FromArgb(120,190,235))){for(int i=0;i<3;i++){float t=((Tick+i*4)%12)/12f;float sx=x+(i==1?-18:14)+sway+(i==2?6:0),sy=y-26+t*16;g.FillEllipse(b,sx,sy,5,8);}}
+  Text(g,"!",x+15+sway,y-44,11,Color.FromArgb(200,80,60),true);
+ }
  public void Person(Graphics g,float x,float y,Color shirt,bool busy,bool tired=false){
  using(var sh=new SolidBrush(Color.FromArgb(28,20,35,40)))g.FillEllipse(sh,x-12,y+19,26,9);
  using(var b=new SolidBrush(Color.FromArgb(44,57,65))){Box(g,b,x-7,y+12,5,12);Box(g,b,x+3,y+12,5,12);}
@@ -76,7 +105,7 @@ public class Office : Control {
  using(var p=new Pen(Color.FromArgb(188,200,192),1))for(int y=0;y<ClientSize.Height;y+=18)g.DrawLine(p,0,y,ClientSize.Width,y);
  g.TranslateTransform(OX,OY);g.ScaleTransform(Scale,Scale);
  Building.Floor(g,this);
- Seats.Clear();foreach(Room r in Rooms){var q=r.Rect;
+ Seats.Clear();PersonHits.Clear();foreach(Room r in Rooms){var q=r.Rect;
  using(var b=new SolidBrush(Color.FromArgb(192,204,200)))g.FillRectangle(b,q.X+4,q.Y+6,q.Width,q.Height);
  using(var b=new SolidBrush(Color.FromArgb(247,246,239)))g.FillRectangle(b,q);
  using(var b=new SolidBrush(r.Color))g.FillRectangle(b,q.X,q.Y,q.Width,5);
@@ -98,15 +127,15 @@ public class Office : Control {
  using(var b=new SolidBrush(m.Active?Color.FromArgb(164,211,206):Color.FromArgb(199,211,208)))g.FillRectangle(b,x+25,y-4,25,14);
  using(var b=new SolidBrush(Color.FromArgb(80,93,93)))g.FillRectangle(b,x+33,y+13,10,4);}
  using(var b=new SolidBrush(Color.FromArgb(156,170,168)))g.FillRectangle(b,x+25,y+35,28,12);
- if(m.Active&&m.Location=="desk"){var offset=WanderOffset(m);Person(g,x+39+offset.X,y+39+offset.Y,r.Color,m.Status=="working",Host.IsTired(m.Id));}
+ if(m.Active&&m.Location=="desk"){var offset=WanderOffset(m);Member(g,m,x+39+offset.X,y+39+offset.Y,r.Color,m.Status=="working",Host.IsTired(m.Id));}
  Text(g,m.Active?(m.Id=="literature-1"?"Reader":m.Name):m.Role,x-1,y+57,7.2f,m.Active?Color.FromArgb(49,80,77):Color.FromArgb(149,156,151),m.Active);
  }
  }
  var roomOccupancy=new Dictionary<string,int>();foreach(Member m in Host.DisplayMembers.Where(a=>a.Active&&a.Location!="desk")){float x=0,y=0;Room target=Rooms.First(a=>a.Name=="공동 검토실");if(m.Location=="approval")target=Rooms.First(a=>a.Name=="총괄자실");if(m.Location=="break")target=Rooms.First(a=>a.Name=="휴게실");
   if(m.Location=="handoff"){x=WorldW/2+(float)Math.Sin(Tick*.02)*(WorldW/2-140);y=Edge+RoomH+Corridor/2-14;}
   else{int slot=roomOccupancy.ContainsKey(m.Location)?roomOccupancy[m.Location]:0;roomOccupancy[m.Location]=slot+1;if(m.Location=="break"){x=target.Rect.X+70+(slot%10)*104;y=target.Rect.Y+92+(slot/10)*44;}else{x=target.Rect.X+80+(slot%3)*74;y=target.Rect.Y+95+(slot/3)*55;}}
-  var wander=WanderOffset(m);x+=wander.X;y+=wander.Y;Person(g,x,y,Color.FromArgb(61,129,118),m.Status=="working",Host.IsTired(m.Id));Text(g,m.Name,x-27,y+29,8,Color.FromArgb(43,77,70));}
- Text(g,"SMALL LAB   /   7 TEAMS · 24 TEAM SEATS + DIRECTOR",Edge+6,WorldH-Edge+20,8,Color.FromArgb(92,116,108),true);
+  var wander=WanderOffset(m);x+=wander.X;y+=wander.Y;Member(g,m,x,y,Color.FromArgb(61,129,118),m.Status=="working",Host.IsTired(m.Id));if(CarryId!=m.Id&&!Dropped.ContainsKey(m.Id))Text(g,m.Name,x-27,y+29,8,Color.FromArgb(43,77,70));}
+ 
  g.ResetTransform();{const string hint="드래그: 이동   ·   휠: 확대/축소   ·   복도 더블클릭: 처음 화면";using(var hf=new Font("Malgun Gothic",8)){var hs=g.MeasureString(hint,hf);var box=new RectangleF(10,10,hs.Width+16,Math.Max(24,hs.Height+8));using(var hb=new SolidBrush(Color.FromArgb(205,250,251,248)))g.FillRectangle(hb,box);using(var hp=new Pen(Color.FromArgb(120,190,204,196)))g.DrawRectangle(hp,box.X,box.Y,box.Width,box.Height);using(var tb=new SolidBrush(Color.FromArgb(70,90,86)))g.DrawString(hint,hf,tb,new RectangleF(box.X+8,box.Y,box.Width-8,box.Height),new StringFormat{LineAlignment=StringAlignment.Center});}}
  }
 }
@@ -114,27 +143,27 @@ public class Main:Form {
  public Usage TokenUsage=new Usage();Label UsageLabel;
  public CollaborationSnapshot Collaboration; bool CollaborationStale;
  Dictionary<string,object> RuntimeSettings=new Dictionary<string,object>();
- public List<Member> DisplayMembers { get { return Data.Members.Select(m=>{var copy=Json.Deserialize<Member>(Json.Serialize(m));copy.Status="idle";copy.Location="break";ApplyRuntimePreference(copy);CollaborationMember live;if(Collaboration!=null&&Collaboration.members!=null&&Collaboration.members.TryGetValue(m.Id,out live)){copy.Active=true;copy.Status=LiveStatus(live);copy.Task=live.task??"";copy.Location=live.location??(copy.Status=="working"?"desk":copy.Status=="blocked"?"approval":"break");if(live.backend=="chatgpt-plan"||live.backend=="codex-cli"||live.backend=="claude-code")copy.Backend=BackendLabel(live.backend);if(live.model!=null)copy.Model=live.model;}return copy;}).ToList();} }
+ public List<Member> DisplayMembers { get { return Data.Members.Select(m=>{var copy=Json.Deserialize<Member>(Json.Serialize(m));copy.Status="idle";copy.Location="break";ApplyRuntimePreference(copy);CollaborationMember live;if(Collaboration!=null&&Collaboration.members!=null&&Collaboration.members.TryGetValue(m.Id,out live)){copy.Active=true;copy.Status=LiveStatus(live);copy.Task=live.task??"";copy.Location=live.location??(copy.Status=="working"?"desk":copy.Status=="blocked"?"approval":"break");if(live.backend=="chatgpt-plan"||live.backend=="codex-cli"||live.backend=="claude-code")copy.Backend=BackendLabel(live.backend);if(live.model!=null)copy.Model=live.model;}if(copy.Id=="manager")copy.Location="desk";return copy;}).ToList();} }
  string LiveStatus(CollaborationMember live){return CollaborationStale&&(live.status=="working"||live.status=="waiting")?"disconnected":live.status;}
  public void ReadCollaboration(){try{string file=Path.Combine(ProjectRoot(),".small-lab-runs","collaboration","current.json");if(!File.Exists(file)){if(Collaboration!=null){Collaboration=null;RefreshRoster();SelectMember(Selected);}return;}var snapshot=Json.Deserialize<CollaborationSnapshot>(File.ReadAllText(file));DateTime updated;CollaborationStale=!DateTime.TryParse(snapshot.updated_at,null,System.Globalization.DateTimeStyles.RoundtripKind,out updated)||(DateTime.UtcNow-updated.ToUniversalTime()).TotalSeconds>90;Collaboration=snapshot;}catch{CollaborationStale=true;}RefreshRoster();ShowCollaborationStatus();}
  void ShowCollaborationStatus(){var m=DisplayMembers.FirstOrDefault(a=>a.Id==Selected);if(m==null)return;BackendBox.Text=m.Backend;ModelBox.Text=m.Model;StatusBox.Text=StateLabel(m.Status);LocationBox.Text=StateLabel(m.Location);CollaborationMember live;if(Collaboration!=null&&Collaboration.members!=null&&Collaboration.members.TryGetValue(Selected,out live))Connection.Text="실제 실행: "+StateLabel(LiveStatus(live))+"\n"+(live.agent_id??"담당자 시작 대기")+"\n"+(live.task??"");else Connection.Text="현재 배정된 업무 없음 · 휴게실\n실행 환경은 업무 지시 창에서 설정합니다.";}
  public void OpenCollaboration(){new CollaborationWindow(ProjectRoot()).Show(this);}
 
- public ChatBar Chat;System.Diagnostics.Process PaperRunner;public LiteraturePanel Literature;public bool ShowingLiterature;Label OutputInfo;public bool WorkerPanelsEnabled=true;public State Data;public string Selected="manager";public Office Floor;string StatePath;DateTime Stamp;bool Loading=false;Panel Side;ListBox Roster;Label Info,Connection,Headline;TextBox NameBox,ModelBox,FolderBox,TaskBox;TextBox BackendBox,StatusBox,LocationBox;Button SaveButton,WorkerPanel;Timer Clock;JavaScriptSerializer Json=new JavaScriptSerializer();
+ public ChatBar Chat;public UsageGauge Gauge;System.Diagnostics.Process PaperRunner;public LiteraturePanel Literature;public bool ShowingLiterature;Label OutputInfo;public bool WorkerPanelsEnabled=true;public State Data;public string Selected="manager";public Office Floor;string StatePath;DateTime Stamp;bool Loading=false;Panel Side;ListBox Roster;Label Info,Connection,Headline;TextBox NameBox,ModelBox,FolderBox,TaskBox;TextBox BackendBox,StatusBox,LocationBox;Button SaveButton,WorkerPanel;Timer Clock;JavaScriptSerializer Json=new JavaScriptSerializer();
  static Color Ink=Color.FromArgb(37,58,58),Green=Color.FromArgb(43,111,98);
  public Main(string statePath){StatePath=statePath;Text="Small Lab — Research Office";Width=1530;Height=1010;MinimumSize=new Size(1180,850);StartPosition=FormStartPosition.CenterScreen;Font=new Font("Malgun Gothic",9);BackColor=Color.FromArgb(245,247,243);
  Data=Defaults();if(File.Exists(StatePath)){try{Data=ReadState(StatePath);}catch(Exception ex){MessageBox.Show("상태 파일을 읽지 못했습니다. 원본은 보존하고 기본 상태를 표시합니다.\n"+ex.Message);StatePath=Path.Combine(Path.GetDirectoryName(StatePath),"recovered-state.json");}}
- var menu=new MenuStrip();var fileMenu=new ToolStripMenuItem("파일");var editMenu=new ToolStripMenuItem("편집");menu.Items.Add(fileMenu);menu.Items.Add(editMenu);var modeMenu=new ToolStripMenuItem("모드");menu.Items.Add(modeMenu);
+ var menu=new MenuStrip();var fileMenu=new ToolStripMenuItem("파일");var editMenu=new ToolStripMenuItem("편집");menu.Items.Add(fileMenu);menu.Items.Add(editMenu);var modeMenu=new ToolStripMenuItem("모드");menu.Items.Add(modeMenu);var aiMenu=new ToolStripMenuItem("AI 연결");menu.Items.Add(aiMenu);
 fileMenu.DropDownItems.Add("출력 및 보관 위치 설정",null,(s,e)=>{new SettingsWindow(ProjectRoot(),"paths").ShowDialog(this);Paths.Load(null,null);if(OutputInfo!=null)OutputInfo.Text="연구자료(PPT·Word 등): "+Paths.OutputRoot;});
 fileMenu.DropDownItems.Add("사용자 글쓰기 특성",null,(s,e)=>new SettingsWindow(ProjectRoot(),"style").ShowDialog(this));
 editMenu.DropDownItems.Add("메일 API 추가",null,(s,e)=>new SettingsWindow(ProjectRoot(),"mail").ShowDialog(this));
 editMenu.DropDownItems.Add("계산 서버 추가",null,(s,e)=>new SettingsWindow(ProjectRoot(),"server").ShowDialog(this));
-modeMenu.DropDownItems.Add("직원별 실행 모드 · AI 연결 (GPT / Claude)",null,(s,e)=>new ExecutionWindow(ProjectRoot(),"modes").Show(this));modeMenu.DropDownItems.Add("업무 지시 / 실행 창 (자세히)",null,(s,e)=>new ExecutionWindow(ProjectRoot()).Show(this));
+modeMenu.DropDownItems.Add("업무 지시 / 실행 창 (자세히)",null,(s,e)=>new ExecutionWindow(ProjectRoot()).Show(this));
 modeMenu.DropDownItems.Add("논문 자동 처리 · ON/OFF 및 현황",null,(s,e)=>new PaperWindow(ProjectRoot()).Show(this));
-editMenu.DropDownItems.Add("ChatGPT 계정 연결",null,(s,e)=>new ExecutionWindow(ProjectRoot(),"accounts").Show(this));editMenu.DropDownItems.Add("Claude 계정 연결",null,(s,e)=>{using(var w=new ClaudeAccountWindow(ProjectRoot()))w.ShowDialog(this);});
+aiMenu.DropDownItems.Add("Claude 계정 연결",null,(s,e)=>{using(var w=new ClaudeAccountWindow(ProjectRoot()))w.ShowDialog(this);ReadUsage();});aiMenu.DropDownItems.Add("ChatGPT 계정 연결",null,(s,e)=>new ExecutionWindow(ProjectRoot(),"accounts").Show(this));aiMenu.DropDownItems.Add(new ToolStripSeparator());aiMenu.DropDownItems.Add("직원별 AI · 모델 고르기 (GPT / Claude)",null,(s,e)=>new ExecutionWindow(ProjectRoot(),"modes").Show(this));
 MainMenuStrip=menu;Controls.Add(menu); Panel top=new Panel{Dock=DockStyle.Top,Height=48,BackColor=Color.FromArgb(35,61,57)};top.Paint+=(s,e)=>{using(var f=new Font("Segoe UI",16,FontStyle.Bold))e.Graphics.DrawString("small lab",f,Brushes.White,20,9);using(var f=new Font("Malgun Gothic",9))e.Graphics.DrawString("연구가 이어지는 작은 오피스",f,new SolidBrush(Color.FromArgb(180,208,197)),150,16);};Controls.Add(top);
- // 머리줄은 얇게: 업무 지시는 아래 채팅창, AI 연결은 모드 메뉴로 옮겼다.
- UsageLabel=new Label{Left=Width-700,Top=6,Width=495,Height=36,Anchor=AnchorStyles.Top|AnchorStyles.Right,ForeColor=Color.FromArgb(211,228,212),TextAlign=ContentAlignment.MiddleRight,Text="계정 토큰: 조회 불가\n오늘 관측된 사용량 사용량: 기록 없음"};top.Controls.Add(UsageLabel);
+ // 머리줄은 얇게: 업무 지시는 아래 채팅창, AI 연결은 메뉴의 AI 연결로 옮겼다.
+ UsageLabel=new Label{Left=Width-700,Top=6,Width=495,Height=36,Anchor=AnchorStyles.Top|AnchorStyles.Right,ForeColor=Color.FromArgb(211,228,212),TextAlign=ContentAlignment.MiddleRight,Text="계정 토큰: 조회 불가\n오늘 관측된 사용량 사용량: 기록 없음"};top.Controls.Add(UsageLabel);UsageLabel.Visible=false;Gauge=new UsageGauge{Top=5,Left=Width-640,Anchor=AnchorStyles.Top|AnchorStyles.Right};top.Controls.Add(Gauge);
  var collaborationButton=new Button{Text="실제 작업 기록",Width=155,Height=28,Top=10,Left=Width-190,Anchor=AnchorStyles.Top|AnchorStyles.Right,BackColor=Color.FromArgb(237,242,235),FlatStyle=FlatStyle.Flat};top.Controls.Add(collaborationButton);collaborationButton.Click+=(s,e)=>OpenCollaboration();
  Side=new Panel{Dock=DockStyle.Fill,BackColor=Color.FromArgb(250,251,248),AutoScroll=true,Padding=new Padding(18)};Panel right=new Panel{Dock=DockStyle.Right,Width=358};Controls.Add(right);right.Controls.Add(Side);Literature=new LiteraturePanel{Visible=false};Literature.Back+=(s,e)=>ShowMemberEditor();right.Controls.Add(Literature);Floor=new Office(this);Controls.Add(Floor);Floor.BringToFront();top.SendToBack();menu.SendToBack();Chat=new ChatBar(ProjectRoot);Controls.Add(Chat);Controls.SetChildIndex(Chat,1);Shown+=(s,e)=>{if(WorkerPanelsEnabled)PaperRunner=PaperWindow.StartRunner(ProjectRoot());};FormClosed+=(s,e)=>{try{if(PaperRunner!=null&&!PaperRunner.HasExited)PaperRunner.Kill();}catch{}};
  Panel footer=new Panel{Dock=DockStyle.Bottom,Height=92,BackColor=Color.FromArgb(242,246,241)};right.Controls.Add(footer);footer.SendToBack();footer.Paint+=(s,e)=>{using(var p=new Pen(Color.FromArgb(214,224,215)))e.Graphics.DrawLine(p,0,0,footer.Width,0);};
@@ -177,7 +206,7 @@ MainMenuStrip=menu;Controls.Add(menu); Panel top=new Panel{Dock=DockStyle.Top,He
  public string ProjectRoot(){string root=AppDomain.CurrentDomain.BaseDirectory;if(!Directory.Exists(Path.Combine(root,"skills")))root=Directory.GetParent(root.TrimEnd(Path.DirectorySeparatorChar)).FullName;return root;}
  void ReadRuntimePreferences(){try{string file=Path.Combine(ProjectRoot(),".small-lab-runs","execution","settings.json");if(File.Exists(file))RuntimeSettings=Json.Deserialize<Dictionary<string,object>>(File.ReadAllText(file));}catch{}}
  void ApplyRuntimePreference(Member member){string role=member.Id=="manager"?"coordinator":member.Id=="literature-1"?"reader":member.Id=="writing-0"?"architect":member.Id=="writing-1"?"writer":member.Id=="writing-3"?"reviewer":member.Id=="literature-0"?"references":"";if(role.Length==0)return;object rows,value;if(!RuntimeSettings.TryGetValue("roles",out rows))return;var roles=rows as Dictionary<string,object>;if(roles==null||!roles.TryGetValue(role,out value))return;var selected=value as Dictionary<string,object>;if(selected==null)return;object env,model;if(selected.TryGetValue("environment",out env))member.Backend=BackendLabel(env.ToString());if(selected.TryGetValue("model",out model))member.Model=model==null?"":model.ToString();}
- public void ReadUsage(){ReadRuntimePreferences();try{string file=Path.Combine(ProjectRoot(),".small-lab-runs","office","usage-summary.json");if(File.Exists(file)){Usage u=Json.Deserialize<Usage>(File.ReadAllText(file));TokenUsage=u.date==DateTime.UtcNow.AddHours(9).ToString("yyyy-MM-dd")?u:new Usage();}UsageLabel.Text=(TokenUsage.account_quota_label??"계정 토큰: 조회 불가")+"\n오늘 관측된 사용량: "+(TokenUsage.observed?TokenUsage.total_tokens.ToString("N0")+" tokens":"기록 없음")+" · 전체 계정 사용량과 별개";}catch{UsageLabel.Text="계정 토큰: 조회 불가\nAPI 사용 기록을 읽지 못했습니다.";}Floor.Invalidate();}
+ public void ReadUsage(){ReadRuntimePreferences();try{string file=Path.Combine(ProjectRoot(),".small-lab-runs","office","usage-summary.json");if(File.Exists(file)){Usage u=Json.Deserialize<Usage>(File.ReadAllText(file));TokenUsage=u.date==DateTime.UtcNow.AddHours(9).ToString("yyyy-MM-dd")?u:new Usage();}UsageLabel.Text=(TokenUsage.account_quota_label??"계정 토큰: 조회 불가")+"\n오늘 관측된 사용량: "+(TokenUsage.observed?TokenUsage.total_tokens.ToString("N0")+" tokens":"기록 없음")+" · 전체 계정 사용량과 별개";if(Gauge!=null){Gauge.Note=TokenUsage.observed?"오늘 Small Lab에서 쓴 양 "+TokenUsage.total_tokens.ToString("N0")+" 토큰":"";Gauge.Load(ProjectRoot());}}catch{UsageLabel.Text="계정 토큰: 조회 불가\nAPI 사용 기록을 읽지 못했습니다.";}Floor.Invalidate();}
  public static string BackendLabel(string id){return id=="chatgpt-plan"?"Chat":id=="codex-cli"?"Codex":id=="claude-code"?"Claude":"미연결";}
  public bool IsTired(string memberId){long value;return TokenUsage.by_member!=null&&TokenUsage.by_member.TryGetValue(memberId,out value)&&value>=TokenUsage.dark_circle_threshold;}
  public void QueueTask(){var window=new ExecutionWindow(ProjectRoot());window.SetInstruction(TaskBox.Text);window.Show(this);}
