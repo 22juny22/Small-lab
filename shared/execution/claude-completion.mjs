@@ -7,7 +7,7 @@ import path from 'node:path';import {randomUUID} from 'node:crypto';
 // same response shape as the Codex and ChatGPT adapters. Uses the user's existing Claude Code login.
 export const deniedTools='Bash,Edit,Write,NotebookEdit,WebFetch,WebSearch,Task,Agent';
 export function claudeArgs({prefixArgs=[],schema,model='',reasoning_effort=''}){
- const args=[...prefixArgs,'-p','--output-format','json','--json-schema',JSON.stringify(schema),'--no-session-persistence','--permission-mode','dontAsk','--disallowedTools',deniedTools];
+ const args=[...prefixArgs,'-p','--output-format','stream-json','--verbose','--json-schema',JSON.stringify(schema),'--no-session-persistence','--permission-mode','dontAsk','--disallowedTools',deniedTools];
  if(model)args.push('--model',model);if(reasoning_effort)args.push('--effort',reasoning_effort);return args;
 }
 export function parseClaudeResult(stdout){
@@ -19,7 +19,14 @@ export function parseClaudeResult(stdout){
  if(result.structured_output===undefined||result.structured_output===null)throw Error('Claude Code가 구조화된 결과(structured_output)를 저장하지 않았습니다.');
  return result;
 }
-export async function claudeCompletion({executable,prefixArgs=[],cwd,role,instructions,prompt,schema,model='',reasoning_effort='',timeoutMs=300000,onEvent=()=>{},spawnImpl=spawn}){
+// Claude 구독의 5시간·주간 사용량(0~1). stream-json의 rate_limit_event에 담겨 오며, 없으면 null.
+export function extractRateLimits(stdout){let latest=null;for(const line of String(stdout).split(/\r?\n/)){const t=line.trim();if(!t.startsWith('{'))continue;try{const v=JSON.parse(t);if(v&&v.type==='rate_limit_event'&&v.rate_limit_info)latest=v.rate_limit_info;}catch{}}
+ if(!latest)return null;const w=latest.unifiedWindows||{};const pick=k=>w[k]&&typeof w[k].utilization==='number'?{utilization:w[k].utilization,resets_at:w[k].resetsAt??null}:null;
+ const out={status:latest.status||null,five_hour:pick('five_hour'),seven_day:pick('seven_day'),updated_at:new Date().toISOString()};
+ if(!out.five_hour&&latest.rateLimitType==='five_hour'&&typeof latest.utilization==='number')out.five_hour={utilization:latest.utilization,resets_at:latest.resetsAt??null};
+ if(!out.seven_day&&latest.rateLimitType==='seven_day'&&typeof latest.utilization==='number')out.seven_day={utilization:latest.utilization,resets_at:latest.resetsAt??null};
+ return out;}
+export async function claudeCompletion({executable,prefixArgs=[],cwd,role,instructions,prompt,schema,model='',reasoning_effort='',timeoutMs=300000,onEvent=()=>{},spawnImpl=spawn,limitsFile=null}){
  if(!executable)throw Error('Claude Code 실행 파일이 연결되지 않았습니다.');
  const job=path.join(cwd,'claude-jobs',randomUUID());await mkdir(job,{recursive:true});
  const args=claudeArgs({prefixArgs,schema,model,reasoning_effort});let stdout='',stderr='';
@@ -32,6 +39,7 @@ export async function claudeCompletion({executable,prefixArgs=[],cwd,role,instru
   child.stdin.end(instructions+'\n\nYou are the single assigned '+role+' worker for this request. Do not start additional agents, run commands or edit files. Return only the requested structured result.\n\n'+prompt);
  });
  const r=parseClaudeResult(stdout);
+ if(limitsFile){const limits=extractRateLimits(stdout);if(limits){try{await mkdir(path.dirname(limitsFile),{recursive:true});await writeFile(limitsFile,JSON.stringify(limits,null,2));}catch{}}}
  const actualModel=r.modelUsage&&typeof r.modelUsage==='object'?Object.keys(r.modelUsage)[0]||model||null:model||null;
  const u=r.usage||{};const usage=Number.isInteger(u.input_tokens)&&Number.isInteger(u.output_tokens)?{input_tokens:u.input_tokens+(u.cache_read_input_tokens||0)+(u.cache_creation_input_tokens||0),output_tokens:u.output_tokens,cached_input_tokens:u.cache_read_input_tokens||0}:undefined;
  await writeFile(path.join(job,'receipt.json'),JSON.stringify({provider:'claude-code',session_id:r.session_id||null,selected_model:model||null,reasoning_effort:reasoning_effort||null,actual_model:actualModel,usage:r.usage||null,num_turns:r.num_turns??null,duration_ms:r.duration_ms??null,completed_at:new Date().toISOString()},null,2));
