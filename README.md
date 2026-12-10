@@ -6,6 +6,21 @@ Small Lab은 Writing, Literature, Figures, Presentation, Experiment & Analysis, 
 
 현재는 Writing Team, Literature Team 및 Figures Team의 Origin Plotter 스킬 명세를 소개합니다. 다른 기능은 개발 중입니다. 실행 방법은 [사용 안내](shared/smalllab-entry/README.md)를 참고하세요.
 
+## 설치형 Small Lab (Windows)
+
+[Releases](https://github.com/22juny22/Small-lab/releases/latest)에서 `SmallLab-Setup-<버전>.exe`를 내려받아 실행하면 설치 마법사가 열립니다. 관리자 권한 없이 현재 사용자 계정에 설치됩니다.
+
+| 위치 | 기본값 | 들어가는 것 |
+| --- | --- | --- |
+| 설치 위치 | `%LOCALAPPDATA%\Programs\Small Lab` | 프로그램, Paper Mapper 엔진, **문헌 라이브러리**(`Library\Papers` Deep Reader HTML·JSON, `Library\Maps` 논문 지도, `Library\Unread paper` 읽을 논문) |
+| 연구자료 위치 | `문서\Small Lab Output` | PPT·Word 등 연구 결과물. 앱 오른쪽의 '연구자료 폴더 변경'으로 바꿀 수 있습니다. |
+
+연구실 화면에서 **문헌팀 방**을 누르면 오른쪽에 문헌팀 결과물 저장공간(`Library\Papers`)이 열립니다. 논문을 더블클릭하면 Deep Reader HTML이 열리고, Reader 결과(HTML과 같은 이름의 JSON)를 가져올 수 있으며, **Paper Mapper** 버튼으로 라이브러리의 분석들을 하나의 지도(`Library\Maps\map-<시각>\map.html`)로 만듭니다. Mapper는 PC에 설치된 [Node.js LTS](https://nodejs.org)로 실행합니다. 지금은 Reader graph JSON만 넘기므로 지도에는 공통 개념 후보만 표시되고, 검증된 참고문헌·과학적 관계는 문헌팀이 manifest에 추가해야 나타납니다.
+
+업데이트는 새 설치 파일을 같은 위치에 다시 설치하면 되고, 라이브러리와 연구자료는 그대로 남습니다. 제거할 때 라이브러리 삭제 여부를 따로 묻습니다(기본: 남김).
+
+개발자: `scripts\build.ps1 -Test -Installer -Version 0.2.0`으로 로컬 빌드(NSIS 3 필요). `v*` 태그를 push하면 GitHub Actions가 Windows에서 빌드·설치 테스트 후 Releases에 설치 파일을 올리고, 이전 릴리스는 지웁니다(항상 최신 버전 하나만 유지).
+
 ## 1. Writing Team
 
 ### Writing Pipeline

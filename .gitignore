@@ -6,3 +6,7 @@ recovered-state.json
 dist/self-test.txt
 .small-lab-runs/
 dispatch-runs/
+dist/library-test.txt
+dist/office-preview.png
+dist/mapper/
+dist/SmallLab-Setup-*.exe
