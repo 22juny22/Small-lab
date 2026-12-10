@@ -1,4 +1,4 @@
-; Small Lab installer (NSIS 3, Unicode).
+﻿; Small Lab installer (NSIS 3, Unicode).
 ; Build: makensis /DVERSION=0.2.0 /DSRC=<folder with SmallLab.exe and mapper\> installer\SmallLab.nsi
 ; Program and the managed Literature Library go to the install folder (per-user, no admin needed).
 ; PPT, Word and other research deliverables go to a separate output folder picked on its own page.
