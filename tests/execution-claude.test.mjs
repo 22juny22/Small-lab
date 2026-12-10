@@ -1,6 +1,6 @@
 import test from 'node:test';import assert from 'node:assert/strict';import {mkdtemp,writeFile,readFile,readdir,rm} from 'node:fs/promises';import path from 'node:path';import os from 'node:os';
 import {discover,resolveSelection,validateSettings} from '../shared/execution/connections.mjs';
-import {claudeCompletion,claudeArgs,parseClaudeResult} from '../shared/execution/claude-completion.mjs';
+import {claudeCompletion,claudeArgs,parseClaudeResult,extractRateLimits} from '../shared/execution/claude-completion.mjs';
 
 // A stand-in for the `claude` CLI, run with Node like an npm install of Claude Code. No network, no real model.
 const fake=`import fs from 'node:fs';const a=process.argv.slice(2);const mode=process.env.FAKE_CLAUDE_MODE||'ok';
@@ -35,7 +35,7 @@ test('one Claude request runs isolated, denies tools, passes schema/model/effort
  assert.equal(r.status,'completed');assert.equal(r.id,'sess-1');assert.equal(r.model,'claude-sonnet-test');assert.deepEqual(JSON.parse(r.output[0].content[0].text),{answer:'synthetic'});
  assert.deepEqual(r.usage,{input_tokens:120,output_tokens:30,cached_input_tokens:20});assert.equal(r.execution.provider,'claude-code');
  const seen=JSON.parse(await readFile(log,'utf8'));const a=seen.args;
- assert(a.includes('-p'));assert.equal(a[a.indexOf('--output-format')+1],'json');assert.deepEqual(JSON.parse(a[a.indexOf('--json-schema')+1]),schema);
+ assert(a.includes('-p'));assert.equal(a[a.indexOf('--output-format')+1],'stream-json');assert(a.includes('--verbose'));assert.deepEqual(JSON.parse(a[a.indexOf('--json-schema')+1]),schema);
  assert.equal(a[a.indexOf('--model')+1],'sonnet');assert.equal(a[a.indexOf('--effort')+1],'high');assert(a.includes('--no-session-persistence'));
  assert.match(a[a.indexOf('--disallowedTools')+1],/Bash/);assert.match(a[a.indexOf('--disallowedTools')+1],/Edit/);assert.equal(a[a.indexOf('--permission-mode')+1],'dontAsk');
  assert.deepEqual(seen.files,[]);assert(seen.input.includes('INSTR')&&seen.input.includes('PROMPT'));
@@ -47,3 +47,5 @@ test('a failed structured result is an error, never a completed response',()=>fi
  assert.throws(()=>parseClaudeResult('{"type":"result","subtype":"success","is_error":false,"result":"text only"}'),/structured_output/);
 }));
 test('default model and effort are not forced on the CLI',()=>{const a=claudeArgs({schema:{type:'object'}});assert(!a.includes('--model'));assert(!a.includes('--effort'));});
+
+test('rate limit windows are read from stream-json events',()=>{const out=['{"type":"system","subtype":"init"}','{"type":"rate_limit_event","rate_limit_info":{"status":"allowed","rateLimitType":"five_hour","unifiedWindows":{"five_hour":{"utilization":0.09,"resetsAt":1790578200},"seven_day":{"utilization":0.15,"resetsAt":1791036000}}}}','{"type":"result","subtype":"success","is_error":false,"structured_output":{"a":1}}'].join('\n');const l=extractRateLimits(out);assert.equal(l.five_hour.utilization,0.09);assert.equal(l.seven_day.resets_at,1791036000);assert.equal(extractRateLimits('{"type":"result"}'),null);const w=extractRateLimits('{"type":"rate_limit_event","rate_limit_info":{"status":"allowed_warning","rateLimitType":"seven_day","utilization":0.85,"resetsAt":5}}');assert.equal(w.seven_day.utilization,0.85);assert.equal(w.five_hour,null);});
