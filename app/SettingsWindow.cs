@@ -4,6 +4,8 @@ using System.Text;
 using System.Windows.Forms;
 using System.Web.Script.Serialization;
 using System.Collections.Generic;
+using System.Linq;
+using System.Drawing;
 
 namespace SmallLab {
 public class SettingsWindow : Form {
@@ -15,7 +17,7 @@ public class SettingsWindow : Form {
   root=projectRoot;kind=section;file=Path.Combine(root,".small-lab-runs","preferences","locations.json");
   values=File.Exists(file)?json.Deserialize<Dictionary<string,string>>(File.ReadAllText(file)):new Dictionary<string,string>();
   Text=section=="style"?"사용자 글쓰기 특성":section=="server"?"계산 서버":section=="mail"?"메일 API":"파일 위치";
-  Width=610;Height=section=="style"?490:section=="paths"?470:420;StartPosition=FormStartPosition.CenterParent;AutoScroll=true;
+  Width=610;Height=section=="style"?720:section=="paths"?470:420;StartPosition=FormStartPosition.CenterParent;AutoScroll=true;
   var panel=new FlowLayoutPanel{Dock=DockStyle.Fill,FlowDirection=FlowDirection.TopDown,WrapContents=false,AutoScroll=true,Padding=new Padding(16)};Controls.Add(panel);
   if(section=="paths"){
    string current;if(!values.TryGetValue("output",out current)||string.IsNullOrWhiteSpace(current))values["output"]=Paths.OutputRoot;
@@ -25,14 +27,52 @@ public class SettingsWindow : Form {
    Note(panel,"메일 API와 계산 서버의 로그인 정보(인증 파일, SSH 키 등)를 보관할 폴더의 경로를 설정합니다. 설치 폴더 밖, 본인 계정만 접근할 수 있는 위치를 권장합니다. 이 창에는 경로만 저장되며, 로그인 정보 자체는 이 설정 파일에 기록되지 않습니다.");
   }else if(section=="style"){
    panel.Controls.Add(new Label{Text="사용자의 글쓰기 패턴을 읽을 만한 파일들이 있는 디렉토리를 설정합니다.",Width=550,Height=42});
-   if(!values.ContainsKey("writing_samples"))values["writing_samples"]=Path.Combine(root,"users");
-   Directory.CreateDirectory(Path.Combine(root,"users"));
-   Field(panel,"writing_samples","사용자 글쓰기 참고 파일 폴더");  }else if(section=="mail"){
+   string samples;if(!values.TryGetValue("writing_samples",out samples)||string.IsNullOrWhiteSpace(samples)||samples.TrimEnd('\\','/').Equals(Path.Combine(root,"users"),StringComparison.OrdinalIgnoreCase))values["writing_samples"]=Path.Combine(root,"Samples");
+   Field(panel,"writing_samples","사용자 글쓰기 참고 파일 폴더");
+   Note(panel,"직접 쓴 논문·보고서·수정본처럼 글쓰기 습관을 참고할 파일을 모아 두는 폴더입니다. 기본값은 Small Lab 설치 폴더의 Samples입니다.");
+   BuildUploader(panel);  }else if(section=="mail"){
    Field(panel,"mail_provider","메일 서비스 이름");Field(panel,"mail_endpoint","메일 API 주소 (HTTPS)");Field(panel,"mail_secret_ref","인증 파일 경로 또는 Windows 자격 증명 이름");
   }else if(section=="server"){
    Field(panel,"server_name","서버 이름");Field(panel,"server_host","호스트 주소");Field(panel,"server_port","SSH 포트 (기본 22)");Field(panel,"server_user","사용자 ID");Field(panel,"server_secret_ref","SSH 키 경로 또는 Windows 자격 증명 이름");
   }
   var save=new Button{Text="저장",Width=110,Height=32};panel.Controls.Add(save);save.Click+=(s,e)=>Save();
+ }
+ // Writing samples: drop or pick files, then "업로드" copies them into the samples folder (never moves or deletes the originals).
+ readonly List<string> pending=new List<string>();ListBox PendingList,Existing;Label UploadStatus;
+ static Button Btn(string text,int width){return new Button{Text=text,Width=width,Height=30,Margin=new Padding(0,0,8,0),FlatStyle=FlatStyle.Flat,BackColor=Color.FromArgb(237,242,235)};}
+ void BuildUploader(FlowLayoutPanel panel){
+  var drop=new Label{Text="여기에 파일을 끌어다 놓으세요\n여러 개도 가능하며, 폴더를 놓으면 안의 파일을 모두 담습니다",Width=540,Height=72,TextAlign=ContentAlignment.MiddleCenter,BorderStyle=BorderStyle.FixedSingle,BackColor=Color.FromArgb(242,246,241),ForeColor=Color.FromArgb(70,90,86),AllowDrop=true,Margin=new Padding(3,6,3,6)};
+  DragEventHandler enter=(s,e)=>{e.Effect=e.Data.GetDataPresent(DataFormats.FileDrop)?DragDropEffects.Copy:DragDropEffects.None;};
+  DragEventHandler dropped=(s,e)=>{var items=e.Data.GetData(DataFormats.FileDrop) as string[];if(items!=null)AddPending(items);};
+  drop.DragEnter+=enter;drop.DragDrop+=dropped;AllowDrop=true;DragEnter+=enter;DragDrop+=dropped;panel.AllowDrop=true;panel.DragEnter+=enter;panel.DragDrop+=dropped;
+  panel.Controls.Add(drop);
+  panel.Controls.Add(new Label{Text="올릴 파일",Width=540,Height=18});
+  PendingList=new ListBox{Width=540,Height=86,HorizontalScrollbar=true,IntegralHeight=false};panel.Controls.Add(PendingList);
+  var row=new FlowLayoutPanel{Width=550,Height=36,WrapContents=false};
+  var pick=Btn("파일 선택…",120);pick.Click+=(s,e)=>{using(var d=new OpenFileDialog{Multiselect=true,Title="글쓰기 참고 파일 선택"})if(d.ShowDialog(this)==DialogResult.OK)AddPending(d.FileNames);};
+  var clear=Btn("목록 비우기",110);clear.Click+=(s,e)=>{pending.Clear();RefreshPending();};
+  var upload=Btn("업로드",120);upload.BackColor=Color.FromArgb(43,111,98);upload.ForeColor=Color.White;upload.Click+=(s,e)=>Upload();
+  row.Controls.Add(pick);row.Controls.Add(clear);row.Controls.Add(upload);panel.Controls.Add(row);
+  UploadStatus=new Label{Width=540,Height=34,ForeColor=Color.FromArgb(43,111,98)};panel.Controls.Add(UploadStatus);
+  panel.Controls.Add(new Label{Text="폴더에 있는 파일",Width=540,Height=18});
+  Existing=new ListBox{Width=540,Height=96,HorizontalScrollbar=true,IntegralHeight=false};panel.Controls.Add(Existing);
+  var open=Btn("폴더 열기",120);open.Click+=(s,e)=>{string dir=SamplesDir();if(dir.Length==0)return;Directory.CreateDirectory(dir);System.Diagnostics.Process.Start("explorer.exe","\""+dir+"\"");};panel.Controls.Add(open);
+  boxes["writing_samples"].TextChanged+=(s,e)=>RefreshExisting();RefreshExisting();
+ }
+ string SamplesDir(){return boxes["writing_samples"].Text.Trim();}
+ void AddPending(IEnumerable<string> items){foreach(var p in items){if(Directory.Exists(p)){foreach(var f in Directory.GetFiles(p,"*",SearchOption.AllDirectories))if(!pending.Contains(f))pending.Add(f);}else if(File.Exists(p)&&!pending.Contains(p))pending.Add(p);}RefreshPending();}
+ void RefreshPending(){PendingList.Items.Clear();foreach(var f in pending)PendingList.Items.Add(Path.GetFileName(f)+"   —   "+Path.GetDirectoryName(f));UploadStatus.Text=pending.Count>0?pending.Count+"개 파일이 대기 중입니다. ‘업로드’를 누르면 폴더에 복사합니다.":"";}
+ void RefreshExisting(){if(Existing==null)return;Existing.Items.Clear();string dir=SamplesDir();try{if(dir.Length>0&&Directory.Exists(dir))foreach(var f in Directory.GetFiles(dir).OrderBy(x=>x))Existing.Items.Add(Path.GetFileName(f));}catch{}if(Existing.Items.Count==0)Existing.Items.Add("(아직 파일이 없습니다)");}
+ void Upload(){
+  if(pending.Count==0){UploadStatus.Text="먼저 파일을 끌어다 놓거나 ‘파일 선택…’으로 고르세요.";return;}
+  string dir=SamplesDir();if(dir.Length==0){MessageBox.Show(this,"참고 파일 폴더를 정해 주세요.","Small Lab");return;}
+  try{Directory.CreateDirectory(dir);int copied=0,skipped=0;
+   foreach(var f in pending.ToList()){string dest=Path.Combine(dir,Path.GetFileName(f));if(Path.GetFullPath(dest).Equals(Path.GetFullPath(f),StringComparison.OrdinalIgnoreCase)){skipped++;continue;}
+    if(File.Exists(dest)){var answer=MessageBox.Show(this,Path.GetFileName(f)+" 이(가) 이미 있습니다. 덮어쓸까요?","Small Lab",MessageBoxButtons.YesNoCancel,MessageBoxIcon.Question,MessageBoxDefaultButton.Button2);if(answer==DialogResult.Cancel)break;if(answer==DialogResult.No){skipped++;continue;}}
+    File.Copy(f,dest,true);copied++;pending.Remove(f);}
+   values["writing_samples"]=dir;Directory.CreateDirectory(Path.GetDirectoryName(file));var temp=file+".tmp";File.WriteAllText(temp,json.Serialize(values),new UTF8Encoding(false));if(File.Exists(file))File.Delete(file);File.Move(temp,file);
+   RefreshPending();RefreshExisting();UploadStatus.Text=copied+"개 파일을 올렸습니다"+(skipped>0?" · "+skipped+"개 건너뜀":"")+". 원본 파일은 그대로 있습니다.";
+  }catch(Exception ex){MessageBox.Show(this,"업로드하지 못했습니다.\n"+ex.Message,"Small Lab");}
  }
  void Note(FlowLayoutPanel panel,string text){panel.Controls.Add(new Label{Text=text,AutoSize=true,MaximumSize=new System.Drawing.Size(540,0),ForeColor=System.Drawing.Color.FromArgb(110,124,118),Margin=new Padding(3,2,3,14)});}
  string StylePath(){return Path.Combine(root,".small-lab-runs","preferences","writing-style.md");}

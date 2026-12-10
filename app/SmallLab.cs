@@ -126,7 +126,6 @@ public class Main:Form {
  Data=Defaults();if(File.Exists(StatePath)){try{Data=ReadState(StatePath);}catch(Exception ex){MessageBox.Show("상태 파일을 읽지 못했습니다. 원본은 보존하고 기본 상태를 표시합니다.\n"+ex.Message);StatePath=Path.Combine(Path.GetDirectoryName(StatePath),"recovered-state.json");}}
  var menu=new MenuStrip();var fileMenu=new ToolStripMenuItem("파일");var editMenu=new ToolStripMenuItem("편집");menu.Items.Add(fileMenu);menu.Items.Add(editMenu);var modeMenu=new ToolStripMenuItem("모드");menu.Items.Add(modeMenu);
 fileMenu.DropDownItems.Add("출력 및 보관 위치 설정",null,(s,e)=>{new SettingsWindow(ProjectRoot(),"paths").ShowDialog(this);Paths.Load(null,null);if(OutputInfo!=null)OutputInfo.Text="연구자료(PPT·Word 등): "+Paths.OutputRoot;});
-fileMenu.DropDownItems.Add("문헌 라이브러리 열기",null,(s,e)=>ShowLiterature());
 fileMenu.DropDownItems.Add("사용자 글쓰기 특성",null,(s,e)=>new SettingsWindow(ProjectRoot(),"style").ShowDialog(this));
 editMenu.DropDownItems.Add("메일 API 추가",null,(s,e)=>new SettingsWindow(ProjectRoot(),"mail").ShowDialog(this));
 editMenu.DropDownItems.Add("계산 서버 추가",null,(s,e)=>new SettingsWindow(ProjectRoot(),"server").ShowDialog(this));
