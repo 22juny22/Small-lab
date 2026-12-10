@@ -1,4 +1,4 @@
-$ErrorActionPreference = 'Stop'
+﻿$ErrorActionPreference = 'Stop'
 # Usage: scripts\build.ps1 [-Test] [-Installer] [-Version 0.2.0]
 $projectRoot = Split-Path -Parent $PSScriptRoot
 $version = '0.0.0-dev'
@@ -23,6 +23,17 @@ foreach ($folder in 'skills','shared','config','scripts') {
     Copy-Item -LiteralPath (Join-Path $projectRoot $folder) -Destination $target -Recurse -Force
 }
 Get-ChildItem -LiteralPath $dist -Recurse -Directory -Filter '__pycache__' | Remove-Item -Recurse -Force
+# Bundle the Node.js runtime so users do not have to install Node themselves (app looks in runtime\node.exe first).
+$runtime = Join-Path $dist 'runtime'
+if (Test-Path -LiteralPath $runtime) { Remove-Item -LiteralPath $runtime -Recurse -Force }
+$nodeCmd = Get-Command node.exe -ErrorAction SilentlyContinue
+if ($nodeCmd) {
+    New-Item -ItemType Directory -Path $runtime -Force | Out-Null
+    Copy-Item -LiteralPath $nodeCmd.Source -Destination (Join-Path $runtime 'node.exe') -Force
+    $nodeLicense = Join-Path (Split-Path $nodeCmd.Source) 'LICENSE'
+    if (Test-Path -LiteralPath $nodeLicense) { Copy-Item -LiteralPath $nodeLicense -Destination (Join-Path $runtime 'NODE-LICENSE.txt') -Force }
+    Write-Host "Bundled Node.js runtime from $($nodeCmd.Source)"
+} else { Write-Warning 'node.exe not found; installer will not include the Node.js runtime.' }
 
 if ($args -contains '-Test') {
     $run = Start-Process -FilePath (Join-Path $dist 'SmallLab.exe') -ArgumentList '--self-test' -WindowStyle Hidden -Wait -PassThru
