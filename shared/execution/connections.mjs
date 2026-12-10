@@ -7,8 +7,8 @@ import {fileURLToPath} from 'node:url';
 import {modelReasoning} from './reasoning.mjs';
 import {accounts,planModels} from './chatgpt-plan.mjs';
 
-export const executionRoles=['coordinator','reader','architect','references','writer','reviewer'];
-const allowedBackends=new Set(['codex-cli','chatgpt-plan']);
+export const executionRoles=['coordinator','reader','architect','references','writer','reviewer',...['writing-2','writing-4','figures-0','figures-1','figures-2','figures-3','presentation-0','presentation-1','presentation-2','experiment-0','experiment-1','experiment-2','computation-0','computation-1','computation-2','literature-0','literature-2','operations-0','operations-1','operations-2']];
+const allowedBackends=new Set(['codex-cli','chatgpt-plan','claude-code']);
 const exists=async p=>{try{return (await fs.stat(p)).isFile();}catch{return false;}};
 
 export async function candidateCodexPaths({env=process.env,home=env.USERPROFILE||os.homedir()}={}){
@@ -43,6 +43,30 @@ export async function probeCodex(executable,{env=process.env}={}){
  return {available:false,status:auth.status==='timeout'?'auth-check-timeout':'login-required',auth_status:'unverified'};
 }
 
+// Claude Code (`claude` CLI) using the user's own Claude login. Native installs are .exe; npm installs run cli.js with Node.
+export async function candidateClaudePaths({env=process.env,home=env.USERPROFILE||os.homedir(),nodeExecutable=process.execPath}={}){
+ const win=process.platform==='win32',appData=env.APPDATA||path.join(home,'AppData','Roaming'),local=env.LOCALAPPDATA||path.join(home,'AppData','Local');
+ const list=[];const add=(executable,prefixArgs=[])=>{if(executable)list.push({executable,prefixArgs});};
+ add(env.SMALL_LAB_CLAUDE);add(path.join(home,'.local','bin',win?'claude.exe':'claude'));add(path.join(home,'.claude','local',win?'claude.exe':'claude'));add(path.join(local,'Programs','claude',win?'claude.exe':'claude'));
+ for(const directory of (env.PATH||'').split(path.delimiter).filter(Boolean))add(path.join(directory,win?'claude.exe':'claude'));
+ for(const npmRoot of [path.join(appData,'npm','node_modules'),path.join(home,'.npm-global','lib','node_modules'),'/usr/local/lib/node_modules','/usr/lib/node_modules'])add(nodeExecutable,[path.join(npmRoot,'@anthropic-ai','claude-code','cli.js')]);
+ const seen=new Set();return list.filter(c=>{const k=c.executable+'|'+c.prefixArgs.join('|');if(seen.has(k))return false;seen.add(k);return true;});
+}
+export async function probeClaude(candidate,{env=process.env}={}){
+ const version=await runCommand(candidate.executable,[...candidate.prefixArgs,'--version'],{env});
+ if(!version.ok||!/Claude Code/i.test((version.stdout||'')+(version.stderr||'')))return {available:false,status:'unrecognized-cli',auth_status:'unverified'};
+ const auth=await runCommand(candidate.executable,[...candidate.prefixArgs,'auth','status'],{env});
+ let method='';try{method=JSON.parse(auth.stdout||'{}').authMethod||'';}catch{}
+ if(auth.ok&&method&&method!=='none')return {available:true,status:'authenticated',auth_status:method,version:(version.stdout||'').trim().slice(0,80)};
+ return {available:false,status:auth.status==='timeout'?'auth-check-timeout':'login-required',auth_status:'unverified',version:(version.stdout||'').trim().slice(0,80)};
+}
+const effort=ids=>ids.map(id=>({id,label:{low:'Low',medium:'Medium',high:'High',xhigh:'Extra High',max:'Max'}[id]}));
+export const claudeModels=checked_at=>[
+ {id:'',label:'Claude Code 기본 모델 (설정 유지)',source:'claude-code-user-configuration',observed_at:checked_at,live_verified:false,cached:false,reasoning_efforts:[]},
+ {id:'haiku',label:'Haiku — 가볍고 빠름 · 사용량 절약',source:'claude-code-alias',observed_at:checked_at,live_verified:false,cached:false,reasoning_efforts:[]},
+ {id:'sonnet',label:'Sonnet — 균형',source:'claude-code-alias',observed_at:checked_at,live_verified:false,cached:false,reasoning_efforts:effort(['low','medium','high'])},
+ {id:'opus',label:'Opus — 고성능',source:'claude-code-alias',observed_at:checked_at,live_verified:false,cached:false,reasoning_efforts:effort(['low','medium','high','xhigh','max'])}];
+
 async function cachedModels(cachePaths,now){
  const catalogs=[];
  for(const file of cachePaths){try{const data=JSON.parse(await fs.readFile(file,'utf8'));if(!Array.isArray(data.models))continue;const fetched=data.fetched_at||null;const age=fetched?now.getTime()-new Date(fetched).getTime():NaN;
@@ -50,7 +74,7 @@ async function cachedModels(cachePaths,now){
  const seen=new Set();return catalogs.flatMap(c=>c.models).filter(m=>{if(seen.has(m.id))return false;seen.add(m.id);return true;});
 }
 
-export async function discover({env=process.env,home=env.USERPROFILE||os.homedir(),now=new Date(),transport=fetch,candidatePaths,cachePaths,probe=probeCodex,projectRoot=fileURLToPath(new URL('../../',import.meta.url)),planAccounts=accounts,getPlanModels=planModels}={}){
+export async function discover({env=process.env,home=env.USERPROFILE||os.homedir(),now=new Date(),transport=fetch,candidatePaths,cachePaths,probe=probeCodex,claudeCandidates,claudeProbe=probeClaude,projectRoot=fileURLToPath(new URL('../../',import.meta.url)),planAccounts=accounts,getPlanModels=planModels}={}){
  const checked_at=now.toISOString();
  const codex={id:'codex-cli',label:'Codex (현재 로그인)',available:false,status:'not-installed',message:'Codex CLI를 찾지 못했습니다.',executable:null,auth_status:'unverified',execution_verified:false,models:[]};
  const candidates=candidatePaths??await candidateCodexPaths({env,home});
@@ -60,9 +84,13 @@ export async function discover({env=process.env,home=env.USERPROFILE||os.homedir
  codex.models=[{id:'',label:'사용자 기본 모델 (Codex 설정 유지)',source:'codex-user-configuration',observed_at:checked_at,live_verified:false,cached:false},...models];
  codex.models_source='로컬 Codex 모델 캐시 · 계정별 실시간 모델 가용성은 실행 시 확인';
  codex.message=codex.available?'Codex CLI와 로그인 상태만 확인했습니다. 추론 실행은 아직 검증하지 않았으며, 모델 목록은 캐시입니다. 실제 요청 실패 시 다른 환경으로 자동 대체하지 않습니다.':codex.executable?'Codex 실행 파일은 찾았으나 로그인을 확인하지 못했습니다.':'Codex CLI를 찾지 못했습니다.';
- const plan={id:'chatgpt-plan',label:'Chat (ChatGPT 구독)',available:false,status:'login-required',message:'Continue with ChatGPT로 구독 사용 권한을 연결하세요. 별도 API 키는 필요하지 않습니다.',models:[],auth_status:'unverified',execution_verified:false};
+ const plan={id:'chatgpt-plan',label:'ChatGPT 구독 연결 (외부 앱 모델)',available:false,status:'login-required',message:'Continue with ChatGPT로 구독 사용 권한을 연결하세요. 별도 API 키는 필요하지 않습니다.',models:[],auth_status:'unverified',execution_verified:false};
  try{const saved=await planAccounts(projectRoot);plan.accounts=saved.accounts;plan.active_account=saved.active;if(saved.active){plan.models=await getPlanModels(projectRoot,{transport});plan.available=plan.models.length>0;plan.status=plan.available?'connected':'no-models';plan.auth_status='oauth-model-list-verified';plan.message='ChatGPT 구독 사용 · '+(saved.accounts.find(a=>a.client_id===saved.active)?.label||'')+' · 실제 모델 목록 조회 완료. 요청 성공 여부는 실행 시 확인합니다.';}}catch(e){plan.status='connection-failed';plan.message=e.message;}
- return {schema_version:1,checked_at,environments:[codex,plan],roles:executionRoles};
+ const claude={id:'claude-code',label:'Claude (Claude Code 로그인)',available:false,status:'not-installed',message:'Claude Code를 찾지 못했습니다. claude.com/claude-code에서 설치한 뒤 터미널에서 claude 를 한 번 실행해 로그인하세요.',executable:null,prefix_args:[],auth_status:'unverified',execution_verified:false,models:claudeModels(checked_at)};
+ for(const candidate of claudeCandidates??await candidateClaudePaths({env,home})){if(!await exists(candidate.prefixArgs[0]||candidate.executable))continue;if(candidate.prefixArgs.length&&!await exists(candidate.executable))continue;const result=await claudeProbe(candidate,{env});if(result.status==='unrecognized-cli')continue;Object.assign(claude,result,{executable:candidate.executable,prefix_args:candidate.prefixArgs});if(result.available)break;}
+ claude.models_source='Claude Code 모델 별칭 · 실제 모델과 사용 가능 여부는 실행 시 확인';
+ claude.message=claude.available?'Claude Code 로그인('+claude.auth_status+')을 확인했습니다. 추론 실행은 아직 검증하지 않았습니다. 실패해도 다른 환경으로 자동 대체하지 않습니다.':claude.executable?'Claude Code는 찾았으나 로그인을 확인하지 못했습니다. 터미널에서 claude 를 실행해 로그인하세요.':claude.message;
+ return {schema_version:1,checked_at,environments:[codex,plan,claude],roles:executionRoles};
 }
 
 export function resolveSelection(settings,role,connections){

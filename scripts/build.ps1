@@ -16,6 +16,14 @@ $mapperOut = Join-Path $dist 'mapper'
 New-Item -ItemType Directory -Path $mapperOut -Force | Out-Null
 Copy-Item -Path (Join-Path $projectRoot 'skills\small-lab-paper-mapper\scripts\*.mjs') -Destination $mapperOut -Force
 
+# Backend used by the execution windows (Node.js): skills, shared modules, config and launch scripts.
+foreach ($folder in 'skills','shared','config','scripts') {
+    $target = Join-Path $dist $folder
+    if (Test-Path -LiteralPath $target) { Remove-Item -LiteralPath $target -Recurse -Force }
+    Copy-Item -LiteralPath (Join-Path $projectRoot $folder) -Destination $target -Recurse -Force
+}
+Get-ChildItem -LiteralPath $dist -Recurse -Directory -Filter '__pycache__' | Remove-Item -Recurse -Force
+
 if ($args -contains '-Test') {
     $run = Start-Process -FilePath (Join-Path $dist 'SmallLab.exe') -ArgumentList '--self-test' -WindowStyle Hidden -Wait -PassThru
     Get-Content -LiteralPath (Join-Path $dist 'self-test.txt')

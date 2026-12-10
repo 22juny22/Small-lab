@@ -17,6 +17,18 @@ Small Lab은 Writing, Literature, Figures, Presentation, Experiment & Analysis, 
 
 연구실 화면에서 **문헌팀 방**을 누르면 오른쪽에 문헌팀 결과물 저장공간(`Library\Papers`)이 열립니다. 논문을 더블클릭하면 Deep Reader HTML이 열리고, Reader 결과(HTML과 같은 이름의 JSON)를 가져올 수 있으며, **Paper Mapper** 버튼으로 라이브러리의 분석들을 하나의 지도(`Library\Maps\map-<시각>\map.html`)로 만듭니다. Mapper는 PC에 설치된 [Node.js LTS](https://nodejs.org)로 실행합니다. 지금은 Reader graph JSON만 넘기므로 지도에는 공통 개념 후보만 표시되고, 검증된 참고문헌·과학적 관계는 문헌팀이 manifest에 추가해야 나타납니다.
 
+### 업무 지시 / 실행과 AI 연결 (GPT / Claude)
+
+상단의 **업무 지시 / 실행**에서 업무를 입력하고 담당자별 실행 환경·모델·추론 수준을 골라 실행합니다(배정 → 작성 → 독립 검토 → 수정·재검토). **실제 작업 기록**은 지금까지의 실제 작성·검토 이력을, **AI 연결 · GPT / Claude**는 직원별 실행 모드를 엽니다. 실행 환경은 세 가지입니다.
+
+| 환경 | 연결 방법 | 비고 |
+| --- | --- | --- |
+| Claude (Claude Code) | PC에 Claude Code 설치 후 터미널에서 `claude`를 한 번 실행해 로그인 | 구독 로그인 사용. Haiku·Sonnet·Opus 선택, 파일 수정·명령 실행 도구는 막은 채 담당 업무만 수행 |
+| GPT (Codex) | Codex CLI 로그인 | 기존 방식 |
+| GPT (ChatGPT 구독) | 앱에서 Continue with ChatGPT | 기존 방식 |
+
+창 아래의 **모든 담당자 AI 한 번에 바꾸기**로 전체를 Claude 또는 GPT로 바꾼 뒤, 담당자별로 모델을 따로 고를 수 있습니다. 연결되지 않은 환경으로 몰래 바꿔 실행하지 않습니다. 작업 기록·연결 정보는 설치 폴더의 `.small-lab-runs`에 저장되며 공개 저장소에 올라가지 않습니다. 논문 자동 처리(Paper Scheduler)는 아직 ChatGPT 구독 연결만 지원합니다.
+
 업데이트는 새 설치 파일을 같은 위치에 다시 설치하면 되고, 라이브러리와 연구자료는 그대로 남습니다. 제거할 때 라이브러리 삭제 여부를 따로 묻습니다(기본: 남김).
 
 개발자: `scripts\build.ps1 -Test -Installer -Version 0.2.0`으로 로컬 빌드(NSIS 3 필요). `v*` 태그를 push하면 GitHub Actions가 Windows에서 빌드·설치 테스트 후 Releases에 설치 파일을 올리고, 이전 릴리스는 지웁니다(항상 최신 버전 하나만 유지).

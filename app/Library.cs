@@ -26,13 +26,17 @@ public static class Paths {
  public static void Load(string libraryOverride,string outputOverride){
   var ini=ReadIni(ConfigFile);string v;
   LibraryRoot=libraryOverride??(ini.TryGetValue("LibraryRoot",out v)&&v.Length>0?v:Path.Combine(AppDir,"Library"));
-  OutputRoot=outputOverride??(ini.TryGetValue("OutputRoot",out v)&&v.Length>0?v:Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.MyDocuments),"Small Lab Output"));
+  string saved=LocationsOutput();
+  OutputRoot=outputOverride??(saved.Length>0?saved:ini.TryGetValue("OutputRoot",out v)&&v.Length>0?v:Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.MyDocuments),"Small Lab Output"));
  }
+ static string LocationsFile{get{return Path.Combine(AppDir,".small-lab-runs","preferences","locations.json");}}
+ static string LocationsOutput(){try{if(!File.Exists(LocationsFile))return "";var d=new JavaScriptSerializer().Deserialize<Dictionary<string,string>>(File.ReadAllText(LocationsFile,Encoding.UTF8));string v;return d!=null&&d.TryGetValue("output",out v)&&v!=null?v.Trim():"";}catch{return "";}}
  public static void Ensure(){foreach(var d in new[]{Papers,Unread,Maps,OutputRoot})Directory.CreateDirectory(d);}
  public static void SaveOutputRoot(string path){
   var ini=ReadIni(ConfigFile);ini["OutputRoot"]=path;Directory.CreateDirectory(Path.GetDirectoryName(ConfigFile));
   var sb=new StringBuilder("[Paths]\r\n");foreach(var kv in ini)sb.Append(kv.Key+"="+kv.Value+"\r\n");
   string tmp=ConfigFile+".tmp";File.WriteAllText(tmp,sb.ToString(),new UTF8Encoding(false));if(File.Exists(ConfigFile))File.Delete(ConfigFile);File.Move(tmp,ConfigFile);OutputRoot=path;
+  if(File.Exists(LocationsFile)){var js=new JavaScriptSerializer();var d=js.Deserialize<Dictionary<string,string>>(File.ReadAllText(LocationsFile,Encoding.UTF8))??new Dictionary<string,string>();d["output"]=path;string t2=LocationsFile+".tmp";File.WriteAllText(t2,js.Serialize(d),new UTF8Encoding(false));File.Delete(LocationsFile);File.Move(t2,LocationsFile);}
  }
  static Dictionary<string,string> ReadIni(string file){
   var d=new Dictionary<string,string>(StringComparer.OrdinalIgnoreCase);if(!File.Exists(file))return d;

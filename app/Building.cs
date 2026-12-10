@@ -22,7 +22,7 @@ public static class Building {
   R(g,FloorC,inset,inset,W-2*inset,H-2*inset);
   using(var p=new Pen(TileC,1)){for(float x=inset;x<W-inset;x+=29)g.DrawLine(p,x,inset,x,H-inset);for(float y=inset;y<H-inset;y+=29)g.DrawLine(p,inset,y,W-inset,y);}
   // Carpet runners along the corridors
-  for(int i=0;i<2;i++){float y=RowGap(i);R(g,RunnerC,inset+20,y-20,W-2*inset-40,40);using(var p=new Pen(RunnerEdge,2)){g.DrawLine(p,inset+20,y-16,W-inset-20,y-16);g.DrawLine(p,inset+20,y+16,W-inset-20,y+16);}}
+  for(int i=0;i<3;i++){float y=RowGap(i);R(g,RunnerC,inset+20,y-20,W-2*inset-40,40);using(var p=new Pen(RunnerEdge,2)){g.DrawLine(p,inset+20,y-16,W-inset-20,y-16);g.DrawLine(p,inset+20,y+16,W-inset-20,y+16);}}
   for(int i=0;i<2;i++){float x=ColGap(i);R(g,RunnerC,x-20,inset+20,40,H-2*inset-20);using(var p=new Pen(RunnerEdge,2)){g.DrawLine(p,x-16,inset+20,x-16,H-inset);g.DrawLine(p,x+16,inset+20,x+16,H-inset);}}
   // Outer wall with the entrance at the bottom centre
   float ex=W/2,ew=84;
@@ -31,7 +31,7 @@ public static class Building {
   // Glass panels on the outer wall
   using(var p=new Pen(Color.FromArgb(180,214,222),4)){for(int i=0;i<3;i++){float x=Office.Edge+i*(Office.RoomW+Office.Corridor)+Office.RoomW/2;g.DrawLine(p,x-60,inset,x+60,inset);}}
   // Planters where corridors cross
-  for(int i=0;i<2;i++)for(int j=0;j<2;j++)Planter(g,ColGap(i),RowGap(j));
+  for(int i=0;i<2;i++)for(int j=0;j<3;j++)Planter(g,ColGap(i),RowGap(j));
   // Hallway furniture
   Bench(g,ColGap(0)+26,Office.Edge+Office.RoomH/2-28,true);Bench(g,ColGap(1)-42,Office.Edge+Office.RoomH*1.5f+Office.Corridor-28,true);Bench(g,ColGap(0)+26,Office.Edge+Office.RoomH*2.5f+Office.Corridor*2-28,true);
   WaterCooler(g,ColGap(1)+26,Office.Edge+Office.RoomH/2-20);
@@ -53,6 +53,7 @@ public static class Building {
   var q=r.Rect;int col=o.Rooms.IndexOf(r)%3;
   using(var p=new Pen(RoomWall,4))g.DrawRectangle(p,q.X,q.Y,q.Width,q.Height);
   float dw=38;
+  if(r.Name=="휴게실"){foreach(float cx in new[]{ColGap(0),ColGap(1)}){float dx=cx-dw/2,dy=q.Y;R(g,FloorC,dx,dy-3,dw,6);using(var p=new Pen(Wood,3))g.DrawLine(p,dx,dy,dx+24,dy-24);}return;}
   if(col==1){float dx=q.X+q.Width/2-dw/2,dy=q.Bottom;R(g,FloorC,dx,dy-3,dw,6);using(var p=new Pen(Wood,3))g.DrawLine(p,dx,dy,dx+24,dy+24);R(g,Color.FromArgb(170,140,112),dx+4,dy+8,dw-8,10);}
   else{float dx=col==0?q.Right:q.X,dy=q.Y+q.Height/2+6;R(g,FloorC,dx-3,dy,6,dw);using(var p=new Pen(Wood,3))g.DrawLine(p,dx,dy,dx+(col==0?24:-24),dy+24);R(g,Color.FromArgb(170,140,112),col==0?dx+8:dx-18,dy+4,10,dw-8);}
  }

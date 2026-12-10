@@ -25,6 +25,7 @@ public static class Decor {
    case "행정 · 일정팀":Operations(g,q);break;
    case "총괄자실":Director(g,q);break;
    case "공동 검토실":Meeting(g,q,busy);break;
+   case "휴게실":Lounge(g,q,tick);break;
   }
  }
 
@@ -156,6 +157,20 @@ public static class Decor {
   R(g,Color.FromArgb(214,178,80),q.X+214,q.Y+110,14,4);R(g,Color.FromArgb(214,178,80),q.X+219,q.Y+98,4,12);E(g,Color.FromArgb(230,196,92),q.X+212,q.Y+84,18,16);R(g,Color.FromArgb(110,90,70),q.X+210,q.Y+114,22,6);
  }
 
+ static void Lounge(Graphics g,RectangleF q,int tick){
+  // Long lounge along the bottom: rugs with sofas and coffee tables, a coffee bar and a bookshelf. People on a break sit here.
+  for(int k=0;k<3;k++){float x=q.X+40+k*330;
+   using(var b=new SolidBrush(Color.FromArgb(214,196,170)))g.FillEllipse(b,x,q.Y+60,250,86);using(var p=new Pen(Color.FromArgb(196,172,140),3))g.DrawEllipse(p,x+10,q.Y+66,230,74);
+   Color sofa=new[]{Color.FromArgb(120,146,176),Color.FromArgb(186,120,98),Color.FromArgb(104,150,128)}[k];
+   R(g,Shadow,x+38,q.Y+74,176,18);R(g,sofa,x+34,q.Y+70,176,14);R(g,Color.FromArgb(40,255,255,255),x+34,q.Y+70,176,3);
+   R(g,sofa,x+26,q.Y+76,10,34);R(g,sofa,x+208,q.Y+76,10,34);
+   R(g,Shadow,x+88,q.Y+113,72,22);R(g,Wood,x+85,q.Y+110,72,20);E(g,Paper,x+98,q.Y+114,9,7);E(g,Color.FromArgb(120,90,70),x+99.5f,q.Y+115,6,4);R(g,Spines[k],x+125,q.Y+115,22,4);}
+  // Coffee bar with steam
+  float bx=q.Right-262;R(g,Shadow,bx+3,q.Y+33,100,30);R(g,WoodDark,bx,q.Y+30,100,30);R(g,Color.FromArgb(70,80,84),bx+10,q.Y+12,26,22);R(g,Color.FromArgb(200,60,50),bx+16,q.Y+18,6,4);
+  for(int i=0;i<3;i++){float sy=q.Y+8-((tick/2+i*7)%14);E(g,Color.FromArgb(120,255,255,255),bx+18+i*3,sy,5,5);}
+  for(int i=0;i<4;i++){E(g,Paper,bx+46+i*12,q.Y+36,9,8);}
+  Bookcase(g,q.Right-150,q.Y+76,74,70,3,23);
+ }
  static void Meeting(Graphics g,RectangleF q,bool busy){
   // Whiteboard with a sketched diagram on the wall.
   R(g,Shadow,q.X+168,q.Y+16,62,38);R(g,Color.FromArgb(252,253,252),q.X+166,q.Y+14,62,38);using(var p=new Pen(Color.FromArgb(150,160,164),2))g.DrawRectangle(p,q.X+166,q.Y+14,62,38);

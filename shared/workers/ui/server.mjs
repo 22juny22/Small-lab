@@ -13,10 +13,11 @@ import {generate} from '../../scientific-writing/model.mjs';
 import {captureUsage,exportUsage,usageSummary} from '../../office/usage.mjs';
 import {listRuns,readRun,createRun} from '../../collaboration/engine.mjs';
 import {executeRun} from '../../collaboration/runner.mjs';
+import {PaperScheduler} from '../../paper-scheduler/scheduler.mjs';
 const collaborationRoot=fileURLToPath(new URL('../../../.small-lab-runs/collaboration/',import.meta.url));
 const inboxDir=fileURLToPath(new URL('../../../.small-lab-runs/office/inbox/',import.meta.url));
 async function inbox(){try{const files=(await readdir(inboxDir)).filter(f=>f.endsWith('.json'));return (await Promise.all(files.map(f=>readFile(path.join(inboxDir,f),'utf8').then(JSON.parse).catch(()=>null)))).filter(Boolean);}catch{return [];}}
-export function createWorkersServer({stateDir,env=process.env,transport=fetch,modelCompletion,collaborationDir=collaborationRoot}={}){
+export function createWorkersServer({stateDir,env=process.env,transport=fetch,modelCompletion,collaborationDir=collaborationRoot,paperScheduler=new PaperScheduler(stateDir?{stateDir:path.join(stateDir,'paper-scheduler')}:{})}={}){
  const store=new Store(stateDir),token=randomBytes(24).toString('hex');const folder=fileURLToPath(new URL('./',import.meta.url));
  const snapshot=()=>Object.fromEntries(['project','task','experiment','run','entry','revision','file','pending','handoff','outbox','report','slot','system'].map(k=>[k,store.all(k)]));
  const server=http.createServer(async(req,res)=>{
@@ -26,6 +27,7 @@ export function createWorkersServer({stateDir,env=process.env,transport=fetch,mo
    const host=req.headers.host||'';if(!/^(127\.0\.0\.1|localhost):\d+$/.test(host))return reply(403,{error:'Local host only'});const u=new URL(req.url,'http://'+host);
    if(req.method==='GET'&&u.pathname==='/api/collaboration'){const run=u.searchParams.get('run');if(run&&!/^[A-Za-z0-9_-]+$/.test(run))return reply(400,{error:'Invalid run id'});return reply(200,run?readRun(collaborationDir,run):{csrf:token,runs:listRuns(collaborationDir),model:{configured:false,message:'실행은 EXE의 업무 지시 창을 사용하세요.'}});}
    if(req.method==='GET'&&u.pathname==='/api/state')return reply(200,{csrf:token,model:modelStatus(env),kst_today:kstDate(),state:snapshot(),report:report(store)});
+   if(req.method==='GET'&&u.pathname==='/api/papers')return reply(200,{csrf:token,...await paperScheduler.status()});
    if(req.method==='GET'&&u.pathname==='/api/notebook')return reply(200,{markdown:notebook(store,u.searchParams.get('experiment'))});
    if(req.method==='GET'&&u.pathname==='/api/writing')return reply(200,u.searchParams.has('manuscript')?getWorkspace(store,u.searchParams.get('manuscript')):{csrf:token,model:modelStatus(env),manuscripts:store.all('manuscript'),inbox:await inbox(),usage:usageSummary(store)});
    if(req.method==='POST'){
@@ -35,6 +37,7 @@ export function createWorkersServer({stateDir,env=process.env,transport=fetch,mo
      return reply(410,{error:'별도 API 실행 기능은 제거되었습니다. EXE 업무 실행 창에서 Chat 또는 Codex를 사용하세요.'});
     }
     if(u.pathname==='/api/writing/create')return reply(200,createManuscript(store,data));
+    if(u.pathname==='/api/papers/enabled')return reply(200,await paperScheduler.setEnabled(data.enabled));
     if(u.pathname==='/api/writing/save')return reply(200,saveVersion(store,data));
     if(u.pathname==='/api/writing/record')return reply(200,addRecord(store,data.manuscript_id,data.kind,data.record));
     if(u.pathname==='/api/writing/generate')return reply(200,await generate(store,data,{env,transport,completion:modelCompletion}));
@@ -50,8 +53,8 @@ export function createWorkersServer({stateDir,env=process.env,transport=fetch,mo
     }
     if(u.pathname==='/api/report'){const result=report(store);store.tx(()=>store.put('report',result.report_id,result));return reply(200,result);}return reply(404,{error:'Not found'});
    }
-   const file={'/':'index.html','/app.js':'app.js','/style.css':'style.css','/writing':'writing.html','/writing.js':'writing.js','/collaboration':'collaboration.html','/collaboration.js':'collaboration.js'}[u.pathname];if(req.method!=='GET'||!file)return reply(404,{error:'Not found'});const bytes=await readFile(path.join(folder,file));res.writeHead(200,{'Content-Type':file.endsWith('js')?'text/javascript; charset=utf-8':file.endsWith('css')?'text/css; charset=utf-8':'text/html; charset=utf-8'});res.end(bytes);
+   const file={'/':'index.html','/app.js':'app.js','/style.css':'style.css','/writing':'writing.html','/writing.js':'writing.js','/collaboration':'collaboration.html','/collaboration.js':'collaboration.js','/papers':'papers.html','/papers.js':'papers.js'}[u.pathname];if(req.method!=='GET'||!file)return reply(404,{error:'Not found'});const bytes=await readFile(path.join(folder,file));res.writeHead(200,{'Content-Type':file.endsWith('js')?'text/javascript; charset=utf-8':file.endsWith('css')?'text/css; charset=utf-8':'text/html; charset=utf-8'});res.end(bytes);
   }catch(e){reply(400,{error:e.message});}
- });server.on('close',()=>store.close());return server;
+ });server.on('listening',()=>paperScheduler.start());server.on('close',()=>{paperScheduler.stop();store.close();});return server;
 }
 if(process.argv[1]&&path.resolve(process.argv[1])===fileURLToPath(import.meta.url)){const i=process.argv.indexOf('--port');const port=i<0?4318:Number(process.argv[i+1]);createWorkersServer().listen(port,'127.0.0.1',()=>console.log('Small Lab workers: http://127.0.0.1:'+port));}

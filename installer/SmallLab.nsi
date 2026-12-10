@@ -126,8 +126,17 @@ Function OutputPageLeave
 FunctionEnd
 
 Section "Small Lab" SecMain
+  ; Program files are replaced on every install; Library and .small-lab-runs (work records, settings) are never touched here.
+  RMDir /r "$INSTDIR\skills"
+  RMDir /r "$INSTDIR\shared"
+  RMDir /r "$INSTDIR\scripts"
   SetOutPath "$INSTDIR"
   File "${SRC}\SmallLab.exe"
+  File /r "${SRC}\skills"
+  File /r "${SRC}\shared"
+  File /r "${SRC}\scripts"
+  SetOutPath "$INSTDIR\config"
+  File /r "${SRC}\config\*.*"
   SetOutPath "$INSTDIR\mapper"
   File "${SRC}\mapper\cli.mjs"
   File "${SRC}\mapper\mapper.mjs"
@@ -168,6 +177,9 @@ Section "Uninstall"
   Delete "$INSTDIR\office-preview.png"
   RMDir /r "$INSTDIR\mapper"
   RMDir /r "$INSTDIR\config"
+  RMDir /r "$INSTDIR\skills"
+  RMDir /r "$INSTDIR\shared"
+  RMDir /r "$INSTDIR\scripts"
   Delete "$SMPROGRAMS\Small Lab\Small Lab.lnk"
   Delete "$SMPROGRAMS\Small Lab\Small Lab 제거.lnk"
   RMDir "$SMPROGRAMS\Small Lab"
@@ -176,10 +188,11 @@ Section "Uninstall"
   DeleteRegKey HKCU "Software\SmallLab"
 
   ${If} ${FileExists} "$INSTDIR\Library\*.*"
-    MessageBox MB_YESNO|MB_ICONQUESTION|MB_DEFBUTTON2 "문헌 라이브러리(Deep Reader 분석 결과와 지도)도 삭제할까요?$\r$\n$\r$\n$INSTDIR\Library$\r$\n$\r$\n'아니요'를 누르면 그대로 남겨 두고, 다시 설치하면 이어서 쓸 수 있습니다. 삭제하면 되돌릴 수 없습니다." /SD IDNO IDYES removeLibrary
+    MessageBox MB_YESNO|MB_ICONQUESTION|MB_DEFBUTTON2 "문헌 라이브러리(Deep Reader 분석 결과와 지도)와 작업 기록·AI 연결 정보(.small-lab-runs)도 삭제할까요?$\r$\n$\r$\n$INSTDIR\Library$\r$\n$INSTDIR\.small-lab-runs$\r$\n$\r$\n'아니요'를 누르면 그대로 남겨 두고, 다시 설치하면 이어서 쓸 수 있습니다. 삭제하면 되돌릴 수 없습니다." /SD IDNO IDYES removeLibrary
     Goto keepLibrary
     removeLibrary:
       RMDir /r "$INSTDIR\Library"
+      RMDir /r "$INSTDIR\.small-lab-runs"
     keepLibrary:
   ${EndIf}
   Delete "$INSTDIR\Uninstall.exe"
