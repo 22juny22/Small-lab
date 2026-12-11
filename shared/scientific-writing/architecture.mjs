@@ -1,4 +1,4 @@
-import {validateSectionDesign} from './architecture-sections.mjs';
+import {validateSectionDesign,repairSectionDesign} from './architecture-sections.mjs';
 
 export function validateArchitecturePlan(plan,sectionOptions={}) {
  const errors=[], bad=(p,m)=>errors.push(p+': '+m);
@@ -28,5 +28,5 @@ export function validateArchitecturePlan(plan,sectionOptions={}) {
 }
 
 export function parseArchitecturePlan(text,sectionOptions={}) {
- const plan=JSON.parse(text); const errors=validateArchitecturePlan(plan,sectionOptions); if(errors.length)throw Error('Invalid ArgumentMap v2: '+errors.join('; ')); return plan;
+ const plan=repairSectionDesign(JSON.parse(text),sectionOptions); const errors=validateArchitecturePlan(plan,sectionOptions); if(errors.length)throw Error('Invalid ArgumentMap v2: '+errors.join('; ')); return plan;
 }

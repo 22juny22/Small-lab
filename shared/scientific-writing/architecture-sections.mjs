@@ -105,3 +105,28 @@ export function validateSectionDesign(plan,{required=false,expectedSection=null,
  for(const id of checkIds)if(!seen.has(id))errors.push('section_design.checks: missing '+id);
  return errors;
 }
+
+// AI가 낸 section_design을 규칙에 맞게 고친다(내용은 지우지 않음). 모르는 글 종류는 가까운 종류나 general로,
+// 빠진 점검 항목은 "미해결"로 채우고 그 사실을 unresolved_issues에 적어 숨기지 않는다.
+const SECTION_ALIASES=[[/abstract|초록|요약/,'abstract'],[/intro|서론/,'introduction'],[/result|결과/,'results'],[/discuss|고찰|논의/,'discussion'],[/conclu|결론/,'conclusion'],[/proposal|grant|plan|계획|제안/,'proposal'],[/manuscript|paper|article|논문|원고/,'manuscript']];
+export function repairSectionDesign(plan,{expectedSection=null}={}){
+ const p=plan?.section_design;if(!p||typeof p!=='object'||Array.isArray(p))return plan;
+ let type=String(p.section_type??'').trim().toLowerCase().replace(/[\s-]+/g,'_');
+ if(!Object.hasOwn(SECTION_CHECKS,type))type=expectedSection||SECTION_ALIASES.find(([re])=>re.test(type))?.[1]||'general';
+ p.section_type=type;if(!['provisional','evidence-grounded'].includes(p.maturity))p.maturity='provisional';
+ if(typeof p.scope!=='string'||!p.scope.trim())p.scope=String(plan.scope_boundary||plan.central_question||'전체 문서');
+ if(!Array.isArray(plan.unresolved_issues))plan.unresolved_issues=[];
+ const issues=plan.unresolved_issues,paragraphs=new Set((plan.paragraphs||[]).map(x=>x?.paragraph_id)),evidence=new Set((plan.evidence||[]).map(x=>x?.id));
+ const addIssue=q=>{issues.push({question:q,evidence_ids:[]});return issues.length-1;};
+ const ids=SECTION_CHECKS[type],seen=new Set(),checks=[];
+ for(const c of Array.isArray(p.checks)?p.checks:[]){if(!c||typeof c!=='object'||!ids.includes(c.check_id)||seen.has(c.check_id))continue;seen.add(c.check_id);
+  const x={...c,paragraph_ids:(Array.isArray(c.paragraph_ids)?c.paragraph_ids:[]).filter(i=>paragraphs.has(i)),evidence_ids:(Array.isArray(c.evidence_ids)?c.evidence_ids:[]).filter(i=>evidence.has(i)),unresolved_issue_indices:(Array.isArray(c.unresolved_issue_indices)?c.unresolved_issue_indices:[]).filter(i=>Number.isInteger(i)&&i>=0&&i<issues.length)};
+  if(!['addressed','unresolved','not_applicable'].includes(x.status))x.status='unresolved';
+  if(typeof x.reason!=='string'||!x.reason.trim())x.reason='설계자가 이유를 적지 않음';
+  if(x.status==='addressed'&&!x.paragraph_ids.length)x.status='unresolved';
+  if(x.status==='unresolved'&&!x.unresolved_issue_indices.length)x.unresolved_issue_indices=[addIssue('점검 항목 '+x.check_id+' 확인 필요: '+x.reason)];
+  checks.push(x);}
+ for(const id of ids)if(!seen.has(id))checks.push({check_id:id,status:'unresolved',reason:'설계자가 이 점검 항목을 보고하지 않음',paragraph_ids:[],evidence_ids:[],unresolved_issue_indices:[addIssue('점검 항목 '+id+'이(가) 설계에서 다뤄지지 않음')]});
+ if(checks.some(c=>c.status==='unresolved'))p.maturity='provisional';
+ p.checks=checks;return plan;
+}
