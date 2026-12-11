@@ -7,6 +7,8 @@ import {createHash} from 'node:crypto';
 import {spawnSync} from 'node:child_process';
 import {inflateRawSync} from 'node:zlib';
 import path from 'node:path';
+import {fileURLToPath,pathToFileURL} from 'node:url';
+import {existsSync} from 'node:fs';
 import {findPython} from '../paper-scheduler/scheduler.mjs';
 
 export const DEFAULT_DAYS=15;
@@ -47,8 +49,21 @@ export function officeText(buf,ext){
   return [...files.keys()].filter(n=>n.includes('worksheets/')).sort((a,b)=>num(a)-num(b)).map((n,i)=>{const rows=[...files.get(n).toString('utf8').matchAll(/<row[^>]*>([\s\S]*?)<\/row>/g)].map(r=>[...r[1].matchAll(/<c ([^>]*?)(?:\/>|>([\s\S]*?)<\/c>)/g)].map(c=>{const t=(c[1].match(/t="(\w+)"/)||[])[1];const v=((c[2]||'').match(/<v>([^<]*)<\/v>/)||[])[1];const is=(c[2]||'').includes('<is>')?runs(c[2],'t').join(''):null;return is!==null?is:t==='s'&&v!==undefined?(shared[+v]??''):v!==undefined?unxml(v):'';}).join('\t'));return `[시트: ${names[i]||i+1}]\n${rows.join('\n')}`;}).join('\n\n');}
  return '';
 }
-export function pdfText(file,python=findPython()){
- if(!python)return {text:'',note:'PDF 글자를 뽑으려면 Python과 pypdf가 필요합니다. 담당자에게는 파일 이름만 전달했습니다.'};
+// 설치 파일에 함께 들어 있는 pdf.js(Mozilla, Apache-2.0)로 PDF 글자를 뽑는다. Python이 없어도 된다.
+export const PDFJS_DIR=path.join(path.dirname(fileURLToPath(import.meta.url)),'..','vendor','pdfjs');
+export async function pdfjsText(file,dir=PDFJS_DIR){
+ if(!existsSync(path.join(dir,'pdf.min.mjs')))return null;
+ // pdf.js는 그림 그리기용 경고를 출력하는데, CLI의 JSON 출력이 깨지지 않도록 읽는 동안 막는다.
+ const keep=[console.log,console.warn];console.log=console.warn=()=>{};
+ try{const pdfjs=await import(pathToFileURL(path.join(dir,'pdf.min.mjs')).href);pdfjs.GlobalWorkerOptions.workerSrc=pathToFileURL(path.join(dir,'pdf.worker.min.mjs')).href;
+  const doc=await pdfjs.getDocument({data:new Uint8Array(await fs.readFile(file)),cMapUrl:path.join(dir,'cmaps')+path.sep,cMapPacked:true,standardFontDataUrl:path.join(dir,'standard_fonts')+path.sep,isEvalSupported:false,useSystemFonts:false,verbosity:0}).promise;
+  const pages=[];try{for(let i=1;i<=doc.numPages;i++){const page=await doc.getPage(i);const tc=await page.getTextContent();pages.push(tc.items.map(x=>(x.str||'')+(x.hasEOL?'\n':'')).join('').replace(/[ \t]+\n/g,'\n'));page.cleanup();}}finally{await doc.destroy();}
+  return pages;}
+ finally{[console.log,console.warn]=keep;}
+}
+export async function pdfText(file,python=findPython()){
+ try{const pages=await pdfjsText(file);if(pages)return {text:pages.map((t,i)=>`[${i+1}쪽]\n${t.trim()}`).join('\n\n'),pages:pages.length,note:pages.every(t=>t.trim().length<20)?'스캔된 PDF로 보여 글자가 거의 없습니다.':''};}catch(e){if(!python)return {text:'',note:'PDF 글자를 뽑지 못했습니다: '+e.message};}
+ if(!python)return {text:'',note:'PDF 글자를 읽는 도구를 찾지 못했습니다. 담당자에게는 파일 이름만 전달했습니다.'};
  const code="import sys,json\nfrom pypdf import PdfReader\nsys.stdout.reconfigure(encoding='utf-8')\nr=PdfReader(sys.argv[1])\nprint(json.dumps([p.extract_text() or '' for p in r.pages],ensure_ascii=False))";
  const r=spawnSync(python,['-c',code,file],{encoding:'utf8',windowsHide:true,maxBuffer:256*1024*1024,timeout:120000});
  if(r.status!==0)return {text:'',note:'PDF 글자를 뽑지 못했습니다: '+String(r.stderr||'').trim().split('\n').pop()};
@@ -59,7 +74,7 @@ export async function extractText(file,{python}={}){
  const ext=path.extname(file).toLowerCase();
  if(TEXT.has(ext))return {kind:'text',text:await fs.readFile(file,'utf8')};
  if(['.docx','.pptx','.xlsx'].includes(ext)){try{return {kind:ext.slice(1),text:officeText(await fs.readFile(file),ext)};}catch(e){return {kind:ext.slice(1),text:'',note:'글자를 뽑지 못했습니다: '+e.message};}}
- if(ext==='.pdf'){const r=pdfText(file,python===undefined?findPython():python);return {kind:'pdf',...r};}
+ if(ext==='.pdf'){const r=await pdfText(file,python===undefined?findPython():python);return {kind:'pdf',...r};}
  if(IMAGE.has(ext))return {kind:'image',text:'',note:'이미지 파일입니다. 글자로 바꾸지 않았습니다.'};
  if(['.doc','.ppt','.xls','.hwp'].includes(ext))return {kind:ext.slice(1),text:'',note:'예전 형식 파일입니다. docx/pptx/xlsx로 저장해서 올리면 내용을 읽을 수 있습니다.'};
  return {kind:'file',text:'',note:'글자를 뽑을 수 없는 형식입니다.'};
