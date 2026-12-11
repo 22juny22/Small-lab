@@ -106,12 +106,14 @@
         "Formatter"
       ],
       "capabilities": [
+        "발표 흐름·스토리라인·근거 기반 슬라이드 콘티 설계(@small-ppt-planner; deck_plan.json + storyboard.html)",
         "전달된 자료 및 대본 기반 콘티 구성",
         "PPT 슬라이드 제작",
         "정렬 및 포맷팅",
         "Independent formatting QA of saved PPTX: run-level typography, alignment, scientific notation, visual and regression review"
       ],
       "skill_paths": [
+        "skills/small-ppt-planner/SKILL.md",
         "skills/scientific-ppt-builder/SKILL.md",
         "skills/ppt-formatting-qa/SKILL.md"
       ]
