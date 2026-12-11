@@ -135,8 +135,10 @@ Section "Small Lab" SecMain
   File /r "${SRC}\skills"
   File /r "${SRC}\shared"
   File /r "${SRC}\scripts"
+  ; config: 팀 구성 파일은 새로 넣고, settings.ini(사용자 설정)는 설치 파일에 넣지 않는다.
+  ; 아래 WriteINIStr이 결과물 폴더 한 줄만 고치므로 이미 있는 다른 설정은 그대로 남는다.
   SetOutPath "$INSTDIR\config"
-  File /r "${SRC}\config\*.*"
+  File /r /x settings.ini "${SRC}\config\*.*"
   RMDir /r "$INSTDIR\runtime"
   !if /FileExists "${SRC}\runtime\node.exe"
   SetOutPath "$INSTDIR\runtime"
