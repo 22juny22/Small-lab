@@ -63,11 +63,14 @@
       "capacity": null,
       "roles": [],
       "capabilities": [
+        "발표 흐름·스토리라인·근거 기반 슬라이드 콘티 설계(@small-ppt-planner; deck_plan.json + storyboard.html)",
         "자료와 대본 기반 콘티 구성",
         "PPT 제작",
         "정렬 및 포맷팅"
       ],
-      "skill_paths": []
+      "skill_paths": [
+        "skills/small-ppt-planner/SKILL.md"
+      ]
     },
     {
       "team_id": "experiment-records",
