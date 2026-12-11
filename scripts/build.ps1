@@ -23,6 +23,26 @@ foreach ($folder in 'skills','shared','config','scripts') {
     Copy-Item -LiteralPath (Join-Path $projectRoot $folder) -Destination $target -Recurse -Force
 }
 Get-ChildItem -LiteralPath $dist -Recurse -Directory -Filter '__pycache__' | Remove-Item -Recurse -Force
+# Bundle pdf.js (Apache-2.0) so chat attachments can read PDF text without Python.
+$pdfjsVersion = '4.10.38'
+$vendor = Join-Path $dist 'shared\vendor\pdfjs'
+$npmCmd = Get-Command npm.cmd -ErrorAction SilentlyContinue
+if ($npmCmd) {
+    $tmpPkg = Join-Path ([IO.Path]::GetTempPath()) ('pdfjs-' + [guid]::NewGuid())
+    New-Item -ItemType Directory -Path $tmpPkg -Force | Out-Null
+    & $npmCmd.Source install --prefix $tmpPkg --no-save --no-audit --no-fund "pdfjs-dist@$pdfjsVersion" | Out-Null
+    if ($LASTEXITCODE -ne 0) { throw 'npm install pdfjs-dist failed.' }
+    $pkg = Join-Path $tmpPkg 'node_modules\pdfjs-dist'
+    New-Item -ItemType Directory -Path $vendor -Force | Out-Null
+    Copy-Item -LiteralPath (Join-Path $pkg 'legacy\build\pdf.min.mjs') -Destination $vendor -Force
+    Copy-Item -LiteralPath (Join-Path $pkg 'legacy\build\pdf.worker.min.mjs') -Destination $vendor -Force
+    Copy-Item -LiteralPath (Join-Path $pkg 'cmaps') -Destination $vendor -Recurse -Force
+    Copy-Item -LiteralPath (Join-Path $pkg 'standard_fonts') -Destination $vendor -Recurse -Force
+    Copy-Item -LiteralPath (Join-Path $pkg 'LICENSE') -Destination (Join-Path $vendor 'LICENSE.txt') -Force
+    Remove-Item -LiteralPath $tmpPkg -Recurse -Force
+    Write-Host "Bundled pdf.js $pdfjsVersion"
+} else { Write-Warning 'npm not found; PDF attachments will need Python + pypdf.' }
+
 # Bundle the Node.js runtime so users do not have to install Node themselves (app looks in runtime\node.exe first).
 $runtime = Join-Path $dist 'runtime'
 if (Test-Path -LiteralPath $runtime) { Remove-Item -LiteralPath $runtime -Recurse -Force }
