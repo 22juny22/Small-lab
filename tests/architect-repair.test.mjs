@@ -1,0 +1,6 @@
+import test from 'node:test';import assert from 'node:assert/strict';
+import {repairSectionDesign,validateSectionDesign,SECTION_CHECKS} from '../shared/scientific-writing/architecture-sections.mjs';
+const base=()=>({paragraphs:[{paragraph_id:'P1'}],evidence:[],unresolved_issues:[],section_design:{section_type:'Research Plan',maturity:'evidence-grounded',scope:'',checks:[{check_id:'nope',status:'addressed',reason:'x',paragraph_ids:['P1'],evidence_ids:[],unresolved_issue_indices:[]}]}});
+test('unknown section type maps to a known profile and passes the check',()=>{const p=repairSectionDesign(base());assert.equal(p.section_design.section_type,'proposal');assert.deepEqual(validateSectionDesign(p,{required:true}),[]);});
+test('missing checks are reported as unresolved issues, not hidden',()=>{const p=repairSectionDesign(base());assert.equal(p.section_design.checks.length,SECTION_CHECKS.proposal.length);assert.ok(p.section_design.checks.every(c=>c.status==='unresolved'));assert.equal(p.unresolved_issues.length,SECTION_CHECKS.proposal.length);assert.equal(p.section_design.maturity,'provisional');});
+test('unrecognised type falls back to general',()=>{const p=base();p.section_design.section_type='zzz';repairSectionDesign(p);assert.equal(p.section_design.section_type,'general');assert.deepEqual(validateSectionDesign(p,{}),[]);});
