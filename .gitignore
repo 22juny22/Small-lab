@@ -14,3 +14,6 @@ dist/skills/
 dist/shared/
 dist/config/
 dist/scripts/
+# pdf.js is downloaded at build time (scripts/build.ps1) into dist; local copy for development only
+shared/vendor/
+Temp/
