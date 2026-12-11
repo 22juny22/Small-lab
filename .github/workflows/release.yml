@@ -35,7 +35,7 @@ jobs:
           "${env:ProgramFiles(x86)}\NSIS" >> $env:GITHUB_PATH
 
       - name: Node tests (Paper Mapper, execution providers incl. Claude, workers, writing)
-        run: node --test skills/small-lab-paper-mapper/tests/mapper.test.mjs tests/execution-claude.test.mjs tests/execution-connections.test.mjs tests/chatgpt-plan.test.mjs tests/collaboration.test.mjs tests/paper-scheduler.test.mjs tests/attachments.test.mjs tests/review-normalize.test.mjs tests/writing.test.mjs tests/workers/core.test.mjs shared/scientific-writing/pipeline/pipeline.test.mjs
+        run: node --test skills/small-lab-paper-mapper/tests/mapper.test.mjs tests/execution-claude.test.mjs tests/execution-connections.test.mjs tests/chatgpt-plan.test.mjs tests/collaboration.test.mjs tests/paper-scheduler.test.mjs tests/attachments.test.mjs tests/review-normalize.test.mjs tests/architect-repair.test.mjs tests/writing.test.mjs tests/workers/core.test.mjs shared/scientific-writing/pipeline/pipeline.test.mjs
 
       - name: Build EXE and installer
         shell: pwsh
