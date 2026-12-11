@@ -27,6 +27,9 @@ public class Office : Control {
  readonly Dictionary<string,RectangleF> PersonHits=new Dictionary<string,RectangleF>();readonly Dictionary<string,PointF> Dropped=new Dictionary<string,PointF>();readonly Dictionary<string,int> DropTick=new Dictionary<string,int>();
  readonly Dictionary<string,int> NextMove=new Dictionary<string,int>();readonly Dictionary<string,float> Pace=new Dictionary<string,float>();
  string CarryId;PointF CarryPos;Point CarryFrom;
+ // 움직임: 사원마다 지금 그려진 위치(Cur)를 목표 자리로 조금씩 옮긴다. 일이 생기면 뛰어가고, 상태가 바뀌면 말풍선을 띄운다.
+ readonly Dictionary<string,PointF> Cur=new Dictionary<string,PointF>();readonly Dictionary<string,string> PrevStatus=new Dictionary<string,string>();readonly Dictionary<string,Tuple<string,int>> Bubbles=new Dictionary<string,Tuple<string,int>>();
+ public void Say(string id,string text,int ticks=90){if(!string.IsNullOrEmpty(text))Bubbles[id]=Tuple.Create(text,Tick+ticks);}
  public Office(Main h){Host=h;DoubleBuffered=true;SetStyle(ControlStyles.Selectable,true);TabStop=true;BackColor=Color.FromArgb(196,207,200);Dock=DockStyle.Fill;Cursor=Cursors.Default;
  string[] names={"논문 작성팀","그림 제작팀","발표 제작팀","문헌팀","공동 검토실","실험 · 분석팀","행정 · 일정팀","총괄자실","계산팀"};
  var subs=new Dictionary<string,string>{{"논문 작성팀","WRITING / 5 SEATS"},{"그림 제작팀","FIGURES / 4 SEATS"},{"발표 제작팀","PRESENTATION / 3 SEATS"},{"실험 · 분석팀","EXPERIMENT / 3 SEATS"},{"계산팀","COMPUTATION / 3 SEATS"},{"문헌팀","LITERATURE / 3 SEATS"},{"행정 · 일정팀","OPERATIONS / 3 SEATS"},{"총괄자실","DIRECTOR / 1 SEAT"},{"공동 검토실","MEETING ROOM"}};
@@ -40,7 +43,7 @@ public class Office : Control {
   if(CarryId!=null){CarryPos=ToWorld(e.Location);Invalidate();return;}
   if(mouseDown&&(dragging||Math.Abs(e.X-downAt.X)+Math.Abs(e.Y-downAt.Y)>5)){dragging=true;OX=downOX+e.X-downAt.X;OY=downOY+e.Y-downAt.Y;ClampView();Cursor=Cursors.SizeAll;Invalidate();return;}
   PointF p=ToWorld(e.Location);bool hot=PersonHits.Values.Any(v=>v.Contains(p))||Seats.Values.Any(v=>v.Contains(p))||Rooms.Any(r=>r.Name=="문헌팀"&&r.Rect.Contains(p));Cursor=hot?Cursors.Hand:Cursors.Default;};
- MouseUp+=(s,e)=>{if(e.Button==MouseButtons.Left&&CarryId!=null&&Math.Abs(e.X-CarryFrom.X)+Math.Abs(e.Y-CarryFrom.Y)<6){string id=CarryId;CarryId=null;Cursor=Cursors.Default;Invalidate();if(id!=null&&Seats.ContainsKey(id)){Host.ShowMemberEditor();Host.SelectMember(id);}return;}if(e.Button==MouseButtons.Left&&CarryId!=null){Dropped[CarryId]=CarryPos;DropTick[CarryId]=Tick;CarryId=null;Cursor=Cursors.Default;Invalidate();return;}if(e.Button!=MouseButtons.Left||!mouseDown)return;mouseDown=false;bool wasDrag=dragging;dragging=false;Cursor=Cursors.Default;if(wasDrag)return;
+ MouseUp+=(s,e)=>{if(e.Button==MouseButtons.Left&&CarryId!=null&&Math.Abs(e.X-CarryFrom.X)+Math.Abs(e.Y-CarryFrom.Y)<6){string id=CarryId;CarryId=null;Cursor=Cursors.Default;Invalidate();if(id!=null&&Seats.ContainsKey(id)){Host.ShowMemberEditor();Host.SelectMember(id);}return;}if(e.Button==MouseButtons.Left&&CarryId!=null){Dropped[CarryId]=CarryPos;DropTick[CarryId]=Tick;Cur[CarryId]=new PointF(CarryPos.X,CarryPos.Y+26);Say(CarryId,new[]{"으악! 내려 주세요!","어지러워요…","여기가 어디죠?","일하러 가야 하는데!"}[WanderRandom.Next(4)],30);CarryId=null;Cursor=Cursors.Default;Invalidate();return;}if(e.Button!=MouseButtons.Left||!mouseDown)return;mouseDown=false;bool wasDrag=dragging;dragging=false;Cursor=Cursors.Default;if(wasDrag)return;
   PointF p=ToWorld(e.Location);foreach(var seat in Seats)if(seat.Value.Contains(p)){Host.ShowMemberEditor();Host.SelectMember(seat.Key);return;}foreach(var r in Rooms)if(r.Rect.Contains(p)&&r.Name=="문헌팀"){Host.ShowLiterature();return;}};
  MouseWheel+=(s,e)=>{float f=e.Delta>0?1.15f:1/1.15f;ZoomAt(e.Location,f);};
  MouseDoubleClick+=(s,e)=>{PointF p=ToWorld(e.Location);if(!Rooms.Any(r=>r.Rect.Contains(p))){viewReady=false;Invalidate();}};
@@ -68,11 +71,47 @@ public class Office : Control {
  }
  PointF WanderOffset(Member member){PointF result;return Wander.TryGetValue(member.Id,out result)?result:new PointF(0,0);}
  void Member(Graphics g,Member m,float x,float y,Color shirt,bool busy,bool tired){
-  if(CarryId==m.Id){CarriedPerson(g,CarryPos.X,CarryPos.Y+26,shirt);PersonHits[m.Id]=new RectangleF(CarryPos.X-18,CarryPos.Y-10,36,52);return;}
-  PointF at;if(Dropped.TryGetValue(m.Id,out at)){int since=Tick-DropTick[m.Id];
-   if(since>25){float dx=x-at.X,dy=y-at.Y,d=(float)Math.Sqrt(dx*dx+dy*dy);if(d<3){Dropped.Remove(m.Id);}else{at=new PointF(at.X+dx/d*Math.Min(3,d),at.Y+dy/d*Math.Min(3,d));Dropped[m.Id]=at;}}
-   if(Dropped.ContainsKey(m.Id)){x=at.X;y=at.Y;if(since<25)Dizzy(g,x,y);}}
-  Person(g,x,y,shirt,busy,tired);PersonHits[m.Id]=new RectangleF(x-16,y-24,34,50);
+  if(CarryId==m.Id){CarriedPerson(g,CarryPos.X,CarryPos.Y+26,shirt);PersonHits[m.Id]=new RectangleF(CarryPos.X-18,CarryPos.Y-10,36,52);DrawBubble(g,m.Id,CarryPos.X,CarryPos.Y-22);return;}
+  string prev;PrevStatus.TryGetValue(m.Id,out prev);if(prev!=m.Status&&(prev!=null||(Tick>20&&m.Status!="idle"))){Say(m.Id,StatusLine(m));}PrevStatus[m.Id]=m.Status;
+  PointF cur;if(!Cur.TryGetValue(m.Id,out cur)){cur=new PointF(x,y);}
+  bool dizzy=false;if(Dropped.ContainsKey(m.Id)){int since=Tick-DropTick[m.Id];if(since<25){dizzy=true;}else Dropped.Remove(m.Id);}
+  float dx=x-cur.X,dy=y-cur.Y,d=(float)Math.Sqrt(dx*dx+dy*dy);bool rushing=busy||m.Status=="waiting";float speed=rushing?Math.Max(9f,d/12f):2.2f;bool moving=!dizzy&&d>1.5f;
+  if(moving){float step=Math.Min(speed,d);cur=new PointF(cur.X+dx/d*step,cur.Y+dy/d*step);}Cur[m.Id]=cur;
+  if(dizzy){Person(g,cur.X,cur.Y,shirt,busy,tired);Dizzy(g,cur.X,cur.Y);}
+  else if(moving)Walking(g,cur.X,cur.Y,shirt,dx,rushing,m.Id.GetHashCode());
+  else if(busy&&m.Location=="desk")SeatedBack(g,cur.X,cur.Y,shirt,m.Id.GetHashCode());
+  else Person(g,cur.X,cur.Y,shirt,busy,tired);
+  if(rushing&&moving&&Tick%6<3)using(var b=new SolidBrush(Color.FromArgb(120,190,235)))g.FillEllipse(b,cur.X+(dx>0?-16:12),cur.Y-18,4,6);
+  PersonHits[m.Id]=new RectangleF(cur.X-16,cur.Y-24,34,50);DrawBubble(g,m.Id,cur.X,cur.Y-28);
+ }
+ static string StatusLine(Member m){string task=(m.Task??"").Trim();if(task.StartsWith("총괄: "))task=task.Substring(4);if(task.Length>16)task=task.Substring(0,16)+"…";
+  switch(m.Status){case "working":return m.Id=="manager"?"업무 분석 중!":task.Length>0?task+" 시작!":"바로 할게요!";case "waiting":return "제 차례 기다려요";case "done":return "다 했어요!";case "blocked":return "확인할 게 있어요!";case "disconnected":return "연결이 끊겼어요";default:return null;}}
+ void DrawBubble(Graphics g,string id,float x,float y){Tuple<string,int> b;if(!Bubbles.TryGetValue(id,out b))return;if(Tick>b.Item2){Bubbles.Remove(id);return;}
+  using(var f=new Font("Malgun Gothic",7.5f,FontStyle.Bold)){var size=g.MeasureString(b.Item1,f);float w=size.Width+12,h=size.Height+6,left=x-w/2,top=y-h-8;
+   using(var path=new GraphicsPath()){float r=6;path.AddArc(left,top,r*2,r*2,180,90);path.AddArc(left+w-r*2,top,r*2,r*2,270,90);path.AddArc(left+w-r*2,top+h-r*2,r*2,r*2,0,90);path.AddArc(left,top+h-r*2,r*2,r*2,90,90);path.CloseFigure();
+    using(var fill=new SolidBrush(Color.FromArgb(245,255,255,255)))g.FillPath(fill,path);using(var pen=new Pen(Color.FromArgb(120,90,110,100)))g.DrawPath(pen,path);}
+   var tail=new[]{new PointF(x-5,top+h-1),new PointF(x+5,top+h-1),new PointF(x,top+h+7)};using(var fill=new SolidBrush(Color.White))g.FillPolygon(fill,tail);using(var pen=new Pen(Color.FromArgb(120,90,110,100))){g.DrawLine(pen,tail[0],tail[2]);g.DrawLine(pen,tail[1],tail[2]);}
+   using(var t=new SolidBrush(Color.FromArgb(38,52,47)))g.DrawString(b.Item1,f,t,left+6,top+3);}}
+ // 걷기/뛰기: 다리를 번갈아 내딛고 팔을 흔든다. 뛸 때는 더 빠르고 크게 움직이며 몸을 앞으로 기울인다.
+ void Walking(Graphics g,float x,float y,Color shirt,float dir,bool run,int seed){
+  float phase=(Tick+(seed&7))*(run?1.6f:0.9f);float swing=(float)Math.Sin(phase)*(run?7:4);float bob=Math.Abs((float)Math.Sin(phase))*(run?2.5f:1.2f);y-=bob;float lean=run?(dir>=0?2:-2):0;
+  using(var sh=new SolidBrush(Color.FromArgb(28,20,35,40)))g.FillEllipse(sh,x-12,y+19+bob,26,9);
+  using(var p=new Pen(Color.FromArgb(44,57,65),5)){g.DrawLine(p,x-3,y+12,x-3+swing,y+24);g.DrawLine(p,x+4,y+12,x+4-swing,y+24);}
+  using(var b=new SolidBrush(shirt)){Box(g,b,x-11+lean,y-2,23,19);}
+  using(var p=new Pen(shirt,5)){g.DrawLine(p,x-12+lean,y+3,x-12+lean-swing*0.8f,y+14);g.DrawLine(p,x+13+lean,y+3,x+13+lean+swing*0.8f,y+14);}
+  using(var b=new SolidBrush(Color.FromArgb(234,191,151)))Box(g,b,x-8+lean,y-19,17,18);
+  using(var b=new SolidBrush(Color.FromArgb(50,45,47))){Box(g,b,x-9+lean,y-22,19,7);Box(g,b,dir>=0?x-9+lean:x+6+lean,y-17,4,7);}
+  using(var b=new SolidBrush(Color.FromArgb(45,49,51))){float ex=dir>=0?3:-3;Box(g,b,x-4+lean+ex,y-10,2,2);Box(g,b,x+4+lean+ex,y-10,2,2);}
+ }
+ // 자리에 앉아 모니터를 보며 일하는 뒷모습: 의자, 등, 뒤통수, 번갈아 움직이는 손.
+ void SeatedBack(Graphics g,float x,float y,Color shirt,int seed){
+  bool tap=((Tick+(seed&3))/2)%2==0;
+  using(var b=new SolidBrush(Color.FromArgb(70,80,88))){Box(g,b,x-13,y+6,27,16);Box(g,b,x-3,y+22,6,5);}
+  using(var b=new SolidBrush(Color.FromArgb(92,104,112)))Box(g,b,x-15,y+26,31,3);
+  using(var b=new SolidBrush(shirt)){Box(g,b,x-11,y-4,23,17);Box(g,b,x-15,y-6+(tap?0:2),5,11);Box(g,b,x+11,y-6+(tap?2:0),5,11);}
+  using(var b=new SolidBrush(Color.FromArgb(234,191,151))){Box(g,b,x-15,y-10+(tap?0:2),5,5);Box(g,b,x+11,y-10+(tap?2:0),5,5);Box(g,b,x-3,y-6,7,3);}
+  using(var b=new SolidBrush(Color.FromArgb(50,45,47))){Box(g,b,x-8,y-21,17,16);Box(g,b,x-9,y-18,19,9);}
+  using(var b=new SolidBrush(Color.FromArgb(54,156,126)))g.FillEllipse(b,x+14,y-24,7,7);
  }
  void Dizzy(Graphics g,float x,float y){using(var p=new Pen(Color.FromArgb(200,170,60),2)){for(int i=0;i<3;i++){double a=Tick*0.35+i*2.1;g.DrawEllipse(p,x+(float)Math.Cos(a)*14-2,y-30+(float)Math.Sin(a)*4,4,4);}}}
  // 들려 있는 모습: 팔은 위로, 다리는 버둥버둥, 땀방울이 튀고 눈이 동그래진다.
@@ -134,7 +173,7 @@ public class Office : Control {
  var roomOccupancy=new Dictionary<string,int>();foreach(Member m in Host.DisplayMembers.Where(a=>a.Active&&a.Location!="desk")){float x=0,y=0;Room target=Rooms.First(a=>a.Name=="공동 검토실");if(m.Location=="approval")target=Rooms.First(a=>a.Name=="총괄자실");if(m.Location=="break")target=Rooms.First(a=>a.Name=="휴게실");
   if(m.Location=="handoff"){x=WorldW/2+(float)Math.Sin(Tick*.02)*(WorldW/2-140);y=Edge+RoomH+Corridor/2-14;}
   else{int slot=roomOccupancy.ContainsKey(m.Location)?roomOccupancy[m.Location]:0;roomOccupancy[m.Location]=slot+1;if(m.Location=="break"){x=target.Rect.X+70+(slot%10)*104;y=target.Rect.Y+92+(slot/10)*44;}else{x=target.Rect.X+80+(slot%3)*74;y=target.Rect.Y+95+(slot/3)*55;}}
-  var wander=WanderOffset(m);x+=wander.X;y+=wander.Y;Member(g,m,x,y,Color.FromArgb(61,129,118),m.Status=="working",Host.IsTired(m.Id));if(CarryId!=m.Id&&!Dropped.ContainsKey(m.Id))Text(g,m.Name,x-27,y+29,8,Color.FromArgb(43,77,70));}
+  var wander=WanderOffset(m);x+=wander.X;y+=wander.Y;Member(g,m,x,y,Color.FromArgb(61,129,118),m.Status=="working",Host.IsTired(m.Id));PointF at;if(CarryId!=m.Id&&!Dropped.ContainsKey(m.Id)&&Cur.TryGetValue(m.Id,out at))Text(g,m.Name,at.X-27,at.Y+29,8,Color.FromArgb(43,77,70));}
  
  g.ResetTransform();{const string hint="드래그: 이동   ·   휠: 확대/축소   ·   복도 더블클릭: 처음 화면";using(var hf=new Font("Malgun Gothic",8)){var hs=g.MeasureString(hint,hf);var box=new RectangleF(10,10,hs.Width+16,Math.Max(24,hs.Height+8));using(var hb=new SolidBrush(Color.FromArgb(205,250,251,248)))g.FillRectangle(hb,box);using(var hp=new Pen(Color.FromArgb(120,190,204,196)))g.DrawRectangle(hp,box.X,box.Y,box.Width,box.Height);using(var tb=new SolidBrush(Color.FromArgb(70,90,86)))g.DrawString(hint,hf,tb,new RectangleF(box.X+8,box.Y,box.Width-8,box.Height),new StringFormat{LineAlignment=StringAlignment.Center});}}
  }
@@ -143,7 +182,10 @@ public class Main:Form {
  public Usage TokenUsage=new Usage();Label UsageLabel;
  public CollaborationSnapshot Collaboration; bool CollaborationStale;
  Dictionary<string,object> RuntimeSettings=new Dictionary<string,object>();
- public List<Member> DisplayMembers { get { return Data.Members.Select(m=>{var copy=Json.Deserialize<Member>(Json.Serialize(m));copy.Status="idle";copy.Location="break";ApplyRuntimePreference(copy);CollaborationMember live;if(Collaboration!=null&&Collaboration.members!=null&&Collaboration.members.TryGetValue(m.Id,out live)){copy.Active=true;copy.Status=LiveStatus(live);copy.Task=live.task??"";copy.Location=live.location??(copy.Status=="working"?"desk":copy.Status=="blocked"?"approval":"break");if(live.backend=="chatgpt-plan"||live.backend=="codex-cli"||live.backend=="claude-code")copy.Backend=BackendLabel(live.backend);if(live.model!=null)copy.Model=live.model;}if(copy.Id=="manager")copy.Location="desk";return copy;}).ToList();} }
+ public List<Member> DisplayMembers { get { return Data.Members.Select(m=>{var copy=Json.Deserialize<Member>(Json.Serialize(m));copy.Status="idle";copy.Location="break";ApplyRuntimePreference(copy);CollaborationMember live;if(Collaboration!=null&&Collaboration.members!=null&&Collaboration.members.TryGetValue(m.Id,out live)){copy.Active=true;copy.Status=LiveStatus(live);copy.Task=live.task??"";copy.Location=live.location??(copy.Status=="working"?"desk":copy.Status=="blocked"?"approval":"break");if(live.backend=="chatgpt-plan"||live.backend=="codex-cli"||live.backend=="claude-code")copy.Backend=BackendLabel(live.backend);if(live.model!=null)copy.Model=live.model;}if(copy.Location=="handoff"&&copy.Status=="waiting")copy.Location="desk";
+ if(copy.Id=="manager"){copy.Location="desk";DateTime upd;if(ChatSince.HasValue&&(Collaboration==null||!DateTime.TryParse(Collaboration.updated_at,null,System.Globalization.DateTimeStyles.AdjustToUniversal|System.Globalization.DateTimeStyles.AssumeUniversal,out upd)||upd<ChatSince.Value)){copy.Status="working";copy.Task="업무 분석 중";}}return copy;}).ToList();} }
+ // 채팅으로 지시가 들어와 총괄자가 배정안을 만드는 동안(아직 실행 기록이 없을 때)에도 총괄자가 일하는 모습을 보이게 한다.
+ public DateTime? ChatSince;
  string LiveStatus(CollaborationMember live){return CollaborationStale&&(live.status=="working"||live.status=="waiting")?"disconnected":live.status;}
  public void ReadCollaboration(){try{string file=Path.Combine(ProjectRoot(),".small-lab-runs","collaboration","current.json");if(!File.Exists(file)){if(Collaboration!=null){Collaboration=null;RefreshRoster();SelectMember(Selected);}return;}var snapshot=Json.Deserialize<CollaborationSnapshot>(File.ReadAllText(file));DateTime updated;CollaborationStale=!DateTime.TryParse(snapshot.updated_at,null,System.Globalization.DateTimeStyles.RoundtripKind,out updated)||(DateTime.UtcNow-updated.ToUniversalTime()).TotalSeconds>90;Collaboration=snapshot;}catch{CollaborationStale=true;}RefreshRoster();ShowCollaborationStatus();}
  void ShowCollaborationStatus(){var m=DisplayMembers.FirstOrDefault(a=>a.Id==Selected);if(m==null)return;BackendBox.Text=m.Backend;ModelBox.Text=m.Model;StatusBox.Text=StateLabel(m.Status);LocationBox.Text=StateLabel(m.Location);CollaborationMember live;if(Collaboration!=null&&Collaboration.members!=null&&Collaboration.members.TryGetValue(Selected,out live))Connection.Text="실제 실행: "+StateLabel(LiveStatus(live))+"\n"+(live.agent_id??"담당자 시작 대기")+"\n"+(live.task??"");else Connection.Text="현재 배정된 업무 없음 · 휴게실\n실행 환경은 업무 지시 창에서 설정합니다.";}
@@ -228,7 +270,7 @@ MainMenuStrip=menu;Controls.Add(menu); Panel top=new Panel{Dock=DockStyle.Top,He
  public void Snapshot(string path){using(var bmp=new Bitmap(ClientSize.Width,ClientSize.Height)){DrawToBitmap(bmp,new Rectangle(Point.Empty,ClientSize));bmp.Save(path,System.Drawing.Imaging.ImageFormat.Png);}}
 }
 public static class Program {
- [STAThread] public static int Main(string[] args){Application.EnableVisualStyles();Application.SetCompatibleTextRenderingDefault(false);string state=Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData),"SmallLab","office-state.json");string project=AppDomain.CurrentDomain.BaseDirectory;string localState=Path.Combine(project,".small-lab-runs","office","office-state.json");if(!File.Exists(localState)&&Directory.GetParent(project.TrimEnd(Path.DirectorySeparatorChar))!=null)localState=Path.Combine(Directory.GetParent(project.TrimEnd(Path.DirectorySeparatorChar)).FullName,".small-lab-runs","office","office-state.json");if(File.Exists(localState))state=localState;for(int i=0;i<args.Length-1;i++)if(args[i]=="--state")state=Path.GetFullPath(args[i+1]);
+ [STAThread] public static int Main(string[] args){Application.EnableVisualStyles();Application.AddMessageFilter(new SelectAllFilter());Application.SetCompatibleTextRenderingDefault(false);string state=Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData),"SmallLab","office-state.json");string project=AppDomain.CurrentDomain.BaseDirectory;string localState=Path.Combine(project,".small-lab-runs","office","office-state.json");if(!File.Exists(localState)&&Directory.GetParent(project.TrimEnd(Path.DirectorySeparatorChar))!=null)localState=Path.Combine(Directory.GetParent(project.TrimEnd(Path.DirectorySeparatorChar)).FullName,".small-lab-runs","office","office-state.json");if(File.Exists(localState))state=localState;for(int i=0;i<args.Length-1;i++)if(args[i]=="--state")state=Path.GetFullPath(args[i+1]);
  string lib=null,output=null;for(int i=0;i<args.Length-1;i++){if(args[i]=="--library")lib=Path.GetFullPath(args[i+1]);if(args[i]=="--output")output=Path.GetFullPath(args[i+1]);}Paths.Load(lib,output);
  if(args.Contains("--library-test"))return LibraryTest.Run();
  if(args.Length==2&&args[0]=="--write-default-state"){File.WriteAllText(args[1],new JavaScriptSerializer().Serialize(SmallLab.Main.Defaults()),new UTF8Encoding(false));return 0;} if(args.Contains("--self-test")){string path=Path.Combine(Path.GetTempPath(),"small-lab-test-"+Guid.NewGuid()+".json");try{using(var f=new Main(path)){if(f.Data.Members.Count!=25||f.Data.Members.Count(a=>a.Active)!=SmallLab.Main.Implemented.Length+1)throw new Exception("Seat count");f.ShowLiterature();Application.DoEvents();if(!f.ShowingLiterature)throw new Exception("Literature panel");f.ShowMemberEditor();f.Show();Application.DoEvents();f.VerifyConfiguration();string id="literature-1";f.SelectMember(id);f.Data.Members.First(a=>a.Id==id).Task="검증 · Unicode";f.SaveState();var data=new JavaScriptSerializer().Deserialize<State>(File.ReadAllText(path));if(data.Members.First(a=>a.Id==id).Task!="검증 · Unicode")throw new Exception("Persistence");f.Snapshot(Path.Combine(AppDomain.CurrentDomain.BaseDirectory,"office-preview.png"));f.Close();}File.WriteAllText(Path.Combine(AppDomain.CurrentDomain.BaseDirectory,"self-test.txt"),"PASS: 25 seats; "+(SmallLab.Main.Implemented.Length+1)+" active; Unicode JSON persistence; dropdown initialization; UI editing; form rendering; screenshot; "+LibraryTest.Check()+"; "+ChatBar.SelfTest(AppDomain.CurrentDomain.BaseDirectory.TrimEnd(Path.DirectorySeparatorChar)),Encoding.UTF8);return 0;}catch(Exception ex){File.WriteAllText(Path.Combine(AppDomain.CurrentDomain.BaseDirectory,"self-test.txt"),ex.ToString());return 1;}finally{if(File.Exists(path))File.Delete(path);if(File.Exists(path+".bak"))File.Delete(path+".bak");}}
@@ -239,9 +281,13 @@ public static class Program {
  if(args.Contains("--execution")){string root=AppDomain.CurrentDomain.BaseDirectory;if(!Directory.Exists(Path.Combine(root,"skills")))root=Directory.GetParent(root.TrimEnd(Path.DirectorySeparatorChar)).FullName;Application.Run(new ExecutionWindow(root));return 0;} if(args.Contains("--preview")){string root=AppDomain.CurrentDomain.BaseDirectory;if(!Directory.Exists(Path.Combine(root,"skills")))root=Directory.GetParent(root.TrimEnd(Path.DirectorySeparatorChar)).FullName;Application.Run(new PreviewWindow(root));return 0;} if(args.Contains("--collaboration")){string root=AppDomain.CurrentDomain.BaseDirectory;if(!Directory.Exists(Path.Combine(root,"skills")))root=Directory.GetParent(root.TrimEnd(Path.DirectorySeparatorChar)).FullName;Application.Run(new CollaborationWindow(root));return 0;}  try{Paths.Ensure();}catch(Exception ex){MessageBox.Show("문헌 라이브러리 폴더를 만들지 못했습니다.\n"+ex.Message,"Small Lab");}
  Application.Run(new Main(state));return 0; }
 }
+// 여러 줄 글상자는 Windows 기본으로 Ctrl+A(전체 선택)가 안 되므로, 프로그램 전체에서 Ctrl+A를 글상자 전체 선택으로 처리한다.
+class SelectAllFilter : IMessageFilter {
+ [System.Runtime.InteropServices.DllImport("user32.dll")] static extern short GetKeyState(int key);
+ public bool PreFilterMessage(ref Message m){
+  if(m.Msg!=0x0100||(int)m.WParam!=(int)Keys.A)return false;
+  try{if((GetKeyState(0x11)&0x8000)==0)return false;}catch{return false;}
+  var box=Control.FromHandle(m.HWnd) as TextBoxBase;if(box==null)return false;box.SelectAll();return true;
+ }
 }
-
-
-
-
-
+}

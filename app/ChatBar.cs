@@ -92,10 +92,13 @@ public class ChatBar : Panel {
   var files=Pending.ToList();Pending.Clear();RenderChips();
   Input.Clear();Say("나",text+(files.Count>0?"\n첨부: "+string.Join(", ",files.Select(Path.GetFileName)):""),Green);
   if(files.Count>0){Busy=true;Send.Enabled=false;Attach.Enabled=false;Say("총괄자","첨부파일 "+files.Count+"개를 보관함에 넣고 내용을 읽는 중입니다…",Soft);string root=Root();
-   Task.Run(()=>StoreAttachments(root,files)).ContinueWith(t=>{if(IsDisposed)return;BeginInvoke((Action)(()=>{Busy=false;Send.Enabled=true;Attach.Enabled=true;
+   var converted=new List<string>();
+   Task.Run(()=>{var list=new List<string>();foreach(var f in files){if(OfficeConvert.IsLegacy(f)){string c=null;try{c=OfficeConvert.Convert(f,Path.Combine(root,"Temp","변환",Guid.NewGuid().ToString("N")));}catch{}if(c!=null){converted.Add(Path.GetFileName(f));list.Add(c);continue;}}list.Add(f);}
+    try{return StoreAttachments(root,list);}finally{try{string d=Path.Combine(root,"Temp","변환");if(Directory.Exists(d))Directory.Delete(d,true);}catch{}}}).ContinueWith(t=>{if(IsDisposed)return;BeginInvoke((Action)(()=>{Busy=false;Send.Enabled=true;Attach.Enabled=true;
     if(t.Exception!=null){Say("총괄자","첨부파일을 처리하지 못했습니다: "+t.Exception.InnerException.Message,Boss);return;}
     var entries=(t.Result["entries"] as System.Collections.ArrayList)??new System.Collections.ArrayList();int reused=entries.Cast<Dictionary<string,object>>().Count(x=>x.ContainsKey("reused")&&x["reused"] is bool&&(bool)x["reused"]);
     var notes=entries.Cast<Dictionary<string,object>>().Where(x=>x.ContainsKey("note")&&Convert.ToString(x["note"]).Length>0).Select(x=>Convert.ToString(x["name"])+": "+Convert.ToString(x["note"])).ToList();
+    if(converted.Count>0)Say("총괄자","예전 형식 파일 "+string.Join(", ",converted)+"은(는) PC의 Office로 새 형식 사본을 만들어 읽었어요. 원본은 그대로입니다.",Soft);
     Say("총괄자","첨부 "+entries.Count+"개를 받았습니다"+(reused>0?" (이전에 받은 같은 파일 "+reused+"개는 다시 저장하지 않았어요)":"")+". "+Paths.AttachmentDays+"일 동안 쓰지 않으면 보관함에서 자동으로 지워집니다."+(notes.Count>0?"\n"+string.Join("\n",notes):""),Soft);
     Start(text+Convert.ToString(t.Result["brief"]));}));});
    return;}
@@ -106,10 +109,11 @@ public class ChatBar : Panel {
    if(Current!=null&&!Current.IsDisposed&&!Current.Visible)Current.Dispose();
    Current=new ExecutionWindow(Root());LastProgress="";LastHtml="";
    Current.Progress+=msg=>{if(msg==LastProgress)return;LastProgress=msg;Say("총괄자 · 진행",msg,Soft);};
-   Current.Finished+=(result,html)=>{Busy=false;Send.Enabled=true;LastHtml=html??"";string t=(result??"").Trim();if(t.Length>4000)t=t.Substring(0,4000)+"\n… (전체 결과는 '실행 창 열기'에서 확인)";Say("총괄자",t.Length>0?t:"작업을 마쳤습니다.",Boss);if(LastHtml.Length>0&&File.Exists(LastHtml))Say("총괄자","보고서 파일: "+LastHtml+"  ('실행 창 열기' › 결과 HTML 열기)",Soft);};
+   Current.Finished+=(result,html)=>{var host=FindForm() as Main;if(host!=null){host.ChatSince=null;if(host.Floor!=null)host.Floor.Say("manager",(result??"").Contains("[총괄자 메모]")||(result??"").StartsWith("총괄자가 담당자에게")?"확인할 게 있어요! 채팅을 봐 주세요":"보고드립니다!",80);}Busy=false;Send.Enabled=true;LastHtml=html??"";string t=(result??"").Trim();if(t.Length>4000)t=t.Substring(0,4000)+"\n… (전체 결과는 '실행 창 열기'에서 확인)";Say("총괄자",t.Length>0?t:"작업을 마쳤습니다.",Boss);if(LastHtml.Length>0&&File.Exists(LastHtml))Say("총괄자","보고서 파일: "+LastHtml+"  ('실행 창 열기' › 결과 HTML 열기)",Soft);};
    Current.FormClosing+=(s,e)=>{if(Busy&&e.CloseReason==CloseReason.UserClosing){e.Cancel=true;Current.Hide();}};
    Busy=true;Send.Enabled=false;Details.Enabled=true;
    Say("총괄자","지시를 받았습니다. 연결된 AI를 확인한 뒤 팀에 배정할게요.",Boss);
+   var main=FindForm() as Main;if(main!=null){main.ChatSince=DateTime.UtcNow;if(main.Floor!=null)main.Floor.Say("manager","알겠습니다! 확인해 볼게요",50);}
    Current.RunInBackground(text);
   }catch(Exception ex){Busy=false;Send.Enabled=true;Say("총괄자","시작하지 못했습니다: "+ex.Message,Boss);}
  }
