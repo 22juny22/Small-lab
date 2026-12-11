@@ -8,7 +8,7 @@ using System.Linq;
 using System.Drawing;
 
 namespace SmallLab {
-public class SettingsWindow : Form {
+public class SettingsWindow : Form { NumericUpDown AttachDays;
  readonly string root,kind,file;
  readonly Dictionary<string,string> values;
  readonly Dictionary<string,TextBox> boxes=new Dictionary<string,TextBox>();
@@ -17,7 +17,7 @@ public class SettingsWindow : Form {
   root=projectRoot;kind=section;file=Path.Combine(root,".small-lab-runs","preferences","locations.json");
   values=File.Exists(file)?json.Deserialize<Dictionary<string,string>>(File.ReadAllText(file)):new Dictionary<string,string>();
   Text=section=="style"?"사용자 글쓰기 특성":section=="server"?"계산 서버":section=="mail"?"메일 API":"파일 위치";
-  Width=610;Height=section=="style"?720:section=="paths"?470:420;StartPosition=FormStartPosition.CenterParent;AutoScroll=true;
+  Width=610;Height=section=="style"?720:section=="paths"?600:420;StartPosition=FormStartPosition.CenterParent;AutoScroll=true;
   var panel=new FlowLayoutPanel{Dock=DockStyle.Fill,FlowDirection=FlowDirection.TopDown,WrapContents=false,AutoScroll=true,Padding=new Padding(16)};Controls.Add(panel);
   if(section=="paths"){
    string current;if(!values.TryGetValue("output",out current)||string.IsNullOrWhiteSpace(current))values["output"]=Paths.OutputRoot;
@@ -25,6 +25,13 @@ public class SettingsWindow : Form {
    Note(panel,"PPT·Word 등 직원들이 만든 결과물이 저장되는 폴더입니다. 설치할 때 고른 폴더가 기본값이며, 오른쪽 패널의 ‘연구자료 폴더 변경’과 같은 설정입니다. 논문 분석 HTML과 논문 지도는 여기와 별개로 설치 폴더의 Library에 보관됩니다.");
    Field(panel,"secret_store","비밀 정보 보관 폴더");
    Note(panel,"메일 API와 계산 서버의 로그인 정보(인증 파일, SSH 키 등)를 보관할 폴더의 경로를 설정합니다. 설치 폴더 밖, 본인 계정만 접근할 수 있는 위치를 권장합니다. 이 창에는 경로만 저장되며, 로그인 정보 자체는 이 설정 파일에 기록되지 않습니다.");
+   panel.Controls.Add(new Label{Text="채팅 첨부파일 보관 기간",AutoSize=true,Font=new System.Drawing.Font(Font,System.Drawing.FontStyle.Bold),Margin=new Padding(3,4,3,4)});
+   var row=new FlowLayoutPanel{AutoSize=true,WrapContents=false,Margin=new Padding(0)};
+   AttachDays=new NumericUpDown{Minimum=1,Maximum=365,Value=Paths.AttachmentDays,Width=70};row.Controls.Add(AttachDays);row.Controls.Add(new Label{Text="일 동안 쓰지 않은 첨부파일은 자동으로 지웁니다.",AutoSize=true,Margin=new Padding(6,6,12,3)});
+   var clear=new Button{Text="지금 비우기",AutoSize=true};row.Controls.Add(clear);panel.Controls.Add(row);
+   var usage=new Label{AutoSize=true,ForeColor=System.Drawing.Color.FromArgb(110,124,118),Margin=new Padding(3,4,3,2)};panel.Controls.Add(usage);Action showUsage=()=>{long bytes=0;int count=0;try{if(Directory.Exists(Paths.Attachments))foreach(var f in Directory.GetFiles(Paths.Attachments,"*",SearchOption.AllDirectories)){if(Path.GetFileName(f)=="meta.json"||Path.GetFileName(f)=="text.txt")continue;bytes+=new FileInfo(f).Length;count++;}}catch{}usage.Text="지금 보관 중: 파일 "+count+"개 · "+(bytes/1048576.0).ToString("0.0")+" MB  ("+Paths.Attachments+")";};showUsage();
+   clear.Click+=(s,e)=>{if(MessageBox.Show(this,"보관 중인 채팅 첨부파일 사본을 모두 지웁니다.\n원본 파일과 결과물, 작업 기록은 지워지지 않습니다.","첨부파일 비우기",MessageBoxButtons.OKCancel,MessageBoxIcon.Question)!=DialogResult.OK)return;try{if(Directory.Exists(Paths.Attachments))Directory.Delete(Paths.Attachments,true);}catch(Exception ex){MessageBox.Show(this,ex.Message,"첨부파일 비우기");}showUsage();};
+   Note(panel,"같은 파일을 여러 번 보내도 한 번만 저장됩니다. 원본 파일과 직원들이 만든 결과물, 작업 기록은 지우지 않습니다.");
   }else if(section=="style"){
    panel.Controls.Add(new Label{Text="사용자의 글쓰기 패턴을 읽을 만한 파일들이 있는 디렉토리를 설정합니다.",Width=550,Height=42});
    string samples;if(!values.TryGetValue("writing_samples",out samples)||string.IsNullOrWhiteSpace(samples)||samples.TrimEnd('\\','/').Equals(Path.Combine(root,"users"),StringComparison.OrdinalIgnoreCase))values["writing_samples"]=Path.Combine(root,"Samples");
@@ -95,7 +102,7 @@ if(key=="output"||key=="secret_store"||key=="writing_samples"){
      values[pair.Key]=value;
     }
     var temp=file+".tmp";File.WriteAllText(temp,json.Serialize(values),new UTF8Encoding(false));if(File.Exists(file))File.Delete(file);File.Move(temp,file);
-    if(kind=="paths"){string output;if(values.TryGetValue("output",out output)&&output.Length>0)Paths.SaveOutputRoot(output);}
+    if(kind=="paths"){string output;if(values.TryGetValue("output",out output)&&output.Length>0)Paths.SaveOutputRoot(output);if(AttachDays!=null)Paths.SaveSetting("AttachmentDays",((int)AttachDays.Value).ToString());}
    }
    DialogResult=DialogResult.OK;Close();
   }catch(Exception ex){MessageBox.Show(ex.Message,"저장 실패");}

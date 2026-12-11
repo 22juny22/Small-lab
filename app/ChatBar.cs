@@ -2,14 +2,19 @@
 using System.IO;
 using System.Drawing;
 using System.Diagnostics;
+using System.Linq;
+using System.Text;
+using System.Threading.Tasks;
 using System.Windows.Forms;
+using System.Collections.Generic;
+using System.Web.Script.Serialization;
 
 namespace SmallLab {
 // 오피스 아래 공통 채팅창. 보낸 글은 총괄자에게 업무 지시로 전달되고, 총괄자가 필요한 팀에 나눠 맡긴다.
 // 실제 실행은 업무 실행 창과 같은 backend(shared/execution)를 쓰며, 담당자별 AI·모델은 직원별 실행 모드 설정을 따른다.
 public class ChatBar : Panel {
  readonly Func<string> Root;readonly RichTextBox Log;readonly TextBox Input;readonly Button Send,Details,Fold;
- TableLayoutPanel Grid;[System.Runtime.InteropServices.DllImport("user32.dll",CharSet=System.Runtime.InteropServices.CharSet.Unicode)] static extern IntPtr SendMessage(IntPtr h,int msg,IntPtr w,string l);
+ TableLayoutPanel Grid;FlowLayoutPanel Chips;Button Attach;readonly List<string> Pending=new List<string>();[System.Runtime.InteropServices.DllImport("user32.dll",CharSet=System.Runtime.InteropServices.CharSet.Unicode)] static extern IntPtr SendMessage(IntPtr h,int msg,IntPtr w,string l);
  ExecutionWindow Current;bool Busy,Expanded=true;string LastProgress="",LastHtml="";
  static readonly Color Ink=Color.FromArgb(38,52,47),Soft=Color.FromArgb(122,135,127),Green=Color.FromArgb(46,111,90),Boss=Color.FromArgb(151,113,59);
  const int OpenHeight=232,ClosedHeight=108;
@@ -29,17 +34,21 @@ public class ChatBar : Panel {
   Input.KeyDown+=(s,e)=>{if(e.KeyCode==Keys.Enter&&!e.Shift){e.SuppressKeyPress=true;Submit();}};
   // 여러 줄 입력칸은 Windows 기본 안내 문구를 쓸 수 없어서, 비어 있을 때만 보이는 회색 안내를 겹쳐 둔다.
   var cue=new Label{Text="여기에 지시를 입력하고 Enter (줄바꿈은 Shift+Enter)",AutoSize=true,ForeColor=Color.FromArgb(150,160,155),BackColor=Color.White,Font=new Font("Malgun Gothic",10f),Left=6,Top=6,Cursor=Cursors.IBeam};cue.Click+=(s,e)=>Input.Focus();Input.Controls.Add(cue);Input.TextChanged+=(s,e)=>cue.Visible=Input.TextLength==0;
-  row.Controls.Add(Input);row.Controls.Add(new Panel{Dock=DockStyle.Right,Width=8});row.Controls.Add(Send);
+  Attach=new Button{Text="첨부",Dock=DockStyle.Left,Width=64,FlatStyle=FlatStyle.Flat,BackColor=Color.White,ForeColor=Ink};Attach.Click+=(s,e)=>PickFiles();new ToolTip().SetToolTip(Attach,"파일 첨부 (PDF·Word·PPT·엑셀·텍스트·이미지). 채팅창에 끌어다 놓아도 됩니다.");
+  row.Controls.Add(Input);row.Controls.Add(new Panel{Dock=DockStyle.Left,Width=8});row.Controls.Add(Attach);row.Controls.Add(new Panel{Dock=DockStyle.Right,Width=8});row.Controls.Add(Send);
+  Chips=new FlowLayoutPanel{Dock=DockStyle.Fill,WrapContents=false,AutoScroll=true,Margin=new Padding(0),Padding=new Padding(0,3,0,0)};
   Log=new RichTextBox{Dock=DockStyle.Fill,ReadOnly=true,BorderStyle=BorderStyle.None,BackColor=Color.FromArgb(250,251,248),Font=new Font("Malgun Gothic",9.5f),DetectUrls=false,Margin=new Padding(0),Cursor=Cursors.IBeam};
   Log.Click+=(s,e)=>{if(Log.SelectionLength==0)Input.Focus();};
   head.Dock=DockStyle.Fill;head.Margin=new Padding(0);
-  Grid=new TableLayoutPanel{Dock=DockStyle.Fill,ColumnCount=1,RowCount=3,Margin=new Padding(0),Padding=new Padding(0)};
+  Grid=new TableLayoutPanel{Dock=DockStyle.Fill,ColumnCount=1,RowCount=4,Margin=new Padding(0),Padding=new Padding(0)};
   Grid.ColumnStyles.Add(new ColumnStyle(SizeType.Percent,100));
-  Grid.RowStyles.Add(new RowStyle(SizeType.Absolute,34));Grid.RowStyles.Add(new RowStyle(SizeType.Percent,100));Grid.RowStyles.Add(new RowStyle(SizeType.Absolute,58));
-  Grid.Controls.Add(head,0,0);Grid.Controls.Add(Log,0,1);Grid.Controls.Add(row,0,2);Controls.Add(Grid);
+  Grid.RowStyles.Add(new RowStyle(SizeType.Absolute,34));Grid.RowStyles.Add(new RowStyle(SizeType.Percent,100));Grid.RowStyles.Add(new RowStyle(SizeType.Absolute,0));Grid.RowStyles.Add(new RowStyle(SizeType.Absolute,58));
+  Grid.Controls.Add(head,0,0);Grid.Controls.Add(Log,0,1);Grid.Controls.Add(Chips,0,2);Grid.Controls.Add(row,0,3);Controls.Add(Grid);
+  // 파일을 채팅창 어디에 끌어다 놓아도 첨부된다.
+  foreach(Control c in new Control[]{this,Log,Input,Chips,head}){c.AllowDrop=true;c.DragEnter+=(s,e)=>{if(e.Data.GetDataPresent(DataFormats.FileDrop))e.Effect=DragDropEffects.Copy;};c.DragDrop+=(s,e)=>{var files=e.Data.GetData(DataFormats.FileDrop) as string[];if(files!=null)AddFiles(files);};}
   Say("총괄자","무엇을 맡길까요? 아래 입력칸에 적고 Enter를 누르세요(줄바꿈은 Shift+Enter). 예) \"이 실험 데이터로 그림 2장과 발표 3장 만들어 줘\"",Boss);
  }
- void SetExpanded(bool v){Expanded=v;Log.Visible=v;Grid.RowStyles[1]=v?new RowStyle(SizeType.Percent,100):new RowStyle(SizeType.Absolute,0);Height=v?OpenHeight:ClosedHeight;Fold.Text=v?"접기":"펼치기";}
+ void SetExpanded(bool v){Expanded=v;Log.Visible=v;BeginInvoke((Action)RenderChips);Grid.RowStyles[1]=v?new RowStyle(SizeType.Percent,100):new RowStyle(SizeType.Absolute,0);Height=v?OpenHeight:ClosedHeight;Fold.Text=v?"접기":"펼치기";}
  void Say(string who,string text,Color color){
   Log.SelectionStart=Log.TextLength;Log.SelectionLength=0;
   if(Log.TextLength>0)Log.AppendText("\n");
@@ -47,11 +56,52 @@ public class ChatBar : Panel {
   Log.SelectionFont=Log.Font;Log.SelectionColor=Ink;Log.AppendText(text);
   Log.SelectionStart=Log.TextLength;Log.ScrollToCaret();
  }
+ void PickFiles(){using(var d=new OpenFileDialog{Multiselect=true,Title="첨부할 파일 고르기",Filter="지원 파일|*.pdf;*.docx;*.pptx;*.xlsx;*.txt;*.md;*.csv;*.tsv;*.json;*.png;*.jpg;*.jpeg;*.gif;*.bmp;*.tif;*.tiff|모든 파일|*.*"}){if(d.ShowDialog(FindForm())==DialogResult.OK)AddFiles(d.FileNames);}}
+ void AddFiles(IEnumerable<string> paths){
+  foreach(var p in paths){if(Directory.Exists(p)){try{foreach(var f in Directory.GetFiles(p))Add(f);}catch{}}else if(File.Exists(p))Add(p);}
+  RenderChips();Input.Focus();
+ }
+ void Add(string f){if(Pending.Count>=20||Pending.Any(x=>x.Equals(f,StringComparison.OrdinalIgnoreCase)))return;try{if(new FileInfo(f).Length>200L*1024*1024){Say("총괄자","200MB가 넘는 파일은 첨부할 수 없습니다: "+Path.GetFileName(f),Boss);return;}}catch{return;}Pending.Add(f);}
+ void RenderChips(){Chips.Controls.Clear();foreach(var f in Pending.ToList()){string file=f;var chip=new Button{Text=Path.GetFileName(file)+"  ✕",AutoSize=true,Height=24,FlatStyle=FlatStyle.Flat,BackColor=Color.FromArgb(232,241,235),ForeColor=Ink,Margin=new Padding(0,0,6,0),Font=new Font("Malgun Gothic",8.5f)};chip.FlatAppearance.BorderColor=Color.FromArgb(200,215,205);chip.Click+=(s,e)=>{Pending.Remove(file);RenderChips();};new ToolTip().SetToolTip(chip,file+"\n누르면 첨부에서 뺍니다.");Chips.Controls.Add(chip);}
+  Grid.RowStyles[2]=new RowStyle(SizeType.Absolute,Pending.Count>0?32:0);Height=(Expanded?OpenHeight:ClosedHeight)+(Pending.Count>0?32:0);}
+ // 첨부파일을 보관함(설치 폴더\Temp\첨부파일)에 넣고 글자를 뽑아 지시문에 붙인다. 같은 파일은 한 번만 저장된다.
+ internal static Dictionary<string,object> StoreAttachments(string root,List<string> files){
+  string node=LibraryIndex.FindNode();if(node==null)throw new Exception("Node.js를 찾지 못했습니다.");
+  string script=Path.Combine(root,"shared","attachments","cli.mjs");if(!File.Exists(script))throw new Exception("첨부 처리 모듈이 없습니다: "+script);
+  string dir=Path.Combine(root,"Temp");Directory.CreateDirectory(dir);string input=Path.Combine(dir,"attach-request-"+Guid.NewGuid().ToString("N")+".json");
+  File.WriteAllText(input,new JavaScriptSerializer().Serialize(files),new UTF8Encoding(false));
+  try{var psi=new ProcessStartInfo(node,"\""+script+"\" store --input \""+input+"\""){UseShellExecute=false,CreateNoWindow=true,RedirectStandardOutput=true,RedirectStandardError=true,StandardOutputEncoding=Encoding.UTF8,StandardErrorEncoding=Encoding.UTF8,WorkingDirectory=root};
+   using(var p=Process.Start(psi)){var o=p.StandardOutput.ReadToEndAsync();var e=p.StandardError.ReadToEndAsync();if(!p.WaitForExit(300000)){try{p.Kill();}catch{}throw new Exception("첨부파일 처리 시간이 너무 오래 걸립니다.");}p.WaitForExit();if(p.ExitCode!=0)throw new Exception(e.Result.Trim());return new JavaScriptSerializer{MaxJsonLength=int.MaxValue}.Deserialize<Dictionary<string,object>>(o.Result);}}
+  finally{try{File.Delete(input);}catch{}}
+ }
+ public static string SelfTest(string root){
+  string f=Path.Combine(Path.GetTempPath(),"small-lab-attach-"+Guid.NewGuid().ToString("N")+".md");File.WriteAllText(f,"# 검증\n첨부 글자 추출 확인 "+Guid.NewGuid().ToString("N"),new UTF8Encoding(false));
+  try{var a=StoreAttachments(root,new List<string>{f});var b=StoreAttachments(root,new List<string>{f});var e1=(Dictionary<string,object>)((System.Collections.ArrayList)a["entries"])[0];var e2=(Dictionary<string,object>)((System.Collections.ArrayList)b["entries"])[0];
+   if(!Convert.ToString(a["brief"]).Contains("첨부 글자 추출 확인")||(bool)e1["reused"]||!(bool)e2["reused"])throw new Exception("Attachment store");
+   Directory.Delete(Path.GetDirectoryName(Convert.ToString(e1["stored"])),true);return "attachments";}
+  finally{try{File.Delete(f);}catch{}}
+ }
+ public static void CleanupAttachments(string root,int days){
+  try{string node=LibraryIndex.FindNode();string script=Path.Combine(root,"shared","attachments","cli.mjs");if(node==null||!File.Exists(script))return;
+   var p=Process.Start(new ProcessStartInfo(node,"\""+script+"\" cleanup --days "+days){UseShellExecute=false,CreateNoWindow=true,WorkingDirectory=root});p.Dispose();}catch{}
+ }
  void Submit(){
-  string text=Input.Text.Trim();if(text.Length==0)return;
+  string text=Input.Text.Trim();if(text.Length==0&&Pending.Count==0)return;if(text.Length==0)text="첨부한 파일을 검토하고 필요한 팀에 나눠 맡겨 줘.";
   if(Busy){Say("총괄자","이전 지시를 처리하는 중입니다. 끝나면 다음 지시를 받을게요. 진행 상황은 '실행 창 열기'에서 볼 수 있어요.",Boss);return;}
   if(!Expanded)SetExpanded(true);
-  Input.Clear();Say("나",text,Green);
+  var files=Pending.ToList();Pending.Clear();RenderChips();
+  Input.Clear();Say("나",text+(files.Count>0?"\n첨부: "+string.Join(", ",files.Select(Path.GetFileName)):""),Green);
+  if(files.Count>0){Busy=true;Send.Enabled=false;Attach.Enabled=false;Say("총괄자","첨부파일 "+files.Count+"개를 보관함에 넣고 내용을 읽는 중입니다…",Soft);string root=Root();
+   Task.Run(()=>StoreAttachments(root,files)).ContinueWith(t=>{if(IsDisposed)return;BeginInvoke((Action)(()=>{Busy=false;Send.Enabled=true;Attach.Enabled=true;
+    if(t.Exception!=null){Say("총괄자","첨부파일을 처리하지 못했습니다: "+t.Exception.InnerException.Message,Boss);return;}
+    var entries=(t.Result["entries"] as System.Collections.ArrayList)??new System.Collections.ArrayList();int reused=entries.Cast<Dictionary<string,object>>().Count(x=>x.ContainsKey("reused")&&x["reused"] is bool&&(bool)x["reused"]);
+    var notes=entries.Cast<Dictionary<string,object>>().Where(x=>x.ContainsKey("note")&&Convert.ToString(x["note"]).Length>0).Select(x=>Convert.ToString(x["name"])+": "+Convert.ToString(x["note"])).ToList();
+    Say("총괄자","첨부 "+entries.Count+"개를 받았습니다"+(reused>0?" (이전에 받은 같은 파일 "+reused+"개는 다시 저장하지 않았어요)":"")+". "+Paths.AttachmentDays+"일 동안 쓰지 않으면 보관함에서 자동으로 지워집니다."+(notes.Count>0?"\n"+string.Join("\n",notes):""),Soft);
+    Start(text+Convert.ToString(t.Result["brief"]));}));});
+   return;}
+  Start(text);
+ }
+ void Start(string text){
   try{
    if(Current!=null&&!Current.IsDisposed&&!Current.Visible)Current.Dispose();
    Current=new ExecutionWindow(Root());LastProgress="";LastHtml="";

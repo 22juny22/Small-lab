@@ -32,10 +32,14 @@ public static class Paths {
  static string LocationsFile{get{return Path.Combine(AppDir,".small-lab-runs","preferences","locations.json");}}
  static string LocationsOutput(){try{if(!File.Exists(LocationsFile))return "";var d=new JavaScriptSerializer().Deserialize<Dictionary<string,string>>(File.ReadAllText(LocationsFile,Encoding.UTF8));string v;return d!=null&&d.TryGetValue("output",out v)&&v!=null?v.Trim():"";}catch{return "";}}
  public static void Ensure(){foreach(var d in new[]{Papers,Unread,Maps,OutputRoot})Directory.CreateDirectory(d);}
- public static void SaveOutputRoot(string path){
-  var ini=ReadIni(ConfigFile);ini["OutputRoot"]=path;Directory.CreateDirectory(Path.GetDirectoryName(ConfigFile));
+ // 채팅 첨부파일 보관함과 보관 기간(마지막으로 쓴 뒤 며칠 지나면 지울지). 기본 15일.
+ public static string Attachments{get{return Path.Combine(AppDir,"Temp","첨부파일");}}
+ public static int AttachmentDays{get{string v;int d;return ReadIni(ConfigFile).TryGetValue("AttachmentDays",out v)&&int.TryParse(v,out d)&&d>=1&&d<=3650?d:15;}}
+ public static void SaveSetting(string key,string value){var ini=ReadIni(ConfigFile);ini[key]=value;Directory.CreateDirectory(Path.GetDirectoryName(ConfigFile));
   var sb=new StringBuilder("[Paths]\r\n");foreach(var kv in ini)sb.Append(kv.Key+"="+kv.Value+"\r\n");
-  string tmp=ConfigFile+".tmp";File.WriteAllText(tmp,sb.ToString(),new UTF8Encoding(false));if(File.Exists(ConfigFile))File.Delete(ConfigFile);File.Move(tmp,ConfigFile);OutputRoot=path;
+  string tmp=ConfigFile+".tmp";File.WriteAllText(tmp,sb.ToString(),new UTF8Encoding(false));if(File.Exists(ConfigFile))File.Delete(ConfigFile);File.Move(tmp,ConfigFile);}
+ public static void SaveOutputRoot(string path){
+  SaveSetting("OutputRoot",path);OutputRoot=path;
   if(File.Exists(LocationsFile)){var js=new JavaScriptSerializer();var d=js.Deserialize<Dictionary<string,string>>(File.ReadAllText(LocationsFile,Encoding.UTF8))??new Dictionary<string,string>();d["output"]=path;string t2=LocationsFile+".tmp";File.WriteAllText(t2,js.Serialize(d),new UTF8Encoding(false));File.Delete(LocationsFile);File.Move(t2,LocationsFile);}
  }
  static Dictionary<string,string> ReadIni(string file){
