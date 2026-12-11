@@ -5,6 +5,19 @@ import {renderReading} from '../scientific-reading/render.mjs';
 import fs from 'node:fs/promises';import path from 'node:path';import {fileURLToPath} from 'node:url';import {randomUUID} from 'node:crypto';
 import {addTask,startTask,completeTask,submitReview,failTask,readRun,heartbeat} from './engine.mjs';
 import {Store} from '../workers/store.mjs';import {captureUsage,exportUsage} from '../office/usage.mjs';
+// AI 검토자가 형식은 맞지만 앞뒤가 안 맞는 검토(예: 남은 문제가 있는데 "통과")를 내면 실행 전체가 실패했다.
+// 검토 내용은 그대로 두고, 판정만 규칙에 맞게 고쳐 다음 수정 라운드로 넘긴다.
+const ISSUE_ROLES=['reader','architect','references','writer','reviewer'];
+export function normalizeReview(output,requirements){
+ const ids=requirements.map(q=>q.requirement_id);const seen=new Set();
+ const coverage=(output.coverage||[]).filter(c=>ids.includes(c.requirement_id)&&!seen.has(c.requirement_id)&&seen.add(c.requirement_id)).map(c=>({...c,status:['satisfied','missing','unresolved'].includes(c.status)?c.status:'unresolved',evidence_excerpt:typeof c.evidence_excerpt==='string'?c.evidence_excerpt:''}));
+ for(const id of ids)if(!seen.has(id))coverage.push({requirement_id:id,status:'unresolved',evidence_excerpt:''});
+ const issues=(output.issues||[]).map((x,i)=>({...x,issue_id:x.issue_id||'ISSUE-'+(i+1),severity:['Critical','Major','Minor','Suggestion'].includes(x.severity)?x.severity:'Major',owner_role:ISSUE_ROLES.includes(x.owner_role)?x.owner_role:'writer',description:typeof x.description==='string'?x.description:String(x.description??'')}));
+ let verdict=['pass','revise','blocked'].includes(output.verdict)?output.verdict:'revise';
+ const blocking=issues.some(x=>['Critical','Major'].includes(x.severity)&&x.status!=='resolved');
+ if(verdict==='pass'&&(blocking||coverage.some(c=>c.status!=='satisfied')))verdict='revise';
+ return {...output,verdict,coverage,issues};
+}
 const project=fileURLToPath(new URL('../../',import.meta.url));
 const skillByRole={reader:'small-lab/scientific-reading',architect:'small-lab-writing-architect',references:'small-lab-reference-manager',writer:'small-lab-korean-scientific-writer',reviewer:'small-lab-manuscript-reviewer'};
 const memberByRole={reader:'literature-1',architect:'writing-0',references:'writing-4',writer:'writing-1',reviewer:'writing-3'};
@@ -26,7 +39,7 @@ export async function executeRun(root,run_id,{env=process.env,transport=fetch,us
    if(role==='writer'){schema.required.push('writer_workflow');schema.properties.writer_workflow=writerWorkflowSchema;}
    const body=await completion({role,prompt:fullPrompt,instructions,schema,selection:selected,run_id});captureUsage(usage,body,memberByRole[role]);await exportUsage(usage,usageFile);if(body.status!=='completed'||!body.id)throw Error('Incomplete model response');const text=(body.output||[]).flatMap(o=>o.content||[]).filter(c=>c.type==='output_text').map(c=>c.text).join('');const output=JSON.parse(text);if(role==='writer')validateWriterArtifact(output,{requireManuscript:true});if(role==='architect'){const options=parseArchitectRequest(initial.original_user_prompt);output.architecture_plan=parseArchitecturePlan(output.completed_text,{required:true,expectedSection:options.section,expectedMode:options.mode});}
    await fs.writeFile(path.join(root,run_id,task.task_id+'-response.json'),JSON.stringify({response_id:body.id,model:body.model,selected_model:selected.model||null,backend:selected.backend||'selected-runtime',reasoning_effort:selected.reasoning_effort||'',execution:body.execution||null,agent_id,output},null,2),{flag:'wx'});
-   if(role==='reviewer'){const reviewed=context.writer;return {task,output,review:submitReview(root,run_id,task.task_id,{...output,reviewer_agent_id:agent_id,reviewed_artifact_id:reviewed.artifact_id,response_id:body.id})};}
+   if(role==='reviewer'){const reviewed=context.writer;const fixed=normalizeReview(output,readRun(root,run_id).requirements);return {task,output:fixed,review:submitReview(root,run_id,task.task_id,{...fixed,reviewer_agent_id:agent_id,reviewed_artifact_id:reviewed.artifact_id,response_id:body.id})};}
    const rendered=role==='reader'?await renderReading(output.completed_text,path.join(root,run_id,'reading-reports')):null;const artifact=completeTask(root,run_id,task.task_id,{agent_id,content:output.completed_text,source_file:null,metadata:{response_id:body.id,rendered,unresolved_questions:output.unresolved_questions,...(role==='writer'?{writer_workflow:output.writer_workflow}:{})}});return {task,artifact,output};
   }catch(e){const r=readRun(root,run_id);if(r.tasks.find(t=>t.task_id===task.task_id)?.status==='working')failTask(root,run_id,task.task_id,e.message);throw e;}
  }
