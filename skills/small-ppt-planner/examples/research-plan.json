@@ -1,0 +1,52 @@
+{
+  "schema_version": "1.0",
+  "project_id": "example-research-001",
+  "title": "예시: 레이저 가열에 따른 나노입자 온도 측정 (가상 예시)",
+  "original_user_prompt": "@small-ppt-planner research 우리 EELS 나노온도계 결과로 10분 연구 발표 콘티 짜줘",
+  "requirements": [
+    {"requirement_id": "REQ-001", "text": "10분 연구 발표 콘티", "source_excerpt": "10분 연구 발표 콘티 짜줘", "kind": "Deliverable"}
+  ],
+  "presentation_mode": "research",
+  "resolved_mode": "research",
+  "audience": {"description": "연구실 구성원과 공동연구자", "expertise": "expert"},
+  "duration_minutes": 10,
+  "slide_count": 5,
+  "language": "ko (전문 용어 영어 병기)",
+  "aspect_ratio": "4:3",
+  "user_style": {"profile_id": "kwon-lab-progress-2026", "source_decks": ["260806 Progress Meeting", "260813 Progress Meeting"], "rules_applied": ["two-level title", "figure-first", "Arial/맑은 고딕/Times New Roman(Greek)", "native subscript"], "fonts": {"latin": "Arial", "korean": "맑은 고딕", "greek": "Times New Roman"}},
+  "core_message": "(가상 예시) 펌프 레이저 세기에 따라 플라즈몬 peak 위치가 이동하며, 이를 온도 지표로 쓸 수 있는지 검증한다.",
+  "narrative_prose": "나노입자의 국소 온도를 직접 재는 방법이 필요하다. 기존 방법은 공간 분해능이 부족하다. 우리는 EEL spectrum의 plasmon peak 위치를 온도 지표로 쓰는 방법을 시험했다. 펌프 세기를 바꾸며 peak 이동을 관찰했고, 이 이동이 온도 때문인지 확인할 대조 실험이 남아 있다.",
+  "narrative_arc": [
+    {"stage": "Background", "summary": "국소 온도 측정의 필요성", "slide_ids": ["S02"]},
+    {"stage": "Approach", "summary": "EELS plasmon peak 기반 측정", "slide_ids": ["S03"]},
+    {"stage": "Evidence", "summary": "펌프 세기별 peak 이동", "slide_ids": ["S04"]},
+    {"stage": "Implication", "summary": "남은 대조 실험", "slide_ids": ["S05"]}
+  ],
+  "sources": [
+    {"source_id": "SRC-DATA-1", "kind": "user_experimental_data", "title": "사용자 측정 EEL spectra (가상 예시)", "locator": "data/eels_scan.csv", "verified": true},
+    {"source_id": "SRC-STYLE-1", "kind": "design_reference", "title": "260806 Progress Meeting (형식 참고)", "verified": true}
+  ],
+  "evidence_ledger": [
+    {"claim_id": "C1", "text": "국소 온도를 nm 수준에서 재려면 분광 지표가 필요하다", "status": "textbook", "source_ids": []},
+    {"claim_id": "C2", "text": "펌프 세기가 커질수록 plasmon peak가 이동했다 (가상 예시)", "status": "observation", "source_ids": ["SRC-DATA-1"], "conditions": "가상 예시 조건"},
+    {"claim_id": "C3", "text": "plasmon peak 이동은 격자 팽창에 의한 것으로 보고되어 있다", "status": "literature_result", "source_ids": []},
+    {"claim_id": "C4", "text": "peak 이동이 온도 때문인지 대조 실험으로 확인해야 한다", "status": "plan", "source_ids": []}
+  ],
+  "assets": [
+    {"asset_id": "A1", "kind": "user_data_graph", "status": "available", "path": "sample-figure.png", "source_id": "SRC-DATA-1", "description": "펌프 세기별 EEL spectrum (가상 예시 그래프)"},
+    {"asset_id": "A2", "kind": "schematic", "status": "to_produce", "path": null, "source_id": null, "description": "펌프–프로브 EELS 측정 모식도", "production_spec": "4:3 슬라이드 왼쪽 60% 영역, 레이저·시료·분광기 순서, 장식 없이", "ai_generated": false}
+  ],
+  "slides": [
+    {"slide_id": "S01", "slide_number": 1, "section": "표지", "section_number": "", "slide_role": "title", "title": "EELS 기반 나노입자 온도 측정 (가상 예시)", "subtitle": "", "question": "무엇에 관한 발표인가?", "key_message": "플라즈몬 peak로 국소 온도를 잰다", "text_elements": [{"element_id": "t1", "role": "body", "text": "EELS 기반 나노입자 온도 측정"}, {"element_id": "t2", "role": "presenter", "text": "발표자 · 날짜"}], "claim_ids": [], "evidence_ids": [], "asset_ids": ["A1"], "references": [], "layout_spec": {"template": "title_with_image", "regions": [{"region_id": "r1", "kind": "text", "ref": "t1", "bounds": [0.6, 1.0, 8.8, 0.9]}, {"region_id": "r2", "kind": "figure", "ref": "A1", "bounds": [2.5, 2.2, 5.0, 3.6]}, {"region_id": "r3", "kind": "text", "ref": "t2", "bounds": [0.6, 6.3, 8.8, 0.5]}], "reading_order": ["r1", "r2", "r3"]}, "emphasis": [], "speaker_notes": "", "transition_from_previous": "발표 시작", "transition_to_next": "왜 국소 온도가 필요한지로 이어짐", "estimated_duration": 30, "missing_assets": [], "requirement_ids": ["REQ-001"], "delegated_tasks": []},
+    {"slide_id": "S02", "slide_number": 2, "section": "Introduction", "section_number": "1", "slide_role": "introduction", "title": "EELS Nanothermometry", "subtitle": "Background & limitation", "question": "왜 새로운 온도 측정이 필요한가?", "key_message": "nm 수준 국소 온도를 재는 지표가 필요하다", "text_elements": [{"element_id": "b1", "role": "bullet", "text": "광가열된 나노입자의 국소 온도는 직접 재기 어려움"}, {"element_id": "b2", "role": "bullet", "text": "기존 방법의 공간 분해능 한계 → 문헌 확인 필요"}], "claim_ids": ["C1", "C3"], "evidence_ids": [], "asset_ids": [], "references": [], "layout_spec": {"template": "text_with_callout", "regions": [{"region_id": "r1", "kind": "text", "ref": "b1", "bounds": [0.6, 1.5, 8.8, 0.8]}, {"region_id": "r2", "kind": "text", "ref": "b2", "bounds": [0.6, 2.4, 8.8, 0.8]}]}, "emphasis": [{"target": "b2", "what": "한계"}], "speaker_notes": "", "transition_from_previous": "표지에서 이어짐", "transition_to_next": "측정 방법 소개로 이어짐", "estimated_duration": 90, "missing_assets": [], "requirement_ids": ["REQ-001"], "delegated_tasks": []},
+    {"slide_id": "S03", "slide_number": 3, "section": "Approach", "section_number": "2", "slide_role": "method", "title": "EELS Nanothermometry", "subtitle": "Pump–probe EELS", "question": "어떻게 측정했나?", "key_message": "펌프로 가열하고 EEL spectrum으로 읽는다", "text_elements": [{"element_id": "e1", "role": "body", "runs": [{"text": "E"}, {"text": "p", "script": "subscript"}, {"text": " 이동을 온도 지표로 사용"}]}], "claim_ids": [], "evidence_ids": [], "asset_ids": ["A2"], "references": [], "layout_spec": {"template": "figure_left_text_right", "regions": [{"region_id": "r1", "kind": "figure", "ref": "A2", "bounds": [0.5, 1.4, 5.6, 4.6]}, {"region_id": "r2", "kind": "text", "ref": "e1", "bounds": [6.3, 1.6, 3.2, 1.2]}]}, "emphasis": [], "speaker_notes": "", "transition_from_previous": "필요성에서 이어짐", "transition_to_next": "측정 결과로 이어짐", "estimated_duration": 120, "missing_assets": [], "requirement_ids": ["REQ-001"], "delegated_tasks": []},
+    {"slide_id": "S04", "slide_number": 4, "section": "Evidence", "section_number": "2", "slide_role": "result", "title": "EELS Nanothermometry", "subtitle": "Pump-power dependence", "question": "펌프 세기에 따라 무엇이 바뀌나?", "key_message": "펌프 세기가 커질수록 peak가 이동함 (가상 예시)", "text_elements": [{"element_id": "o1", "role": "bullet", "text": "펌프 세기 증가 → plasmon peak 이동 관찰 (가상 예시)"}, {"element_id": "c1", "role": "callout", "text": "관찰: peak 이동 / 해석은 대조 실험 후"}], "claim_ids": ["C2"], "evidence_ids": ["SRC-DATA-1"], "asset_ids": ["A1"], "references": [], "layout_spec": {"template": "figure_top_text_bottom", "regions": [{"region_id": "r1", "kind": "figure", "ref": "A1", "bounds": [1.0, 1.3, 8.0, 4.0]}, {"region_id": "r2", "kind": "text", "ref": "o1", "bounds": [0.6, 5.5, 8.8, 0.6]}, {"region_id": "r3", "kind": "callout", "ref": "c1", "bounds": [2.0, 6.3, 6.0, 0.7]}]}, "emphasis": [{"target": "A1", "what": "peak 위치"}], "speaker_notes": "", "transition_from_previous": "방법에서 이어짐", "transition_to_next": "남은 확인 실험으로 이어짐", "estimated_duration": 180, "missing_assets": [], "requirement_ids": ["REQ-001"], "delegated_tasks": []},
+    {"slide_id": "S05", "slide_number": 5, "section": "Summary", "section_number": "3", "slide_role": "summary", "title": "Summary & Next Steps", "subtitle": "", "question": "무엇이 확인됐고 무엇이 남았나?", "key_message": "관찰은 확인, 온도 해석은 대조 실험 필요", "text_elements": [{"element_id": "s1", "role": "bullet", "text": "펌프 세기 의존 peak 이동 관찰"}, {"element_id": "s2", "role": "bullet", "text": "대조 실험으로 온도 기원 확인 예정"}], "claim_ids": ["C2", "C4"], "evidence_ids": ["SRC-DATA-1"], "asset_ids": [], "references": [], "layout_spec": {"template": "text_with_callout", "regions": [{"region_id": "r1", "kind": "text", "ref": "s1", "bounds": [0.6, 1.5, 8.8, 0.7]}, {"region_id": "r2", "kind": "text", "ref": "s2", "bounds": [0.6, 2.3, 8.8, 0.7]}]}, "emphasis": [], "speaker_notes": "", "transition_from_previous": "결과에서 이어짐", "transition_to_next": "", "estimated_duration": 120, "missing_assets": [], "requirement_ids": ["REQ-001"], "delegated_tasks": []}
+  ],
+  "pending_tasks": [],
+  "dependencies": [{"from": "S04", "to": "A1", "type": "uses_asset"}],
+  "assumptions": ["발표 시간 10분 중 질의응답은 별도로 가정", "가상 예시이므로 수치를 넣지 않음"],
+  "validation_results": {"checks": [{"check_id": "E01", "question": "발표 목적과 핵심 메시지가 명확한가?", "status": "pass"}]},
+  "revision_history": [],
+  "approval": {"status": "preview"}
+}
