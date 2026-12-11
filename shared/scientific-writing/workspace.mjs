@@ -4,7 +4,7 @@ export const roles={
  korean:{skill:'small-lab-korean-scientific-writer',member_id:'writing-1',label:'한국어 과학 원고 작성'},
  translator:{skill:'small-lab-scientific-english-translator',member_id:'writing-2',label:'학술 영어 번역'},
  reviewer:{skill:'small-lab-manuscript-reviewer',member_id:'writing-3',label:'원고 품질 검수'},
- references:{skill:'small-lab-reference-manager',member_id:'writing-4',label:'문헌·인용 관리'}
+ references:{skill:'small-lab-reference-manager',member_id:'literature-0',label:'문헌·인용 관리'}
 };
 const need=(value,message)=>{if(!value)throw Error(message);};
 const read=(s,kind,key)=>{const value=s.get(kind,key);need(value,kind+' not found: '+key);return value;};
