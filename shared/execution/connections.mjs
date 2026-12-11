@@ -7,7 +7,7 @@ import {fileURLToPath} from 'node:url';
 import {modelReasoning} from './reasoning.mjs';
 import {accounts,planModels} from './chatgpt-plan.mjs';
 
-export const executionRoles=['coordinator','reader','architect','references','writer','reviewer','presenter',...['writing-2','writing-4','figures-0','figures-1','figures-2','figures-3','presentation-0','presentation-1','presentation-2','experiment-0','experiment-1','experiment-2','computation-0','computation-1','computation-2','literature-0','literature-2','operations-0','operations-1','operations-2']];
+export const executionRoles=['coordinator','reader','architect','references','writer','reviewer','presenter','planner',...['writing-2','writing-4','figures-0','figures-1','figures-2','figures-3','presentation-0','presentation-1','presentation-2','experiment-0','experiment-1','experiment-2','computation-0','computation-1','computation-2','literature-0','literature-2','operations-0','operations-1','operations-2']];
 const allowedBackends=new Set(['codex-cli','chatgpt-plan','claude-code']);
 const exists=async p=>{try{return (await fs.stat(p)).isFile();}catch{return false;}};
 
