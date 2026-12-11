@@ -15,18 +15,19 @@ namespace SmallLab {
 public class ChatBar : Panel {
  readonly Func<string> Root;readonly RichTextBox Log;readonly TextBox Input;readonly Button Send,Details,Fold;
  TableLayoutPanel Grid;FlowLayoutPanel Chips;Button Attach;readonly List<string> Pending=new List<string>();[System.Runtime.InteropServices.DllImport("user32.dll",CharSet=System.Runtime.InteropServices.CharSet.Unicode)] static extern IntPtr SendMessage(IntPtr h,int msg,IntPtr w,string l);
- ExecutionWindow Current;bool Busy,Expanded=true;string LastProgress="",LastHtml="";
+ ExecutionWindow Current;bool Busy,Expanded=true;string LastProgress="",LastHtml="",LastPptx="";Button OpenPpt;Panel head;Action LayoutHead=()=>{};
  static readonly Color Ink=Color.FromArgb(38,52,47),Soft=Color.FromArgb(122,135,127),Green=Color.FromArgb(46,111,90),Boss=Color.FromArgb(151,113,59);
  const int OpenHeight=232,ClosedHeight=108;
 
  public ChatBar(Func<string> root){
   Root=root;Dock=DockStyle.Bottom;Height=OpenHeight;BackColor=Color.FromArgb(244,247,243);Padding=new Padding(12,6,12,8);
-  var head=new Panel{Dock=DockStyle.Top,Height=34};
+  head=new Panel{Dock=DockStyle.Top,Height=34};
   head.Controls.Add(new Label{Text="총괄자에게 지시",Left=0,Top=5,Width=120,Height=20,Font=new Font("Malgun Gothic",9.5f,FontStyle.Bold),ForeColor=Ink});
   var hint=new Label{Text="입력하면 총괄자가 필요한 팀에 나눠 맡깁니다. 담당자별 AI는 AI 연결 › 직원별 AI · 모델 고르기 설정을 따릅니다.",Left=122,Top=6,Width=640,Height=18,ForeColor=Soft,AutoEllipsis=true};head.Controls.Add(hint);
   Fold=new Button{Text="접기",Width=70,Height=28,Top=2,ForeColor=Ink,Anchor=AnchorStyles.Top|AnchorStyles.Right,FlatStyle=FlatStyle.Flat,BackColor=Color.White};Fold.Click+=(s,e)=>SetExpanded(!Expanded);
   Details=new Button{Text="실행 창 열기",Width=110,Height=28,Top=2,ForeColor=Ink,Anchor=AnchorStyles.Top|AnchorStyles.Right,FlatStyle=FlatStyle.Flat,BackColor=Color.White,Enabled=false};Details.Click+=(s,e)=>OpenDetails();
-  head.Controls.Add(Fold);head.Controls.Add(Details);head.Resize+=(s,e)=>{Fold.Left=head.Width-Fold.Width;Details.Left=Fold.Left-Details.Width-6;hint.Width=Math.Max(50,Details.Left-hint.Left-10);};Fold.BringToFront();Details.BringToFront();
+  OpenPpt=new Button{Text="PPT 열기",Width=90,Height=28,Top=2,ForeColor=Color.White,BackColor=Green,Anchor=AnchorStyles.Top|AnchorStyles.Right,FlatStyle=FlatStyle.Flat,Visible=false};OpenPpt.Click+=(s,e)=>{try{if(File.Exists(LastPptx))System.Diagnostics.Process.Start(new System.Diagnostics.ProcessStartInfo(LastPptx){UseShellExecute=true});}catch(Exception ex){Say("총괄자","PPT 파일을 열지 못했습니다: "+ex.Message,Soft);}};
+  head.Controls.Add(Fold);head.Controls.Add(Details);head.Controls.Add(OpenPpt);LayoutHead=()=>{Fold.Left=head.Width-Fold.Width;Details.Left=Fold.Left-Details.Width-6;OpenPpt.Left=Details.Left-OpenPpt.Width-6;int right=OpenPpt.Visible?OpenPpt.Left:Details.Left;hint.Width=Math.Max(50,right-hint.Left-10);};head.Resize+=(s,e)=>LayoutHead();Fold.BringToFront();Details.BringToFront();OpenPpt.BringToFront();
   // 입력칸이 화면 배율과 상관없이 항상 보이도록 표 레이아웃으로 고정한다: 머리줄 / 대화 기록 / 입력줄.
   var row=new Panel{Dock=DockStyle.Fill,Margin=new Padding(0),Padding=new Padding(0,6,0,0)};
   Send=new Button{Text="보내기",Dock=DockStyle.Right,Width=96,FlatStyle=FlatStyle.Flat,BackColor=Green,ForeColor=Color.White};Send.Click+=(s,e)=>Submit();
@@ -109,7 +110,8 @@ public class ChatBar : Panel {
    if(Current!=null&&!Current.IsDisposed&&!Current.Visible)Current.Dispose();
    Current=new ExecutionWindow(Root());LastProgress="";LastHtml="";
    Current.Progress+=msg=>{if(msg==LastProgress)return;LastProgress=msg;Say("총괄자 · 진행",msg,Soft);};
-   Current.Finished+=(result,html)=>{var host=FindForm() as Main;if(host!=null){host.ChatSince=null;if(host.Floor!=null)host.Floor.Say("manager",(result??"").Contains("[총괄자 메모]")||(result??"").StartsWith("총괄자가 담당자에게")?"확인할 게 있어요! 채팅을 봐 주세요":"보고드립니다!",80);}Busy=false;Send.Enabled=true;LastHtml=html??"";string t=(result??"").Trim();if(t.Length>4000)t=t.Substring(0,4000)+"\n… (전체 결과는 '실행 창 열기'에서 확인)";Say("총괄자",t.Length>0?t:"작업을 마쳤습니다.",Boss);if(LastHtml.Length>0&&File.Exists(LastHtml))Say("총괄자","보고서 파일: "+LastHtml+"  ('실행 창 열기' › 결과 HTML 열기)",Soft);};
+   Current.Finished+=(result,html)=>{var host=FindForm() as Main;if(host!=null){host.ChatSince=null;if(host.Floor!=null)host.Floor.Say("manager",(result??"").Contains("[총괄자 메모]")||(result??"").StartsWith("총괄자가 담당자에게")?"확인할 게 있어요! 채팅을 봐 주세요":"보고드립니다!",80);}Busy=false;Send.Enabled=true;LastHtml=html??"";string t=(result??"").Trim();if(t.Length>4000)t=t.Substring(0,4000)+"\n… (전체 결과는 '실행 창 열기'에서 확인)";Say("총괄자",t.Length>0?t:"작업을 마쳤습니다.",Boss);if(LastHtml.Length>0&&File.Exists(LastHtml))Say("총괄자","보고서 파일: "+LastHtml+"  ('실행 창 열기' › 결과 HTML 열기)",Soft);
+    LastPptx=Current!=null?Current.ResultPptx??"":"";bool deck=LastPptx.Length>0&&File.Exists(LastPptx);OpenPpt.Visible=deck;if(deck){Say("총괄자","PPT 파일이 준비됐어요: "+LastPptx+"  (위의 'PPT 열기' 버튼)",Boss);LayoutHead();}};
    Current.FormClosing+=(s,e)=>{if(Busy&&e.CloseReason==CloseReason.UserClosing){e.Cancel=true;Current.Hide();}};
    Busy=true;Send.Enabled=false;Details.Enabled=true;
    Say("총괄자","지시를 받았습니다. 연결된 AI를 확인한 뒤 팀에 배정할게요.",Boss);

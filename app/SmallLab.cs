@@ -226,8 +226,8 @@ public class Main:Form {
  // 채팅으로 지시가 들어와 총괄자가 배정안을 만드는 동안(아직 실행 기록이 없을 때)에도 총괄자가 일하는 모습을 보이게 한다.
  public DateTime? ChatSince;
  public PipelineView Pipeline;
- static string RoleLine(string id){switch(id){case "literature-1":return "첨부 자료 읽고 핵심 정리함";case "writing-0":return "글 구성·목차 설계함";case "writing-4":case "literature-0":return "참고문헌 찾아 정리함";case "writing-1":return "본문 초안 작성함";case "writing-2":return "영어로 옮김";case "writing-3":return "요구사항 대비 검토함";default:return "맡은 업무 처리함";}}
- static readonly string[] FlowOrder={"literature-1","literature-0","writing-0","writing-4","writing-1","writing-2"};
+ static string RoleLine(string id){switch(id){case "literature-1":return "첨부 자료 읽고 핵심 정리함";case "writing-0":return "글 구성·목차 설계함";case "writing-4":case "literature-0":return "참고문헌 찾아 정리함";case "writing-1":return "본문 초안 작성함";case "writing-2":return "영어로 옮김";case "writing-3":return "요구사항 대비 검토함";case "presentation-1":return "슬라이드 구성해 PPT 파일 만듦";default:return "맡은 업무 처리함";}}
+ static readonly string[] FlowOrder={"literature-1","literature-0","writing-0","writing-4","writing-1","writing-2","presentation-1"};
  public void UpdatePipeline(){if(Pipeline==null)return;Pipeline.Tick=Floor.Tick;DateTime upd;
   bool fresh=Collaboration!=null&&Collaboration.members!=null&&DateTime.TryParse(Collaboration.updated_at,null,System.Globalization.DateTimeStyles.AdjustToUniversal|System.Globalization.DateTimeStyles.AssumeUniversal,out upd)&&(!ChatSince.HasValue||upd>=ChatSince.Value);
   var manager=Data.Members.FirstOrDefault(a=>a.Id=="manager");string managerName=manager!=null&&manager.Active?manager.Name:"총괄자";
