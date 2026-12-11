@@ -125,7 +125,14 @@ Function OutputPageLeave
   Delete "$OutputDir\.write-test"
 FunctionEnd
 
+!macro StopRunningSmallLab
+  ; 설치 폴더에서 실행 중인 Small Lab과 그 node.exe를 닫아야 파일을 바꿀 수 있다.
+  nsExec::Exec `powershell.exe -NoProfile -ExecutionPolicy Bypass -Command "Get-Process SmallLab,node -ErrorAction SilentlyContinue | Where-Object { $$_.Path -and $$_.Path.StartsWith('$INSTDIR\', [StringComparison]::OrdinalIgnoreCase) } | Stop-Process -Force; Start-Sleep -Milliseconds 800"`
+  Pop $0
+!macroend
+
 Section "Small Lab" SecMain
+  !insertmacro StopRunningSmallLab
   ; Program files are replaced on every install; Library and .small-lab-runs (work records, settings) are never touched here.
   RMDir /r "$INSTDIR\skills"
   RMDir /r "$INSTDIR\shared"
@@ -178,6 +185,7 @@ Section "Small Lab" SecMain
 SectionEnd
 
 Section "Uninstall"
+  !insertmacro StopRunningSmallLab
   Delete "$INSTDIR\SmallLab.exe"
   Delete "$INSTDIR\self-test.txt"
   Delete "$INSTDIR\library-test.txt"
