@@ -15,7 +15,7 @@ namespace SmallLab {
 public class ChatBar : Panel {
  readonly Func<string> Root;readonly RichTextBox Log;readonly TextBox Input;readonly Button Send,Details,Fold;
  TableLayoutPanel Grid;FlowLayoutPanel Chips;Button Attach;readonly List<string> Pending=new List<string>();[System.Runtime.InteropServices.DllImport("user32.dll",CharSet=System.Runtime.InteropServices.CharSet.Unicode)] static extern IntPtr SendMessage(IntPtr h,int msg,IntPtr w,string l);
- ExecutionWindow Current;bool Busy,Expanded=true;string LastProgress="",LastHtml="",LastPptx="";Button OpenPpt;Panel head;Action LayoutHead=()=>{};
+ ExecutionWindow Current;bool Busy,Expanded=true;string LastProgress="",LastHtml="",LastPptx="",LastStoryboard="",PendingPlan="";Button OpenPpt,OpenStory,Approve;Panel head;Action LayoutHead=()=>{};
  static readonly Color Ink=Color.FromArgb(38,52,47),Soft=Color.FromArgb(122,135,127),Green=Color.FromArgb(46,111,90),Boss=Color.FromArgb(151,113,59);
  const int OpenHeight=232,ClosedHeight=108;
 
@@ -27,7 +27,10 @@ public class ChatBar : Panel {
   Fold=new Button{Text="접기",Width=70,Height=28,Top=2,ForeColor=Ink,Anchor=AnchorStyles.Top|AnchorStyles.Right,FlatStyle=FlatStyle.Flat,BackColor=Color.White};Fold.Click+=(s,e)=>SetExpanded(!Expanded);
   Details=new Button{Text="실행 창 열기",Width=110,Height=28,Top=2,ForeColor=Ink,Anchor=AnchorStyles.Top|AnchorStyles.Right,FlatStyle=FlatStyle.Flat,BackColor=Color.White,Enabled=false};Details.Click+=(s,e)=>OpenDetails();
   OpenPpt=new Button{Text="PPT 열기",Width=90,Height=28,Top=2,ForeColor=Color.White,BackColor=Green,Anchor=AnchorStyles.Top|AnchorStyles.Right,FlatStyle=FlatStyle.Flat,Visible=false};OpenPpt.Click+=(s,e)=>{try{if(File.Exists(LastPptx))System.Diagnostics.Process.Start(new System.Diagnostics.ProcessStartInfo(LastPptx){UseShellExecute=true});}catch(Exception ex){Say("총괄자","PPT 파일을 열지 못했습니다: "+ex.Message,Soft);}};
-  head.Controls.Add(Fold);head.Controls.Add(Details);head.Controls.Add(OpenPpt);LayoutHead=()=>{Fold.Left=head.Width-Fold.Width;Details.Left=Fold.Left-Details.Width-6;OpenPpt.Left=Details.Left-OpenPpt.Width-6;int right=OpenPpt.Visible?OpenPpt.Left:Details.Left;hint.Width=Math.Max(50,right-hint.Left-10);};head.Resize+=(s,e)=>LayoutHead();Fold.BringToFront();Details.BringToFront();OpenPpt.BringToFront();
+  // 콘티(PPT Planner) 미리보기: 열어 보고, 승인하면 PPT를 만든다. 승인 전에 보낸 채팅은 같은 콘티의 수정 요청이 된다.
+  OpenStory=new Button{Text="콘티 열기",Width=86,Height=28,Top=2,Anchor=AnchorStyles.Top|AnchorStyles.Right,FlatStyle=FlatStyle.Flat,Visible=false};OpenStory.Click+=(s,e)=>{try{if(File.Exists(LastStoryboard))System.Diagnostics.Process.Start(new System.Diagnostics.ProcessStartInfo(LastStoryboard){UseShellExecute=true});}catch(Exception ex){Say("총괄자","콘티를 열지 못했습니다: "+ex.Message,Soft);}};
+  Approve=new Button{Text="승인하고 PPT 만들기",Width=150,Height=28,Top=2,ForeColor=Color.White,BackColor=Boss,Anchor=AnchorStyles.Top|AnchorStyles.Right,FlatStyle=FlatStyle.Flat,Visible=false};Approve.Click+=(s,e)=>{if(Busy||!File.Exists(PendingPlan))return;string plan=PendingPlan;PendingPlan="";Approve.Visible=false;LayoutHead();Say("나","콘티 승인: PPT 만들기",Ink);Start("콘티 승인: PPT 만들기 ("+Path.GetFileName(Path.GetDirectoryName(plan))+")",new Dictionary<string,object>{{"approved_deck_plan",plan}});};
+  head.Controls.Add(Fold);head.Controls.Add(Details);head.Controls.Add(OpenPpt);head.Controls.Add(OpenStory);head.Controls.Add(Approve);LayoutHead=()=>{Fold.Left=head.Width-Fold.Width;Details.Left=Fold.Left-Details.Width-6;int right=Details.Left;foreach(var b in new[]{OpenPpt,OpenStory,Approve})if(b.Visible){b.Left=right-b.Width-6;right=b.Left;}hint.Width=Math.Max(50,right-hint.Left-10);};head.Resize+=(s,e)=>LayoutHead();Fold.BringToFront();Details.BringToFront();OpenPpt.BringToFront();OpenStory.BringToFront();Approve.BringToFront();
   // 입력칸이 화면 배율과 상관없이 항상 보이도록 표 레이아웃으로 고정한다: 머리줄 / 대화 기록 / 입력줄.
   var row=new Panel{Dock=DockStyle.Fill,Margin=new Padding(0),Padding=new Padding(0,6,0,0)};
   Send=new Button{Text="보내기",Dock=DockStyle.Right,Width=96,FlatStyle=FlatStyle.Flat,BackColor=Green,ForeColor=Color.White};Send.Click+=(s,e)=>Submit();
@@ -105,14 +108,18 @@ public class ChatBar : Panel {
    return;}
   Start(text);
  }
- void Start(string text){
+ void Start(string text,Dictionary<string,object> extra=null){
   try{
    if(Current!=null&&!Current.IsDisposed&&!Current.Visible)Current.Dispose();
    Current=new ExecutionWindow(Root());LastProgress="";LastHtml="";
+   if(extra!=null)foreach(var kv in extra)Current.ExtraInput[kv.Key]=kv.Value;
+   else if(PendingPlan.Length>0&&File.Exists(PendingPlan)){Current.ExtraInput["previous_deck_plan"]=PendingPlan;Say("총괄자","승인 전 콘티가 있어서, 이 지시는 그 콘티의 수정 요청으로 처리할게요.",Soft);}
    Current.Progress+=msg=>{if(msg==LastProgress)return;LastProgress=msg;Say("총괄자 · 진행",msg,Soft);};
    Current.Finished+=(result,html)=>{var host=FindForm() as Main;if(host!=null){host.ChatSince=null;if(host.Floor!=null)host.Floor.Say("manager",(result??"").Contains("[총괄자 메모]")||(result??"").StartsWith("총괄자가 담당자에게")?"확인할 게 있어요! 채팅을 봐 주세요":"보고드립니다!",80);}Busy=false;Send.Enabled=true;LastHtml=html??"";string t=(result??"").Trim();if(t.Length>4000)t=t.Substring(0,4000)+"\n… (전체 결과는 '실행 창 열기'에서 확인)";Say("총괄자",t.Length>0?t:"작업을 마쳤습니다.",Boss);if(LastHtml.Length>0&&File.Exists(LastHtml))Say("총괄자","보고서 파일: "+LastHtml+"  ('실행 창 열기' › 결과 HTML 열기)",Soft);
-    LastPptx=Current!=null?Current.ResultPptx??"":"";bool deck=LastPptx.Length>0&&File.Exists(LastPptx);OpenPpt.Visible=deck;if(deck){Say("총괄자","PPT 파일이 준비됐어요: "+LastPptx+"  (위의 'PPT 열기' 버튼)",Boss);LayoutHead();}};
-   Current.FormClosing+=(s,e)=>{if(Busy&&e.CloseReason==CloseReason.UserClosing){e.Cancel=true;Current.Hide();}};
+    LastPptx=Current!=null?Current.ResultPptx??"":"";bool deck=LastPptx.Length>0&&File.Exists(LastPptx);OpenPpt.Visible=deck;if(deck){Say("총괄자","PPT 파일이 준비됐어요: "+LastPptx+"  (위의 'PPT 열기' 버튼)",Boss);LayoutHead();}
+    LastStoryboard=Current!=null?Current.ResultStoryboard??"":"";bool story=LastStoryboard.Length>0&&File.Exists(LastStoryboard);OpenStory.Visible=story;string planFile=Current!=null?Current.ResultDeckPlan??"":"";if(Current!=null&&Current.ResultPlanPreview&&File.Exists(planFile)){PendingPlan=planFile;Approve.Visible=true;Say("총괄자","콘티가 준비됐어요. 위의 '콘티 열기'로 확인하고, 괜찮으면 '승인하고 PPT 만들기'를 눌러 주세요. 고칠 점은 그냥 채팅으로 보내면 같은 콘티를 고칩니다.",Boss);}else if(!deck){Approve.Visible=false;}if(deck)PendingPlan="";LayoutHead();};
+   // 실행 창을 닫아도 없애지 않고 숨긴다(작업이 끝난 뒤에도 "실행 창 열기"로 다시 볼 수 있게).
+   Current.FormClosing+=(s,e)=>{if(e.CloseReason==CloseReason.UserClosing){e.Cancel=true;((Form)s).Hide();}};
    Busy=true;Send.Enabled=false;Details.Enabled=true;
    Say("총괄자","지시를 받았습니다. 연결된 AI를 확인한 뒤 팀에 배정할게요.",Boss);
    var main=FindForm() as Main;if(main!=null){main.ChatSince=DateTime.UtcNow;if(main.Floor!=null)main.Floor.Say("manager","알겠습니다! 확인해 볼게요",50);}

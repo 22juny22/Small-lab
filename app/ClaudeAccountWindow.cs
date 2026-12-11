@@ -33,7 +33,7 @@ public class ClaudeAccountWindow : Form {
   Usage=Btn("claude.ai에서 사용량 자세히 보기",20,268,275,32,false);Usage.Click+=(s,e)=>OpenUrl("https://claude.ai/settings/usage");
   OpenModes=Btn("담당자 AI를 Claude로 바꾸기…",310,268,275,32,true);OpenModes.Click+=(s,e)=>{var o=Owner;Close();var w=new ExecutionWindow(root,"modes");if(o!=null)w.Show(o);else w.Show();};
   Refresh=Btn("상태 다시 확인",310,272,275,32,false);Refresh.Click+=(s,e)=>Check();
-  Foot=new Label{Left=20,Top=352,Width=570,Height=34,ForeColor=Soft,Font=new Font("Malgun Gothic",8)};Add(Foot);Gauge=new UsageGauge{Left=310,Top=312,Width=290,Dark=false,Visible=false};Add(Gauge);
+  Foot=new Label{Left=20,Top=352,Width=570,Height=34,ForeColor=Soft,Font=new Font("Malgun Gothic",8)};Add(Foot);Gauge=new UsageGauge{Left=310,Top=306,Width=290,Height=44,Dark=false,Visible=false};Add(Gauge);
   Arrange("checking");
   Watch=new Timer{Interval=1500};Watch.Tick+=(s,e)=>{if(LoginProcess!=null&&LoginProcess.HasExited){LoginProcess=null;Watch.Stop();Check();}if(InstallProcess!=null&&InstallProcess.HasExited){InstallProcess=null;Watch.Stop();Check();}};
   Shown+=(s,e)=>Check();

@@ -31,6 +31,8 @@ public class UsageGauge : Control {
  protected override void OnPaint(PaintEventArgs e){
   var g=e.Graphics;g.SmoothingMode=SmoothingMode.AntiAlias;Color ink=Dark?Color.FromArgb(226,238,229):Color.FromArgb(38,52,47),soft=Dark?Color.FromArgb(160,190,176):Color.FromArgb(122,135,127);
   using(var f=new Font("Malgun Gothic",8.5f,FontStyle.Bold))using(var b=new SolidBrush(ink))g.DrawString("Claude",f,b,0,4);
+  // 폭이 좁으면(계정 창 등) 5시간·이번 주를 두 줄로 나눠 칸 밖으로 튀어나가지 않게 한다.
+  if(Width<400){float x1=56;Battery(g,ref x1,"5시간",FiveHour,FiveReset,ink,soft,true);g.TranslateTransform(0,21);float x2=56;Battery(g,ref x2,"이번 주",SevenDay,SevenReset,ink,soft,false);g.ResetTransform();if(!FiveHour.HasValue&&!SevenDay.HasValue)using(var f=new Font("Malgun Gothic",7.5f))using(var b=new SolidBrush(soft))g.DrawString("첫 작업 후 표시",f,b,0,23);return;}
   float x=56;Battery(g,ref x,"5시간",FiveHour,FiveReset,ink,soft,true);x+=14;Battery(g,ref x,"이번 주",SevenDay,SevenReset,ink,soft,false);
   using(var f=new Font("Malgun Gothic",7.5f))using(var b=new SolidBrush(soft))g.DrawString(FiveHour.HasValue||SevenDay.HasValue?Note:"첫 작업 후 남은 양이 표시됩니다"+(Note.Length>0?" · "+Note:""),f,b,0,23);
  }

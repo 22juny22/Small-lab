@@ -96,7 +96,7 @@ public class Office : Control {
  }
  PointF WanderOffset(Member member){PointF result;return Wander.TryGetValue(member.Id,out result)?result:new PointF(0,0);}
  void Member(Graphics g,Member m,float x,float y,Color shirt,bool busy,bool tired){
-  if(CarryId==m.Id){CarriedPerson(g,CarryPos.X,CarryPos.Y+26,shirt);PersonHits[m.Id]=new RectangleF(CarryPos.X-18,CarryPos.Y-10,36,52);DrawBubble(g,m.Id,CarryPos.X,CarryPos.Y-22);return;}
+  if(CarryId==m.Id){var cp=CarryPos;DeferredPeople.Add(()=>CarriedPerson(g,cp.X,cp.Y+26,shirt));PersonHits[m.Id]=new RectangleF(CarryPos.X-18,CarryPos.Y-10,36,52);QueueBubble(m.Id,CarryPos.X,CarryPos.Y-22);return;}
   string prev;PrevStatus.TryGetValue(m.Id,out prev);if(prev!=m.Status&&(prev!=null||(Tick>20&&m.Status!="idle"))){Say(m.Id,StatusLine(m));}PrevStatus[m.Id]=m.Status;
   PointF cur;if(!Cur.TryGetValue(m.Id,out cur)){cur=new PointF(x,y);}
   bool dizzy=false;if(Dropped.ContainsKey(m.Id)){int since=Tick-DropTick[m.Id];if(since<25){dizzy=true;}else Dropped.Remove(m.Id);}
@@ -108,13 +108,19 @@ public class Office : Control {
   bool rushing=busy||m.Status=="waiting";float speed=rushing?Math.Max(9f,left/28f):left>120?4.5f:2.2f;bool moving=!dizzy&&d>1.5f;
   if(moving){float budget=speed;while(budget>0&&path.Count>0){PointF t=path[0];float dd=Dist(cur,t);if(dd<=budget){cur=t;budget-=dd;if(path.Count>1)path.RemoveAt(0);else break;}else{cur=new PointF(cur.X+(t.X-cur.X)/dd*budget,cur.Y+(t.Y-cur.Y)/dd*budget);budget=0;}}}
   else if(!dizzy&&path.Count<=1)cur=goal;Cur[m.Id]=cur;
-  if(dizzy){Person(g,cur.X,cur.Y,shirt,busy,tired);Dizzy(g,cur.X,cur.Y);}
-  else if(moving)Walking(g,cur.X,cur.Y,shirt,dx,rushing,m.Id.GetHashCode(),tired);
-  else if(busy&&m.Location=="desk")SeatedBack(g,cur.X,cur.Y,shirt,m.Id.GetHashCode());
-  else Person(g,cur.X,cur.Y,shirt,busy,tired);
-  if(rushing&&moving&&Tick%6<3)using(var b=new SolidBrush(Color.FromArgb(120,190,235)))g.FillEllipse(b,cur.X+(dx>0?-16:12),cur.Y-18,4,6);
-  PersonHits[m.Id]=new RectangleF(cur.X-16,cur.Y-24,34,50);DrawBubble(g,m.Id,cur.X,cur.Y-28);
+  var c=cur;float ddx=dx;bool mv=moving,dz=dizzy;
+  Action draw=()=>{
+  if(dz){Person(g,c.X,c.Y,shirt,busy,tired);Dizzy(g,c.X,c.Y);}
+  else if(mv)Walking(g,c.X,c.Y,shirt,ddx,rushing,m.Id.GetHashCode(),tired);
+  else if(busy&&m.Location=="desk")SeatedBack(g,c.X,c.Y,shirt,m.Id.GetHashCode());
+  else Person(g,c.X,c.Y,shirt,busy,tired);
+  if(rushing&&mv&&Tick%6<3)using(var b=new SolidBrush(Color.FromArgb(120,190,235)))g.FillEllipse(b,c.X+(ddx>0?-16:12),c.Y-18,4,6);};
+  PersonHits[m.Id]=new RectangleF(cur.X-16,cur.Y-24,34,50);QueueBubble(m.Id,cur.X,cur.Y-28);
+  // 자기 방 밖(복도·휴게실·다른 방)에 있는 사람은 모든 방과 가구를 그린 뒤에 그린다. 그래야 휴게실 소파 등에 가려지지 않는다.
+  int zone=ZoneOf(cur);bool home=m.Location=="desk"&&zone>=0&&Rooms[zone].Name==m.Team;
+  if(home)draw();else DeferredPeople.Add(()=>{draw();if(m.Location=="desk"&&CarryId!=m.Id)Text(g,m.Name,c.X-27,c.Y+29,8,Color.FromArgb(43,77,70));});
  }
+ readonly List<Action> DeferredPeople=new List<Action>();
  // 왼쪽 위 진행 표시: 지시를 분석 중이거나 실행 기록이 진행 중이면 "작업 중…"을 띄운다. 다음 줄의 시작 높이를 돌려준다.
  float WorkBadge(Graphics g){string text=Host.WorkStatusText();if(text==null)return 10;string dots=new string('.',1+(Tick/4)%3);text=text+dots;
   using(var f=new Font("Malgun Gothic",9.5f,FontStyle.Bold)){var size=g.MeasureString(text+"..",f);var box=new RectangleF(10,10,size.Width+30,30);
@@ -122,6 +128,10 @@ public class Office : Control {
    using(var b=new SolidBrush(Color.White))g.DrawString(text,f,b,box.X+22,box.Y+6);return box.Bottom+6;}}
  static string StatusLine(Member m){string task=(m.Task??"").Trim();if(task.StartsWith("총괄: "))task=task.Substring(4);if(task.Length>16)task=task.Substring(0,16)+"…";
   switch(m.Status){case "working":return m.Id=="manager"?"업무 분석 중!":task.Length>0?task+" 시작!":"바로 할게요!";case "waiting":return "제 차례 기다려요";case "done":return "다 했어요!";case "blocked":return "확인할 게 있어요!";case "disconnected":return "연결이 끊겼어요";default:return null;}}
+ // 말풍선은 사람·책상을 모두 그린 뒤 맨 위에 그린다(책상에 가려지지 않게).
+ readonly List<Tuple<string,float,float>> PendingBubbles=new List<Tuple<string,float,float>>();
+ void QueueBubble(string id,float x,float y){PendingBubbles.Add(Tuple.Create(id,x,y));}
+ void FlushBubbles(Graphics g){foreach(var b in PendingBubbles)DrawBubble(g,b.Item1,b.Item2,b.Item3);PendingBubbles.Clear();}
  void DrawBubble(Graphics g,string id,float x,float y){Tuple<string,int> b;if(!Bubbles.TryGetValue(id,out b))return;if(Tick>b.Item2){Bubbles.Remove(id);return;}
   using(var f=new Font("Malgun Gothic",7.5f,FontStyle.Bold)){var size=g.MeasureString(b.Item1,f);float w=size.Width+12,h=size.Height+6,left=x-w/2,top=y-h-8;
    using(var path=new GraphicsPath()){float r=6;path.AddArc(left,top,r*2,r*2,180,90);path.AddArc(left+w-r*2,top,r*2,r*2,270,90);path.AddArc(left+w-r*2,top+h-r*2,r*2,r*2,0,90);path.AddArc(left,top+h-r*2,r*2,r*2,90,90);path.CloseFigure();
@@ -213,7 +223,7 @@ public class Office : Control {
   else{int slot=roomOccupancy.ContainsKey(m.Location)?roomOccupancy[m.Location]:0;roomOccupancy[m.Location]=slot+1;if(m.Location=="break"){x=target.Rect.X+70+(slot%10)*104;y=target.Rect.Y+92+(slot/10)*44;}else{x=target.Rect.X+80+(slot%3)*74;y=target.Rect.Y+95+(slot/3)*55;}}
   var wander=WanderOffset(m);x+=wander.X;y+=wander.Y;Member(g,m,x,y,Color.FromArgb(61,129,118),m.Status=="working",Host.IsTired(m.Id));PointF at;if(CarryId!=m.Id&&!Dropped.ContainsKey(m.Id)&&Cur.TryGetValue(m.Id,out at))Text(g,m.Name,at.X-27,at.Y+29,8,Color.FromArgb(43,77,70));}
  
- g.ResetTransform();float hintTop=WorkBadge(g);{const string hint="드래그: 이동   ·   휠: 확대/축소   ·   복도 더블클릭: 처음 화면";using(var hf=new Font("Malgun Gothic",8)){var hs=g.MeasureString(hint,hf);var box=new RectangleF(10,hintTop,hs.Width+16,Math.Max(24,hs.Height+8));using(var hb=new SolidBrush(Color.FromArgb(205,250,251,248)))g.FillRectangle(hb,box);using(var hp=new Pen(Color.FromArgb(120,190,204,196)))g.DrawRectangle(hp,box.X,box.Y,box.Width,box.Height);using(var tb=new SolidBrush(Color.FromArgb(70,90,86)))g.DrawString(hint,hf,tb,new RectangleF(box.X+8,box.Y,box.Width-8,box.Height),new StringFormat{LineAlignment=StringAlignment.Center});}}
+ foreach(var d in DeferredPeople)d();DeferredPeople.Clear();FlushBubbles(g);g.ResetTransform();float hintTop=WorkBadge(g);{const string hint="드래그: 이동   ·   휠: 확대/축소   ·   복도 더블클릭: 처음 화면";using(var hf=new Font("Malgun Gothic",8)){var hs=g.MeasureString(hint,hf);var box=new RectangleF(10,hintTop,hs.Width+16,Math.Max(24,hs.Height+8));using(var hb=new SolidBrush(Color.FromArgb(205,250,251,248)))g.FillRectangle(hb,box);using(var hp=new Pen(Color.FromArgb(120,190,204,196)))g.DrawRectangle(hp,box.X,box.Y,box.Width,box.Height);using(var tb=new SolidBrush(Color.FromArgb(70,90,86)))g.DrawString(hint,hf,tb,new RectangleF(box.X+8,box.Y,box.Width-8,box.Height),new StringFormat{LineAlignment=StringAlignment.Center});}}
  }
 }
 public class Main:Form {
@@ -226,8 +236,8 @@ public class Main:Form {
  // 채팅으로 지시가 들어와 총괄자가 배정안을 만드는 동안(아직 실행 기록이 없을 때)에도 총괄자가 일하는 모습을 보이게 한다.
  public DateTime? ChatSince;
  public PipelineView Pipeline;
- static string RoleLine(string id){switch(id){case "literature-1":return "첨부 자료 읽고 핵심 정리함";case "writing-0":return "글 구성·목차 설계함";case "writing-4":case "literature-0":return "참고문헌 찾아 정리함";case "writing-1":return "본문 초안 작성함";case "writing-2":return "영어로 옮김";case "writing-3":return "요구사항 대비 검토함";case "presentation-1":return "슬라이드 구성해 PPT 파일 만듦";default:return "맡은 업무 처리함";}}
- static readonly string[] FlowOrder={"literature-1","literature-0","writing-0","writing-4","writing-1","writing-2","presentation-1"};
+ static string RoleLine(string id){switch(id){case "literature-1":return "첨부 자료 읽고 핵심 정리함";case "writing-0":return "글 구성·목차 설계함";case "literature-0":return "참고문헌 찾아 검증함";case "writing-4":return "글쓰기 단계 점검함";case "writing-1":return "본문 초안 작성함";case "writing-2":return "영어로 옮김";case "writing-3":return "요구사항 대비 검토함";case "presentation-0":return "발표 흐름·콘티 설계함";case "presentation-1":return "콘티대로 PPT 파일 만듦";default:return "맡은 업무 처리함";}}
+ static readonly string[] FlowOrder={"literature-1","literature-0","writing-0","writing-4","writing-1","writing-2","presentation-0","presentation-1"};
  public void UpdatePipeline(){if(Pipeline==null)return;Pipeline.Tick=Floor.Tick;DateTime upd;
   bool fresh=Collaboration!=null&&Collaboration.members!=null&&DateTime.TryParse(Collaboration.updated_at,null,System.Globalization.DateTimeStyles.AdjustToUniversal|System.Globalization.DateTimeStyles.AssumeUniversal,out upd)&&(!ChatSince.HasValue||upd>=ChatSince.Value);
   var manager=Data.Members.FirstOrDefault(a=>a.Id=="manager");string managerName=manager!=null&&manager.Active?manager.Name:"총괄자";
@@ -294,7 +304,13 @@ MainMenuStrip=menu;Controls.Add(menu); Panel top=new Panel{Dock=DockStyle.Top,He
  ComboBox ComboAt(int x,int y,int w,string[] values){var c=new ComboBox{Left=x,Top=y,Width=w,DropDownStyle=ComboBoxStyle.DropDownList};c.Items.AddRange(values.Select(StateLabel).ToArray());Side.Controls.Add(c);return c;}
  Button ButtonAt(string text,int x,int y,int w,int h){var b=new Button{Text=text,Left=x,Top=y,Width=w,Height=h,FlatStyle=FlatStyle.Flat,BackColor=Color.FromArgb(237,242,235),ForeColor=Ink};b.FlatAppearance.BorderColor=Color.FromArgb(210,222,212);Side.Controls.Add(b);return b;}
  class Item {public string Id,Text;public override string ToString(){return Text;}}
- void RefreshRoster(){Loading=true;Roster.Items.Clear();foreach(var m in DisplayMembers.Where(a=>a.Active))Roster.Items.Add(new Item{Id=m.Id,Text=(m.Status=="working"?"● ":"○ ")+m.Name+"  /  "+StateLabel(m.Status)});Info.Text=Data.Members.Count(a=>a.Active)+"명 배치  ·  "+(Data.Members.Count-Data.Members.Count(a=>a.Active))+"석 비어 있음";for(int i=0;i<Roster.Items.Count;i++)if(((Item)Roster.Items[i]).Id==Selected)Roster.SelectedIndex=i;Loading=false;}
+ void RefreshRoster(){var fresh=DisplayMembers.Where(a=>a.Active).Select(m=>new Item{Id=m.Id,Text=(m.Status=="working"?"● ":"○ ")+m.Name+"  /  "+StateLabel(m.Status)}).ToList();
+  // 주기적인 갱신 때 목록을 지우고 다시 채우면 스크롤이 맨 위로 튄다. 바뀐 줄만 고치고 스크롤 위치를 유지한다.
+  bool same=Roster.Items.Count==fresh.Count;for(int i=0;same&&i<fresh.Count;i++)same=((Item)Roster.Items[i]).Id==fresh[i].Id;
+  Loading=true;int top=Roster.TopIndex;Roster.BeginUpdate();
+  if(same){for(int i=0;i<fresh.Count;i++)if(((Item)Roster.Items[i]).Text!=fresh[i].Text)Roster.Items[i]=fresh[i];}
+  else{Roster.Items.Clear();foreach(var it in fresh)Roster.Items.Add(it);}
+  try{if(top<Roster.Items.Count)Roster.TopIndex=top;}catch{}Roster.EndUpdate();Info.Text=Data.Members.Count(a=>a.Active)+"명 배치  ·  "+(Data.Members.Count-Data.Members.Count(a=>a.Active))+"석 비어 있음";for(int i=0;i<Roster.Items.Count;i++)if(((Item)Roster.Items[i]).Id==Selected&&Roster.SelectedIndex!=i)Roster.SelectedIndex=i;try{if(top<Roster.Items.Count&&Roster.TopIndex!=top)Roster.TopIndex=top;}catch{}Loading=false;}
  void ChangeOutput(){using(var d=new FolderBrowserDialog{Description="PPT·Word 등 연구자료를 저장할 폴더",SelectedPath=Paths.OutputRoot})if(d.ShowDialog(this)==DialogResult.OK){if(!Paths.IsWritable(d.SelectedPath)){MessageBox.Show(this,"이 폴더에는 쓸 수 없습니다. 다른 폴더를 골라 주세요.","Small Lab");return;}try{Paths.SaveOutputRoot(d.SelectedPath);OutputInfo.Text="연구자료(PPT·Word 등): "+Paths.OutputRoot;MessageBox.Show(this,"연구자료 폴더를 바꿨습니다. 기존 파일은 옮기지 않았습니다.","Small Lab");}catch(Exception ex){MessageBox.Show(this,"설정을 저장하지 못했습니다.\n"+ex.Message,"Small Lab");}}}
  public void ShowLiterature(){ShowingLiterature=true;Literature.Visible=true;Literature.BringToFront();Side.Visible=false;Literature.Reload();Floor.Invalidate();}
  public void ShowMemberEditor(){if(!ShowingLiterature)return;ShowingLiterature=false;Side.Visible=true;Literature.Visible=false;Floor.Invalidate();}
@@ -324,8 +340,8 @@ MainMenuStrip=menu;Controls.Add(menu); Panel top=new Panel{Dock=DockStyle.Top,He
  void Export(){var m=Data.Members.First(a=>a.Id==Selected);if(!m.Active){MessageBox.Show("먼저 사원을 배치해 주세요.");return;}using(var d=new SaveFileDialog{Filter="Markdown|*.md",FileName=m.Id+"-task.md"})if(d.ShowDialog()==DialogResult.OK){File.WriteAllText(d.FileName,"# Small Lab task\n\nWorker: "+m.Name+"\nRole: "+m.Role+"\nBackend: "+m.Backend+"\nModel preference: "+m.Model+"\nWorking directory: "+m.Folder+"\n\n## Task\n"+m.Task+"\n\n## Skill\n"+("Read "+WorkerSkill(m.Id)+" and its references.")+"\n\nThis is a task brief, not proof of execution. Report observed status and artifact paths truthfully.\n",new UTF8Encoding(false));MessageBox.Show("작업 지시서를 저장했습니다. 선택한 환경에서 실행할 때 사용하세요.");}}
  public static State Defaults(){State d=new State();string[][] roles={new[]{"Architect","Writer","Translator","Evaluator","Pipeline"},new[]{"Planner","Origin","Corel","Reviewer"},new[]{"Planner","Maker","Formatter"},new[]{"Recorder","Analyst","Fitter"},new[]{"Developer","Operator","Interpreter"},new[]{"Searcher","Scientific Reader","Mapper"},new[]{"Mail","Admin","Scheduler"}};string[] teams={"논문 작성팀","그림 제작팀","발표 제작팀","실험 · 분석팀","계산팀","문헌팀","행정 · 일정팀"};string[] ids={"writing","figures","presentation","experiment","computation","literature","operations"};for(int t=0;t<7;t++)for(int i=0;i<roles[t].Length;i++)d.Members.Add(new Member{Id=ids[t]+"-"+i,Name=roles[t][i],Role=roles[t][i],Team=teams[t],Active=Implemented.Contains(ids[t]+"-"+i)});d.Members.Add(new Member{Id="manager",Name="총괄자",Role="Manager",Team="총괄자실",Active=true});d.Staffing=StaffingVersion;return d;}
  // 스킬이 구현된 자리. 새 버전에서 스킬이 생기면 여기에 추가하고 StaffingVersion을 올리면 기존 사용자도 자동 배치된다.
- public static readonly string[] Implemented={"writing-0","writing-1","writing-2","writing-3","writing-4","figures-1","presentation-1","presentation-2","experiment-0","literature-0","literature-1","literature-2","operations-2"};
- public const int StaffingVersion=2;
+ public static readonly string[] Implemented={"writing-0","writing-1","writing-2","writing-3","writing-4","figures-1","presentation-0","presentation-1","presentation-2","experiment-0","literature-0","literature-1","literature-2","operations-2"};
+ public const int StaffingVersion=3;
  public void Snapshot(string path){using(var bmp=new Bitmap(ClientSize.Width,ClientSize.Height)){DrawToBitmap(bmp,new Rectangle(Point.Empty,ClientSize));bmp.Save(path,System.Drawing.Imaging.ImageFormat.Png);}}
 }
 public static class Program {
