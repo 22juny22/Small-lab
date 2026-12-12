@@ -7,7 +7,7 @@ import {fileURLToPath} from 'node:url';
 import {modelReasoning} from './reasoning.mjs';
 import {accounts,planModels} from './chatgpt-plan.mjs';
 
-export const executionRoles=['coordinator','reader','architect','references','writer','reviewer','presenter','planner',...['writing-2','writing-4','figures-0','figures-1','figures-2','figures-3','presentation-0','presentation-1','presentation-2','experiment-0','experiment-1','experiment-2','computation-0','computation-1','computation-2','literature-0','literature-2','operations-0','operations-1','operations-2']];
+export const executionRoles=['coordinator','reader','architect','references','writer','reviewer','presenter','planner','translator',...['writing-2','writing-4','figures-0','figures-1','figures-2','figures-3','presentation-0','presentation-1','presentation-2','experiment-0','experiment-1','experiment-2','computation-0','computation-1','computation-2','literature-0','literature-2','operations-0','operations-1','operations-2']];
 const allowedBackends=new Set(['codex-cli','chatgpt-plan','claude-code']);
 const exists=async p=>{try{return (await fs.stat(p)).isFile();}catch{return false;}};
 
@@ -107,8 +107,18 @@ export async function loadSettings(projectRoot){try{return validateSettings(JSON
 export function validateSettings(value){
  if(!value||typeof value!=='object'||Array.isArray(value))throw Error('Invalid execution settings');
  const selection=v=>{if(!v||typeof v!=='object')throw Error('Invalid selection');for(const key of Object.keys(v))if(!['environment','backend','model','reasoning_effort'].includes(key))throw Error('Unexpected selection field; credentials do not belong in this file: '+key);const environment=v.environment??v.backend;if(!allowedBackends.has(environment)||typeof v.model!=='string')throw Error('Invalid environment/model');if(v.reasoning_effort!==undefined&&typeof v.reasoning_effort!=='string')throw Error('Invalid reasoning effort');return {environment,model:v.model,...v.reasoning_effort?{reasoning_effort:v.reasoning_effort}:{}};};
- for(const key of Object.keys(value))if(!['schema_version','defaults','roles','updated_at'].includes(key))throw Error('Unexpected setting field; credentials do not belong in this file: '+key);
+ for(const key of Object.keys(value))if(value[key]!==undefined&&!['schema_version','defaults','roles','updated_at','execution_policy'].includes(key))throw Error('Unexpected setting field; credentials do not belong in this file: '+key);
  const roles={};for(const [role,v]of Object.entries(value.roles||{})){if(!executionRoles.includes(role))throw Error('Invalid role');roles[role]=selection(v);}
- return {schema_version:1,defaults:value.defaults?selection(value.defaults):null,roles,...value.updated_at?{updated_at:value.updated_at}:{}};
+ return {schema_version:1,defaults:value.defaults?selection(value.defaults):null,roles,...value.updated_at?{updated_at:value.updated_at}:{},...value.execution_policy?{execution_policy:policySettings(value.execution_policy)}:{}};
 }
 export async function saveSettings(projectRoot,value){const data=validateSettings(value);data.updated_at=new Date().toISOString();const directory=path.join(projectRoot,'.small-lab-runs','execution');await fs.mkdir(directory,{recursive:true});const file=path.join(directory,'settings.json'),temp=file+'.'+randomUUID()+'.tmp';await fs.writeFile(temp,JSON.stringify(data,null,2),{flag:'wx'});await fs.rename(temp,file);return data;}
+
+// 실행 정책(작업 모드·동시 실행·수정 횟수·예산)만 저장한다. 숫자·참거짓·정해진 문자열만 받고 그 밖의 값(계정 정보 등)은 거부한다.
+export function policySettings(v){if(!v||typeof v!=='object'||Array.isArray(v))throw Error('Invalid execution policy');const out={};
+ for(const [k,x] of Object.entries(v)){if(x===undefined||x===null)continue;
+  if(k==='quality_mode'){if(!['quick','standard','deep'].includes(x))throw Error('Invalid quality mode');out[k]=x;}
+  else if(['parallel','adaptive_budget','incremental_review'].includes(k)){if(typeof x!=='boolean')throw Error('Invalid policy flag: '+k);out[k]=x;}
+  else if(['max_concurrency','max_per_role','max_revisions'].includes(k)){if(!Number.isFinite(Number(x)))throw Error('Invalid policy number: '+k);out[k]=Number(x);}
+  else if(k==='budgets'){if(!Array.isArray(x)||!x.every(n=>Number.isFinite(Number(n))))throw Error('Invalid budgets');out[k]=x.map(Number);}
+  else throw Error('Unexpected execution policy field: '+k);}
+ return out;}

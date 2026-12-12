@@ -30,7 +30,8 @@ export function extractRateLimits(stdout){let latest=null;for(const line of Stri
  if(!out.five_hour&&latest.rateLimitType==='five_hour'&&typeof latest.utilization==='number')out.five_hour={utilization:latest.utilization,resets_at:latest.resetsAt??null};
  if(!out.seven_day&&latest.rateLimitType==='seven_day'&&typeof latest.utilization==='number')out.seven_day={utilization:latest.utilization,resets_at:latest.resetsAt??null};
  return out;}
-export async function claudeCompletion({executable,prefixArgs=[],cwd,role,instructions,prompt,schema,model='',reasoning_effort='',timeoutMs=60*60*1000,idleMs=0,onEvent=()=>{},spawnImpl=spawn,limitsFile=null}){
+export async function claudeCompletion({executable,prefixArgs=[],cwd,role,instructions,prompt,schema,model='',reasoning_effort='',timeoutMs=60*60*1000,idleMs=0,onEvent=()=>{},spawnImpl=spawn,limitsFile=null,signal=null}){
+ if(signal?.aborted)throw Error('작업이 취소되었습니다.');
  if(!executable)throw Error('Claude Code 실행 파일이 연결되지 않았습니다.');
  const job=path.join(cwd,'claude-jobs',randomUUID());await mkdir(job,{recursive:true});
  const args=claudeArgs({prefixArgs,schema,model,reasoning_effort,role});let stdout='',stderr='';
@@ -40,7 +41,7 @@ export async function claudeCompletion({executable,prefixArgs=[],cwd,role,instru
   const timer=setTimeout(()=>{child.kill();finish(Error('Claude Code 전체 실행 시간 상한('+Math.round(timeoutMs/60000)+'분)을 넘었습니다. 실제 실행 기록을 확인하세요.'));},timeoutMs);
   const touch=()=>{clearTimeout(idle);if(!idleMs)return;idle=setTimeout(()=>{child.kill();finish(Error('Claude Code가 '+Math.round(idleMs/60000)+'분 동안 아무 응답도 보내지 않아 중단했습니다. 사용 한도나 네트워크를 확인하세요.'));},idleMs);};touch();
   const finishBase=finish;
-  child.on('error',e=>{clearTimeout(idle);finishBase(e);});child.stderr.on('data',b=>{touch();stderr=(stderr+b.toString()).slice(-12000);});
+  const onAbort=()=>{try{child.kill();}catch{}finish(Error('작업이 취소되었습니다.'));};if(signal)signal.addEventListener('abort',onAbort,{once:true});child.on('close',()=>{if(signal)signal.removeEventListener('abort',onAbort);});child.on('error',e=>{clearTimeout(idle);finishBase(e);});child.stderr.on('data',b=>{touch();stderr=(stderr+b.toString()).slice(-12000);});
   let pending='';child.stdout.on('data',b=>{touch();pending+=b.toString();const lines=pending.split('\n');pending=lines.pop();for(const line of lines){if(line.includes('"type":"stream_event"'))continue;stdout+=line+'\n';}if(stdout.length>8000000){child.kill();finish(Error('Claude Code 출력 크기 제한을 초과했습니다.'));}});
   child.on('close',code=>{clearTimeout(idle);if(pending&&!pending.includes('"type":"stream_event"'))stdout+=pending;pending='';if(code===0||stdout.includes('"type":"result"'))finish(null);else finish(Error('Claude Code 실행 실패 ('+code+'): '+stderr.slice(-2500)));});
   child.stdin.on('error',()=>{});try{onEvent({type:'claude.started'});}catch{}
