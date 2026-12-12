@@ -6,8 +6,12 @@ import path from 'node:path';import {randomUUID} from 'node:crypto';
 // Runs in an empty job directory, with file-changing and network tools denied, and returns the
 // same response shape as the Codex and ChatGPT adapters. Uses the user's existing Claude Code login.
 export const deniedTools='Bash,Edit,Write,NotebookEdit,WebFetch,WebSearch,Task,Agent';
-export function claudeArgs({prefixArgs=[],schema,model='',reasoning_effort=''}){
- const args=[...prefixArgs,'-p','--output-format','stream-json','--verbose','--include-partial-messages','--json-schema',JSON.stringify(schema),'--no-session-persistence','--permission-mode','dontAsk','--disallowedTools',deniedTools];
+// 문헌팀(Paper Searcher=references, Paper Reader=reader)만 웹 검색·열람을 쓸 수 있다. 파일 수정·명령 실행은 모두 계속 막는다.
+export const webToolsByRole={references:['WebSearch','WebFetch'],reader:['WebFetch']};
+export function claudeArgs({prefixArgs=[],schema,model='',reasoning_effort='',role=''}){
+ const web=webToolsByRole[role]||[];const denied=deniedTools.split(',').filter(t=>!web.includes(t)).join(',');
+ const args=[...prefixArgs,'-p','--output-format','stream-json','--verbose','--include-partial-messages','--json-schema',JSON.stringify(schema),'--no-session-persistence','--permission-mode','dontAsk','--disallowedTools',denied];
+ if(web.length)args.push('--allowedTools',web.join(','));
  if(model)args.push('--model',model);if(reasoning_effort)args.push('--effort',reasoning_effort);return args;
 }
 export function parseClaudeResult(stdout){
@@ -29,7 +33,7 @@ export function extractRateLimits(stdout){let latest=null;for(const line of Stri
 export async function claudeCompletion({executable,prefixArgs=[],cwd,role,instructions,prompt,schema,model='',reasoning_effort='',timeoutMs=60*60*1000,idleMs=0,onEvent=()=>{},spawnImpl=spawn,limitsFile=null}){
  if(!executable)throw Error('Claude Code 실행 파일이 연결되지 않았습니다.');
  const job=path.join(cwd,'claude-jobs',randomUUID());await mkdir(job,{recursive:true});
- const args=claudeArgs({prefixArgs,schema,model,reasoning_effort});let stdout='',stderr='';
+ const args=claudeArgs({prefixArgs,schema,model,reasoning_effort,role});let stdout='',stderr='';
  await new Promise((resolve,reject)=>{const child=spawnImpl(executable,args,{cwd:job,windowsHide:true,shell:false,stdio:['pipe','pipe','pipe']});let ended=false,idle=null;const finish=err=>{if(ended)return;ended=true;clearTimeout(timer);clearTimeout(idle);err?reject(err):resolve();};
   // 예전에는 호출마다 5분 고정 제한이 있어, 긴 PPT 설계표처럼 출력이 많은 작업은 정상 진행 중에도 끊겼다.
   // 이제는 전체 상한(timeoutMs, 60분)에만 걸린다. idleMs(무응답 감지)는 기본으로 꺼져 있고, 호출하는 쪽이 원할 때만 켠다.
