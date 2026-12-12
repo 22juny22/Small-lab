@@ -127,8 +127,16 @@ FunctionEnd
 
 !macro StopRunningSmallLab
   ; 설치 폴더에서 실행 중인 Small Lab과 그 node.exe를 닫아야 파일을 바꿀 수 있다.
-  nsExec::Exec `powershell.exe -NoProfile -ExecutionPolicy Bypass -Command "Get-Process SmallLab,node -ErrorAction SilentlyContinue | Where-Object { $$_.Path -and $$_.Path.StartsWith('$INSTDIR\', [StringComparison]::OrdinalIgnoreCase) } | Stop-Process -Force; Start-Sleep -Milliseconds 800"`
+  ; 설치 프로그램은 32비트라 Get-Process의 Path로는 64비트 node.exe 경로를 못 읽는다. WMI(ExecutablePath)로 찾는다.
+  nsExec::Exec `powershell.exe -NoProfile -ExecutionPolicy Bypass -Command "$$d='$INSTDIR\'; Get-CimInstance Win32_Process -ErrorAction SilentlyContinue | Where-Object { ($$_.Name -eq 'node.exe' -or $$_.Name -eq 'SmallLab.exe') -and $$_.ExecutablePath -and $$_.ExecutablePath.StartsWith($$d, [StringComparison]::OrdinalIgnoreCase) } | ForEach-Object { Stop-Process -Id $$_.ProcessId -Force -ErrorAction SilentlyContinue }; Start-Sleep -Milliseconds 1500"`
   Pop $0
+  ; 그래도 잡혀 있으면(백신 검사 등) 실행 중인 파일도 이름은 바꿀 수 있으므로 옆으로 치워 두고 새 파일을 넣는다.
+  Delete "$INSTDIR\runtime\node.exe.old"
+  Delete "$INSTDIR\SmallLab.exe.old"
+  IfFileExists "$INSTDIR\runtime\node.exe" 0 +2
+  Rename "$INSTDIR\runtime\node.exe" "$INSTDIR\runtime\node.exe.old"
+  IfFileExists "$INSTDIR\SmallLab.exe" 0 +2
+  Rename "$INSTDIR\SmallLab.exe" "$INSTDIR\SmallLab.exe.old"
 !macroend
 
 Section "Small Lab" SecMain
@@ -186,6 +194,7 @@ SectionEnd
 
 Section "Uninstall"
   !insertmacro StopRunningSmallLab
+  Delete "$INSTDIR\SmallLab.exe.old"
   Delete "$INSTDIR\SmallLab.exe"
   Delete "$INSTDIR\self-test.txt"
   Delete "$INSTDIR\library-test.txt"
