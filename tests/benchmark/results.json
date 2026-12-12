@@ -1,0 +1,150 @@
+{
+  "latency_ms": 80,
+  "simulated": true,
+  "results": [
+    {
+      "scenario": "A. 조사+PPT, 검토 Minor만",
+      "engine": "legacy",
+      "status": "completed",
+      "error": null,
+      "elapsed_ms": 824,
+      "first_deliverable_ms": 491,
+      "calls": {
+        "references": 1,
+        "reader": 1,
+        "architect": 2,
+        "planner": 2,
+        "reviewer": 2
+      },
+      "total_calls": 8,
+      "reviewer_calls": 2,
+      "auditor_calls": 0,
+      "rework_rounds": 1,
+      "slides_changed": 5,
+      "simulated_input_tokens": 124026,
+      "final_issues": 0,
+      "requirements_met": true,
+      "peak_concurrency": 1
+    },
+    {
+      "scenario": "A. 조사+PPT, 검토 Minor만",
+      "engine": "new",
+      "status": "completed_with_limitations",
+      "error": null,
+      "elapsed_ms": 868,
+      "first_deliverable_ms": 549,
+      "calls": {
+        "references": 2,
+        "reader": 4,
+        "architect": 2,
+        "planner": 2,
+        "reviewer": 1
+      },
+      "total_calls": 11,
+      "reviewer_calls": 1,
+      "auditor_calls": 0,
+      "rework_rounds": 0,
+      "slides_changed": 1,
+      "simulated_input_tokens": 93963,
+      "final_issues": 1,
+      "requirements_met": true,
+      "peak_concurrency": 3
+    },
+    {
+      "scenario": "B. 조사+PPT, 검토 Major 1건(S04) 후 통과",
+      "engine": "legacy",
+      "status": "completed",
+      "error": null,
+      "elapsed_ms": 772,
+      "first_deliverable_ms": 451,
+      "calls": {
+        "references": 1,
+        "reader": 1,
+        "architect": 2,
+        "planner": 2,
+        "reviewer": 2
+      },
+      "total_calls": 8,
+      "reviewer_calls": 2,
+      "auditor_calls": 0,
+      "rework_rounds": 1,
+      "slides_changed": 5,
+      "simulated_input_tokens": 124024,
+      "final_issues": 0,
+      "requirements_met": true,
+      "peak_concurrency": 1
+    },
+    {
+      "scenario": "B. 조사+PPT, 검토 Major 1건(S04) 후 통과",
+      "engine": "new",
+      "status": "completed_with_limitations",
+      "error": null,
+      "elapsed_ms": 1095,
+      "first_deliverable_ms": 534,
+      "calls": {
+        "references": 2,
+        "reader": 4,
+        "architect": 2,
+        "planner": 3,
+        "reviewer": 2
+      },
+      "total_calls": 13,
+      "reviewer_calls": 2,
+      "auditor_calls": 0,
+      "rework_rounds": 1,
+      "slides_changed": 2,
+      "simulated_input_tokens": 100048,
+      "final_issues": 0,
+      "requirements_met": true,
+      "peak_concurrency": 3
+    },
+    {
+      "scenario": "C. 조사+PPT, 같은 Major가 계속 반복",
+      "engine": "legacy",
+      "status": "blocked",
+      "error": null,
+      "elapsed_ms": 974,
+      "first_deliverable_ms": 445,
+      "calls": {
+        "references": 1,
+        "reader": 1,
+        "architect": 2,
+        "planner": 3,
+        "reviewer": 3
+      },
+      "total_calls": 10,
+      "reviewer_calls": 3,
+      "auditor_calls": 0,
+      "rework_rounds": 2,
+      "slides_changed": 10,
+      "simulated_input_tokens": 153453,
+      "final_issues": 1,
+      "requirements_met": true,
+      "peak_concurrency": 1
+    },
+    {
+      "scenario": "C. 조사+PPT, 같은 Major가 계속 반복",
+      "engine": "new",
+      "status": "completed_with_limitations",
+      "error": null,
+      "elapsed_ms": 1039,
+      "first_deliverable_ms": 529,
+      "calls": {
+        "references": 2,
+        "reader": 4,
+        "architect": 2,
+        "planner": 3,
+        "reviewer": 2
+      },
+      "total_calls": 13,
+      "reviewer_calls": 2,
+      "auditor_calls": 0,
+      "rework_rounds": 1,
+      "slides_changed": 2,
+      "simulated_input_tokens": 100048,
+      "final_issues": 1,
+      "requirements_met": true,
+      "peak_concurrency": 3
+    }
+  ]
+}
