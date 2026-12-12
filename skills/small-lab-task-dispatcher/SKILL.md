@@ -53,6 +53,9 @@ For example, “논문 분석하고 한국어 글 써줘” does not by itself e
 
 Detect cycles and fix the decomposition when the meaning supports a fix; otherwise report an unresolved cycle and do not label the plan valid. Future artifacts must say “선행 업무 완료 후 전달 예정,” never imply they already exist. Mark tasks affected by missing/conflicting inputs or unavailable upstream assignments as needing clarification. Show dependency-level parallel candidates without implying staffing or execution readiness. Respect shared output ownership and avoid duplicate deliverables.
 
+### Execution engine (docs/parallel-execution-engine.md)
+The EXE executes the dependency graph, not a fixed sequence: tasks whose prerequisites are complete start immediately and independent tasks run in parallel (default 4 at once, 3 per role). Literature search and supplied-paper reading start together; each found paper gets its own Reader session. Requests that a worker raises during work (for example the PPT Planner's pending literature requests) are dispatched to the actual implemented role and joined to the graph with depth/count limits; requests for teams that are not implemented stay "사용자 지원 필요" and are never marked done. Rework follows the common evaluation policy (Critical/Major only, owner-scoped, budget shrinking per round, max revisions by Quick/Standard/Deep mode).
+
 ## 5. Generate the preview
 
 Write a plan using the data contract. Run `node <skill>/scripts/dispatch.mjs build --plan <plan.json> --out <new-preview-directory>` when Node.js is available. This command validates structure and renders team prompts; it does **not** extract intent, call an AI, launch a team, or perform semantic review. If Node is unavailable, provide the same seven preview sections directly, preserve the full JSON contract, and explicitly label automated validation unavailable. Do not install a runtime automatically.
